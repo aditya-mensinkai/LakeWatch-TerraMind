@@ -1,0 +1,64 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Datasets (large archives and extracted imagery)
+data/
+*.zip
+
+# Model weights and outputs
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.safetensors
+outputs/*
+!outputs/.gitkeep
+
+# Geospatial / raster data
+*.tif
+*.tiff
+*.jp2
+*.hdf
+*.h5
+
+# Logs
+*.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep committed sample outputs in the merged subproject
+!TerraMind-Sentinel2/sample_outputs/*.npy
