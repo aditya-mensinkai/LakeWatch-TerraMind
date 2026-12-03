@@ -1,0 +1,31 @@
+{
+ "stac_api": "https://earth-search.aws.element84.com/v1/search",
+ "item_id": "S2C_43PGQ_20260127_1_L2A",
+ "datetime": "2026-01-27T05:25:17.669000Z",
+ "mgrs_tiles_present": [
+  "43PGQ",
+  "43PHQ"
+ ],
+ "proj_epsg": null,
+ "green_proj_transform": [
+  10,
+  0,
+  699960,
+  0,
+  -10,
+  1500000
+ ],
+ "green_proj_shape": [
+  10980,
+  10980
+ ],
+ "item_bbox": [
+  76.840544,
+  12.560414,
+  77.860749,
+  13.560937
+ ],
+ "cloud_cover": 0.881836,
+ "retrieved_utc": "2026-12-03T01:41:34.134258+00:00",
+ "preview_file": "preview_43PGQ.jpg"
+}

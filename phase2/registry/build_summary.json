@@ -1,0 +1,109 @@
+{
+ "registry_version": "2.0.0",
+ "built_utc": "2026-12-03T02:13:08.610812+00:00",
+ "gpkg": "C:\\Users\\datha\\Desktop\\wop\\phase2\\registry\\lakewatch.gpkg",
+ "lakes": {
+  "varthur": {
+   "ref_km2": 1.543231444986914,
+   "core_km2": 0.06912008826859442,
+   "env_km2": 1.587380418677396,
+   "iou": 0.7035583132368588,
+   "n_chips": 3
+  },
+  "bellandur": {
+   "ref_km2": 3.153612693122873,
+   "core_km2": 0.7752979153970125,
+   "env_km2": 3.2022726543160305,
+   "iou": 0.6758315529410908,
+   "n_chips": 3
+  }
+ },
+ "overlap_stats": {
+  "varthur": {
+   "no_overlap": {
+    "n_chips": 3,
+    "coverage_pct": 100.0,
+    "scoring_tokens": 64,
+    "edge_tokens": 0,
+    "edge_pct": 0.0
+   },
+   "50pct_overlap": {
+    "n_chips": 7,
+    "coverage_pct": 100.0,
+    "scoring_tokens": 164,
+    "edge_tokens": 164,
+    "edge_pct": 100.0
+   }
+  },
+  "bellandur": {
+   "no_overlap": {
+    "n_chips": 3,
+    "coverage_pct": 100.0,
+    "scoring_tokens": 125,
+    "edge_tokens": 0,
+    "edge_pct": 0.0
+   },
+   "50pct_overlap": {
+    "n_chips": 12,
+    "coverage_pct": 100.0,
+    "scoring_tokens": 464,
+    "edge_tokens": 464,
+    "edge_pct": 100.0
+   }
+  }
+ },
+ "validation": {
+  "varthur": {
+   "area_check": {
+    "ref_km2": 1.543231444986914,
+    "scoring_tokens": 78,
+    "weighted_token_km2": 1.5399961599999996,
+    "gap_km2": 0.0032352849869143885,
+    "gap_pct": 0.20964353710028388,
+    "explanation": "Gap = shoreline tokens have partial overlap (<1.0); OUTSIDE tokens excluded; 160 m grid cannot perfectly tile an irregular polygon boundary."
+   },
+   "spot_check_pass": 10,
+   "spot_check_total": 10
+  },
+  "bellandur": {
+   "area_check": {
+    "ref_km2": 3.153612693122873,
+    "scoring_tokens": 158,
+    "weighted_token_km2": 3.1483622400000004,
+    "gap_km2": 0.005250453122872756,
+    "gap_pct": 0.16649010623030822,
+    "explanation": "Gap = shoreline tokens have partial overlap (<1.0); OUTSIDE tokens excluded; 160 m grid cannot perfectly tile an irregular polygon boundary."
+   },
+   "spot_check_pass": 10,
+   "spot_check_total": 10
+  }
+ },
+ "token_counts": {
+  "varthur": {
+   "INTERIOR": 37,
+   "SHORELINE": 41,
+   "OUTSIDE": 510
+  },
+  "bellandur": {
+   "INTERIOR": 80,
+   "SHORELINE": 78,
+   "OUTSIDE": 430
+  }
+ },
+ "sub_zone_counts": {
+  "varthur": {
+   "MAIN_BASIN": 35,
+   "MARGIN": 32,
+   "NE_INFLOW": 9,
+   "S_OUTLET": 2
+  },
+  "bellandur": {
+   "MAIN_BASIN": 73,
+   "MARGIN": 41,
+   "S_OUTLET": 22,
+   "NE_INFLOW": 20,
+   "NW_INFLOW": 2
+  }
+ },
+ "test_suite_result": 0
+}
