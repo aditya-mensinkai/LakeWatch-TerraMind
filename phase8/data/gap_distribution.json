@@ -1,0 +1,20 @@
+{
+ "baseline": {
+  "n": 90,
+  "median_gap": 5.0,
+  "p90_gap": 40.00000000000007,
+  "max_gap": 295.0
+ },
+ "summer": {
+  "n": 83,
+  "median_gap": 5.0,
+  "p90_gap": 25.0,
+  "max_gap": 295.0
+ },
+ "monsoon": {
+  "n": 13,
+  "median_gap": 40.0,
+  "p90_gap": 364.5,
+  "max_gap": 995.0
+ }
+}

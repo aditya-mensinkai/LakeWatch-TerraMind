@@ -85,3 +85,6 @@ Thumbs.db
 
 # Phase 7 transient run log (progress output from the Wayback sweep)
 phase7/data/_wayback_run.log
+
+# Phase 8 transient
+phase8/data/_*.log

@@ -1,0 +1,392 @@
+{
+ "version": "1.0.0",
+ "written_utc": "2026-12-08",
+ "pilot_lake": "bellandur",
+ "out_of_scope": [
+  "varthur",
+  "hussain_sagar"
+ ],
+ "primary_mode": "B_absolute_state",
+ "derived_modes": {
+  "A_recovery_relapse": "state TRANSITIONS of the absolute state",
+  "drift": "secondary unexplained-change signal only; never the primary trigger"
+ },
+ "data_decisions": {
+  "false_alarm_budget": "UNKNOWN -- stakeholder has not set one. Three values are proposed in the report with their trade-offs; the engine ships with budget B (balanced, <=3 alerts per season) as the default and every rule records which budget it was chosen under.",
+  "mepi_open_water_fraction": 0.05,
+  "mepi_status": "ASSUMED and UNCONFIRMED -- needs one stakeholder to confirm or revise",
+  "recipients": "UNKNOWN",
+  "response_window": "UNKNOWN"
+ },
+ "scoring_set": {
+  "rule": "water_class == CORE (core_overlap >= 0.95), owned INTERIOR",
+  "n_tokens": 22,
+  "chips": [
+   "BEL_001_001"
+  ],
+  "effective_sample_size": {
+   "tokens": 1.6,
+   "scenes": 8.1,
+   "source": "phase5 ess.json"
+  },
+  "token_leverage_pp": 4.5,
+  "note": "One token moves the lake-level share by ~4.5 percentage points. This is why the hysteresis margin below is 0.05: a change smaller than one token's leverage is not distinguishable from the sampling of the scoring set."
+ },
+ "states": {
+  "OPEN_WATER_DOMINANT": {
+   "wetness": 3,
+   "meaning": "core is mostly open water"
+  },
+  "MIXED": {
+   "wetness": 2,
+   "meaning": "core is a mixture of water and vegetation-like cover"
+  },
+  "COVERED": {
+   "wetness": 1,
+   "meaning": "core is mostly vegetation-like cover. NOT 'hyacinth' -- the mat/dry-bed/shore-vegetation split is not validated"
+  },
+  "UNCERTAIN": {
+   "wetness": 0,
+   "meaning": "observation exists but cannot support a state call"
+  },
+  "NO_DATA": {
+   "wetness": 0,
+   "meaning": "no usable observation"
+  }
+ },
+ "state_thresholds": {
+  "open_water_enter": 0.425,
+  "open_water_exit": 0.375,
+  "covered_enter": 0.101,
+  "covered_exit": 0.151,
+  "derived_from": "Otsu cuts on the Phase 5 baseline CORE water-like fraction (0.4247 and 0.1007), with a +/-0.05 hysteresis margin",
+  "hysteresis_margin": 0.05,
+  "hysteresis_justification": "one token's leverage on the lake-level share (4.5 pp)",
+  "status": "the Otsu cuts are VERIFIED as computed; that they are the RIGHT cuts is ASSUMED, because no ground-truth water mask exists"
+ },
+ "persistence": {
+  "profiles": {
+   "conservative": {
+    "n_consecutive": 3,
+    "min_dwell_days": 30
+   },
+   "balanced": {
+    "n_consecutive": 2,
+    "min_dwell_days": 15
+   },
+   "sensitive": {
+    "n_consecutive": 1,
+    "min_dwell_days": 7
+   }
+  },
+  "default_profile": "balanced",
+  "n_consecutive_note": "a candidate state change must be seen this many times in a row before it is accepted",
+  "min_dwell_days": "and the observations carrying it must span at least this many days, so a burst of same-week acquisitions cannot promote a state"
+ },
+ "drift": {
+  "source": "phase5 frozen scorer, layer 5, CORE 22 tokens, knn5 bank statistic, mean over tokens",
+  "bank": "rolling trailing window, W=730d, B=15d, min_bank=8",
+  "deviation_threshold": 0.4,
+  "deviation_threshold_basis": "midpoint of the empty band (0.302, 0.491) in the baseline drift distribution",
+  "deviation_threshold_uncertainty": [
+   0.302,
+   0.491
+  ],
+  "known_limitation": "the scorer is insensitive to a PARTIAL RETURN toward the bank state, so it cannot corroborate RECOVERY; it is used only for DEVIATION"
+ },
+ "severity": {
+  "order": [
+   "NO_ALERT",
+   "WATCH",
+   "WARNING",
+   "CRITICAL"
+  ],
+  "status_values": [
+   "NO_DATA",
+   "STALE",
+   "PENDING"
+  ],
+  "downgrade_on_low_confidence": 1
+ },
+ "confidence": {
+  "min_clear_pixels_lake": 500,
+  "min_clear_pixels_zone": 200,
+  "scl_obscured_max": 0.1,
+  "stale_days": 45,
+  "dead_days": 90,
+  "weights": {
+   "pixels": 0.3,
+   "obscured": 0.3,
+   "artifact": 0.2,
+   "margin": 0.2
+  },
+  "thresholds": {
+   "high": 0.75,
+   "medium": 0.45
+  }
+ },
+ "rules": [
+  {
+   "id": "R-01",
+   "name": "STATE_UPDATE",
+   "severity": "NO_ALERT",
+   "inputs": [
+    "core_open_water_frac"
+   ],
+   "persistence": "n/a",
+   "what": "Informational. Reports the current state every observation.",
+   "evidence_printed": [
+    "core_open_water_frac",
+    "interval",
+    "n_clear_px",
+    "confidence"
+   ],
+   "false_alarm_rate": "not applicable -- informational",
+   "suppressed_by": []
+  },
+  {
+   "id": "R-10",
+   "name": "RELAPSE",
+   "severity": "CRITICAL",
+   "inputs": [
+    "core_open_water_frac",
+    "state"
+   ],
+   "persistence": "profile N and min_dwell_days",
+   "what": "Sustained transition to a DRIER state (wetness decreases). Open water is being lost.",
+   "evidence_printed": [
+    "from_state",
+    "to_state",
+    "frac_before",
+    "frac_after",
+    "n_observations",
+    "days_spanned",
+    "drift_at_transition"
+   ],
+   "false_alarm_rate": "see report, measured by replay on the baseline-fitting period only",
+   "suppressed_by": [
+    "S-01",
+    "S-02",
+    "S-03",
+    "S-04",
+    "S-05",
+    "S-06",
+    "S-07"
+   ]
+  },
+  {
+   "id": "R-11",
+   "name": "RECOVERY",
+   "severity": "WARNING",
+   "inputs": [
+    "core_open_water_frac",
+    "state"
+   ],
+   "persistence": "profile N and min_dwell_days",
+   "what": "Sustained transition to a WETTER state (wetness increases). Water is returning.",
+   "evidence_printed": [
+    "from_state",
+    "to_state",
+    "frac_before",
+    "frac_after",
+    "n_observations",
+    "days_spanned"
+   ],
+   "false_alarm_rate": "see report",
+   "suppressed_by": [
+    "S-01",
+    "S-02",
+    "S-03",
+    "S-04",
+    "S-05",
+    "S-06",
+    "S-07"
+   ]
+  },
+  {
+   "id": "R-12",
+   "name": "DEVIATION",
+   "severity": "WATCH",
+   "inputs": [
+    "drift_mean",
+    "state"
+   ],
+   "persistence": "drift above threshold on a single observation, but the state must NOT have changed",
+   "what": "The embedding drift says the surface is changing while the absolute state says it is not. An UNEXPLAINED change: either the index layer is missing something, or the drift is an acquisition artifact.",
+   "evidence_printed": [
+    "drift_mean",
+    "threshold",
+    "threshold_uncertainty_band",
+    "state",
+    "satellite",
+    "processing_baseline"
+   ],
+   "false_alarm_rate": "bounded by the Phase 5 baseline: 2 of 64 baseline scenes exceeded the change threshold",
+   "suppressed_by": [
+    "S-01",
+    "S-02",
+    "S-03",
+    "S-04",
+    "S-05",
+    "S-06",
+    "S-07"
+   ]
+  },
+  {
+   "id": "R-20",
+   "name": "ZONE_WATER_LOSS",
+   "severity": "WATCH",
+   "inputs": [
+    "zone_open_water_frac",
+    "zone_n_clear_px"
+   ],
+   "persistence": "2 consecutive observations",
+   "what": "A 10 m pixel monitor on the inflow or outlet zone reports water-like fraction falling below the stated floor. Reported at zone level, never as a token fraction.",
+   "evidence_printed": [
+    "zone",
+    "open_water_frac",
+    "n_clear_px",
+    "floor"
+   ],
+   "false_alarm_rate": "UNKNOWN -- the zone floors are ASSUMED, because the zones read as vegetation in every baseline season-year (Phase 5 Task 5)",
+   "suppressed_by": [
+    "S-01",
+    "S-02",
+    "S-03",
+    "S-04",
+    "S-05",
+    "S-06",
+    "S-07"
+   ]
+  },
+  {
+   "id": "R-30",
+   "name": "NO_DATA",
+   "severity": "NO_DATA",
+   "inputs": [
+    "last_usable_date"
+   ],
+   "persistence": "n/a",
+   "what": "No usable observation for more than the stale window. Silence is not safety.",
+   "evidence_printed": [
+    "days_since_last_usable",
+    "stale_days",
+    "dead_days",
+    "reason_last_rejected"
+   ],
+   "false_alarm_rate": "not applicable -- this is a status, not a detection",
+   "suppressed_by": []
+  },
+  {
+   "id": "R-31",
+   "name": "REGIME_REVIEW",
+   "severity": "WATCH",
+   "inputs": [
+    "state",
+    "baseline_regime"
+   ],
+   "persistence": "a state outside the baseline envelope persisting for one full season-year",
+   "what": "Reports that the lake appears to be in a regime the frozen baseline does not cover. Triggers a HUMAN baseline review. It must NEVER trigger an automatic baseline refresh -- that would absorb the very change the system exists to flag.",
+   "evidence_printed": [
+    "current_state",
+    "season_year",
+    "baseline_regime_states",
+    "days_in_new_state"
+   ],
+   "false_alarm_rate": "not applicable -- a review request, not an alert",
+   "suppressed_by": []
+  }
+ ],
+ "suppression": [
+  {
+   "id": "S-01",
+   "name": "GLINT",
+   "condition": "glint risk flag set",
+   "evidence": "Phase 5 Task 4 measured the view never closer than 26.66 deg to the specular beam, so true glint is not expected; the flag exists for completeness"
+  },
+  {
+   "id": "S-02",
+   "name": "TURBIDITY",
+   "condition": "red band median above the turbid floor",
+   "evidence": "MNDWI > 0 over turbid water biases the open-water fraction UPWARD; the sign of the bias matters and is reported"
+  },
+  {
+   "id": "S-03",
+   "name": "RECENT_HEAVY_RAIN",
+   "condition": "not implemented -- no rainfall record is available in this project",
+   "evidence": "UNKNOWN; declared rather than silently omitted"
+  },
+  {
+   "id": "S-04",
+   "name": "THIN_CIRRUS",
+   "condition": "blue band median above the bright floor",
+   "evidence": "Phase 5 Task 5 used blue > 0.20 as the bright/cirrus proxy"
+  },
+  {
+   "id": "S-05",
+   "name": "PARTIAL_CLOUD",
+   "condition": "scl_obscured above the maximum",
+   "evidence": "Phase 5 Task 1 dropped scenes with scl_obscured > 0.10"
+  },
+  {
+   "id": "S-06",
+   "name": "NON_LAKE_CLOUD_CONTEXT",
+   "condition": "cloud inside the chip but outside the lake polygon",
+   "evidence": "Phase 4 section 2.3: a cloud within 200 m of a token moves it by ~1.6 percent"
+  },
+  {
+   "id": "S-07",
+   "name": "ACQUISITION_BREAK",
+   "condition": "processing baseline or satellite differs from the previous accepted observation",
+   "evidence": "Phase 5 Task 4 found no detectable satellite effect (p=0.590) and that era-matched banks do not reduce drift, so this suppression is cautious rather than evidence-led"
+  },
+  {
+   "id": "S-08",
+   "name": "LOW_CONFIDENCE_HOLD",
+   "condition": "confidence below the medium threshold",
+   "evidence": "downgrades severity by one level, or holds the observation as PENDING; it never silently drops an observation"
+  }
+ ],
+ "seasons": {
+  "baseline": {
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "rules": "full"
+  },
+  "monsoon": {
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "rules": "state reported, NO alerts. NO_DATA and STALE remain active.",
+   "reason": "Phase 0 descoped the monsoon and the baseline window excludes it, so no threshold is calibrated for it. Measured: with a winter-only bank, summer/monsoon scenes reach drift 0.882 (vs a seasonal maximum of 0.597 in the baseline season), so DEVIATION would fire almost continuously. Suppressing it is a calibration decision, not a claim that nothing happens in the monsoon."
+  },
+  "summer": {
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "rules": "transition_only: alerts are emitted but flagged SEASON_UNADJUSTED because no baseline threshold exists",
+   "reason": "outside the baseline window; a state change here cannot be scored against a calibrated expectation"
+  }
+ },
+ "freeze": {
+  "version_bump_triggers": [
+   "any threshold in state_thresholds or drift changes",
+   "the persistence default profile changes",
+   "a suppression rule is added, removed or re-scoped",
+   "the scoring set changes (registry version bump)",
+   "a validated probe is plugged in and takes over any primary output",
+   "a stakeholder sets or revises the false-alarm budget or the MEPI"
+  ],
+  "post_phase10_rule": "no rule may be tuned after Phase 10 starts without a recorded amendment that states what changed, why, and that Phase 10 results before the amendment are void"
+ }
+}

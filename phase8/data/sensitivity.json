@@ -1,0 +1,28 @@
+{
+ "persistence": {
+  "conservative": 4,
+  "balanced": 6,
+  "sensitive": 6
+ },
+ "mepi": "not used by any rule; no sensitivity to report",
+ "baseline_size": {
+  "3": {
+   "season_years_used": 3,
+   "cut_ow": 0.766,
+   "cut_cv": 0.1,
+   "alerts": 5
+  },
+  "4": {
+   "season_years_used": 4,
+   "cut_ow": 0.613,
+   "cut_cv": 0.311,
+   "alerts": 2
+  },
+  "8": {
+   "season_years_used": 8,
+   "cut_ow": 0.487,
+   "cut_cv": 0.164,
+   "alerts": 3
+  }
+ }
+}

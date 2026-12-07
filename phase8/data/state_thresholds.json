@@ -1,0 +1,21 @@
+{
+ "open_water": {
+  "point": 0.4870903201219512,
+  "lo": 0.3123811577342748,
+  "hi": 0.5266642931643133
+ },
+ "covered": {
+  "point": 0.16381428514120666,
+  "lo": 0.02483001043003851,
+  "hi": 0.30960014842747113
+ },
+ "method": "Otsu on the baseline-fitting CORE water-like fraction, block bootstrap over 8 season-year blocks, B=2000",
+ "frozen_config_values": {
+  "open_water_enter": 0.425,
+  "covered_enter": 0.101
+ },
+ "config_within_interval": {
+  "open_water": true,
+  "covered": true
+ }
+}

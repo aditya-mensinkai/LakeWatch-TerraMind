@@ -1,0 +1,32 @@
+{
+ "conservative": {
+  "alerts": 4,
+  "transient": 1,
+  "sustained": 3,
+  "deviation": 2,
+  "season_years": 8,
+  "alerts_per_season": 0.5,
+  "transient_per_season": 0.125,
+  "final_state": "COVERED"
+ },
+ "balanced": {
+  "alerts": 6,
+  "transient": 1,
+  "sustained": 5,
+  "deviation": 2,
+  "season_years": 8,
+  "alerts_per_season": 0.75,
+  "transient_per_season": 0.125,
+  "final_state": "OPEN_WATER_DOMINANT"
+ },
+ "sensitive": {
+  "alerts": 6,
+  "transient": 1,
+  "sustained": 5,
+  "deviation": 2,
+  "season_years": 8,
+  "alerts_per_season": 0.75,
+  "transient_per_season": 0.125,
+  "final_state": "OPEN_WATER_DOMINANT"
+ }
+}

@@ -1,0 +1,5 @@
+# Phase 8 freeze — SHA-256 of the two frozen artifacts
+# written 2026-12-08, BEFORE any backtest
+# any change to either file requires a version bump
+c99981cab36fe5121754e8a37611b51a53857a16c8aa6a3bc0676e23a1120b49  PHASE8_ALERT_RULES.md
+c7d4d41dae4f6544d8d2ce4138096466cf99a26e4efbba9949618a2132457d0c  rules_config.json

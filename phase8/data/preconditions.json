@@ -1,0 +1,96 @@
+{
+ "checks": [
+  {
+   "check": "registry v3.0.0 present",
+   "ok": true,
+   "detail": "phase5\\registry\\lakewatch_v3.gpkg",
+   "blocking": true
+  },
+  {
+   "check": "water_class column defines the scoring set",
+   "ok": true,
+   "detail": "water_class values {'NONCORE': 1133, 'CORE': 22, 'CORE_EDGE': 21}",
+   "blocking": true
+  },
+  {
+   "check": "Bellandur CORE scoring tokens",
+   "ok": true,
+   "detail": "22 CORE tokens, chips ['BEL_001_001'], sub-zones ['MAIN_BASIN']",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 FREEZE hashes still verify",
+   "ok": true,
+   "detail": "7 artifacts, changed: none",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 drift scorer frozen (regime-aware baseline)",
+   "ok": true,
+   "detail": "layer 5, 22 tokens, bank W=730d",
+   "blocking": true
+  },
+  {
+   "check": "contract D5 (purpose) present",
+   "ok": true,
+   "detail": "D5 = ['A recovery/relapse monitoring', 'B absolute state tracking']",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 change-point / regime results present",
+   "ok": true,
+   "detail": "phase5\\data\\changepoint_model.json (10.3 KB)",
+   "blocking": true
+  },
+  {
+   "check": "Phase 4 batch effect section 5.4",
+   "ok": true,
+   "detail": "PHASE4_REPORT.md (18.1 KB)",
+   "blocking": true
+  },
+  {
+   "check": "Phase 4 context dependence",
+   "ok": true,
+   "detail": "data/context_dependence.csv (9.4 KB)",
+   "blocking": true
+  },
+  {
+   "check": "plan v1.0.0 hash matches",
+   "ok": true,
+   "detail": "07799c6253935b87 vs recorded 07799c6253935b87",
+   "blocking": true
+  },
+  {
+   "check": "Amendment 1 hash matches",
+   "ok": true,
+   "detail": "8a905db47cfd1bef vs recorded 8a905db47cfd1bef",
+   "blocking": true
+  },
+  {
+   "check": "no probe exists, so every rule must be index-based",
+   "ok": true,
+   "detail": "no probe artifacts; Phase 7 is blocked at preconditions (True), so the probe fields stay null",
+   "blocking": true
+  },
+  {
+   "check": "observation table present",
+   "ok": true,
+   "detail": "668 KB",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 absolute indicator layer (10 m) present",
+   "ok": true,
+   "detail": "phase5\\data\\task5_absolute_baseline.csv (37.3 KB)",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 state thresholds present",
+   "ok": true,
+   "detail": "Otsu on the baseline CORE water-like fraction (label-free)",
+   "blocking": true
+  }
+ ],
+ "blocking_failures": [],
+ "proceed": true
+}

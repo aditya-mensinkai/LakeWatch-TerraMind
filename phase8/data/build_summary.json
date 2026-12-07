@@ -1,0 +1,19 @@
+{
+ "development_window": [
+  "2017-01-14",
+  "2024-09-19"
+ ],
+ "heldout_excluded_from": "2024-10-01",
+ "n_scenes": 186,
+ "season_mix": {
+  "baseline": 90,
+  "summer": 83,
+  "monsoon": 13
+ },
+ "interval_method": "block bootstrap over 160 m blocks inside the core (B=500); ESS = number of core blocks",
+ "median_n_blocks": 30.0,
+ "median_ci_width": 0.07223632812499997,
+ "water_like": "MNDWI > 0 and NDVI < 0.2",
+ "veg_like": "NDVI > 0.4 and MNDWI < 0",
+ "drift_present": true
+}

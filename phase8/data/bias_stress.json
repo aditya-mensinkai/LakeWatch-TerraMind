@@ -1,0 +1,17 @@
+{
+ "-0.05": {
+  "alerts": 3,
+  "changed_vs_unshifted": 1,
+  "final_state": "OPEN_WATER_DOMINANT"
+ },
+ "+0.00": {
+  "alerts": 6,
+  "changed_vs_unshifted": 0,
+  "final_state": "OPEN_WATER_DOMINANT"
+ },
+ "+0.05": {
+  "alerts": 4,
+  "changed_vs_unshifted": 0,
+  "final_state": "OPEN_WATER_DOMINANT"
+ }
+}
