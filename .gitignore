@@ -31,8 +31,15 @@ htmlcov/
 !.env.example
 
 # Datasets (large archives and extracted imagery)
-data/
+# Root-only: /data/ is the ~5 GB raw scene/interim archive and stays out of git.
+# phase2/data/ and phase3/data/ hold small derived tables and evidence and ARE
+# committed -- that is why this pattern is anchored with a leading slash.
+/data/
 *.zip
+
+# Phase 3 derived rasters: 1488 chips, ~1.5 GB. Re-cut by
+# phase3/scripts/p3_recut_affected.py and the pipeline; never committed.
+phase3/chips/
 
 # Model weights and outputs
 *.pt
@@ -53,6 +60,13 @@ outputs/*
 
 # Logs
 *.log
+# ...except the Phase 3 evidence logs, which are the audit trail for the
+# offset decision and deliberately committed.
+!phase3/logs/*.log
+
+# Raw cached STAC API dump (~22 MB). Regenerable at any time by re-running
+# phase3/scene_pipeline.search_scenes(); not worth versioning.
+phase3/data/inventory_raw.json
 
 # OS / editor cruft
 .DS_Store

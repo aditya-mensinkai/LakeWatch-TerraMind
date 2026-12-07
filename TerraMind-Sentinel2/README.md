@@ -8,6 +8,17 @@ The original workspace was a set of one-off experimental scripts. This package
 turns the working pipeline into reusable functions plus a command-line
 interface so a model can be loaded once and applied to many images.
 
+> **See also**
+> - [`../README.md`](../README.md) — the LakeWatch project as a whole (phases,
+>   data policy, sources and licences).
+> - [`PREPROCESSING_RECIPE.md`](PREPROCESSING_RECIPE.md) — the preprocessing
+>   contract this package implements (current version **v2.2.0**). It fixes the
+>   12-band order and the input scaling, and §3.1 defines the Sentinel-2
+>   processing-baseline **BOA offset rule**, which is *not* uniform for Earth
+>   Search scenes and must be decided per scene empirically. Read it before
+>   feeding multi-year imagery into the model: getting it wrong produces
+>   NaN-free but sign-flipped embeddings, not an obvious error.
+
 ---
 
 ## 1. Project Overview
