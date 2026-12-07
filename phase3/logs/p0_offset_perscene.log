@@ -1,0 +1,81 @@
+# per-scene pooled p1(B04) over all chips | threshold p1 >= 1000 DN
+# scenes in inventory: 687
+
+  ... 50/687
+  ... 100/687
+  ... 150/687
+  ... 200/687
+  ... 250/687
+  ... 300/687
+  ... 350/687
+  ... 400/687
+  ... 450/687
+  ... 500/687
+  ... 550/687
+  ... 600/687
+  ... 650/687
+
+=== offset_status (PB>=04.00 scenes only are decidable) ===
+offset_status
+AGREE_OFFSET_ABSENT     126
+PRE_0400_NO_OFFSET      104
+DISAGREE_UNKNOWN         14
+AGREE_OFFSET_PRESENT      4
+
+=== verdict counts (scenes) ===
+verdict
+OFFSET_ABSENT     244
+OFFSET_PRESENT      4
+
+=== p1 separation ===
+  OFFSET_ABSENT    n= 244 min=      1 p50=    233 p99=    717 max=    902
+  OFFSET_PRESENT   n=   4 min=   1199 p50=   1216 p99=   1329 max=   1332
+
+=== OFFSET_PRESENT scenes (these must be corrected by -1000) ===
+      date                 scene_id  processing_baseline boa_offset_applied  raster_offset     p1  median
+2022-02-02 S2B_43PGQ_20220202_0_L2A                  4.0              False           -0.1 1217.0  2012.0
+2022-02-12 S2B_43PGQ_20220212_0_L2A                  4.0              False           -0.1 1216.0  2072.0
+2022-02-17 S2A_43PGQ_20220217_0_L2A                  4.0              False           -0.1 1332.0  2166.0
+2022-02-27 S2A_43PGQ_20220227_0_L2A                  4.0              False           -0.1 1199.0  2194.0
+
+=== metadata vs empirical cross-tab (scenes) ===
+verdict                                 OFFSET_ABSENT  OFFSET_PRESENT
+processing_baseline boa_offset_applied                               
+0.01                False                          40               0
+2.11                False                          20               0
+2.12                False                           2               0
+2.13                False                           7               0
+2.14                False                          23               0
+3.00                False                           8               0
+3.01                False                           4               0
+4.00                False                           5               4
+                    True                           12               0
+5.00                True                           14               0
+5.09                True                           24               0
+5.10                False                           1               0
+                    True                           21               0
+5.11                False                           8               0
+                    True                           30               0
+5.12                True                           19               0
+5.13                True                            6               0
+
+=== scenes where the earthsearch flag would have misled us: 14 ===
+      date  processing_baseline boa_offset_applied       verdict     p1
+2022-03-14                 4.00              False OFFSET_ABSENT 343.00
+2022-03-19                 5.10              False OFFSET_ABSENT   1.00
+2022-04-18                 4.00              False OFFSET_ABSENT 362.00
+2022-08-01                 4.00              False OFFSET_ABSENT 182.00
+2022-08-16                 4.00              False OFFSET_ABSENT 130.00
+2022-10-25                 4.00              False OFFSET_ABSENT 157.00
+2025-01-22                 5.11              False OFFSET_ABSENT 225.00
+2025-02-01                 5.11              False OFFSET_ABSENT  97.00
+2025-02-11                 5.11              False OFFSET_ABSENT 162.00
+2025-02-16                 5.11              False OFFSET_ABSENT 222.55
+2025-02-21                 5.11              False OFFSET_ABSENT 154.00
+2025-02-26                 5.11              False OFFSET_ABSENT 190.00
+2025-03-03                 5.11              False OFFSET_ABSENT  68.00
+2025-03-08                 5.11              False OFFSET_ABSENT 276.00
+
+# decision margin: highest clean p1 = 902 DN, lowest offset p1 = 1199 DN, gap = 297 DN, threshold 1000 sits 98 DN above the clean max
+
+saved -> C:\Users\datha\Desktop\wop\phase3\data\offset_perscene.csv

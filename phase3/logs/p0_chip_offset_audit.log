@@ -1,0 +1,70 @@
+# auditing 1488 chip files under C:\Users\datha\Desktop\wop\phase3\chips
+
+  ... 250/1488
+  ... 500/1488
+  ... 750/1488
+  ... 1000/1488
+  ... 1250/1488
+
+=== verdict counts ===
+verdict
+OFFSET_ABSENT     1458
+OFFSET_PRESENT      28
+CORRUPT              2
+
+=== chips with a baked-in +1000 offset: 28 ===
+
+by date (all chip_ids collapsed):
+date
+20180906    1
+20190305    1
+20220202    6
+20220212    6
+20220217    6
+20220227    6
+20260904    2
+
+=== min-DN distribution summary (red band) ===
+count    1486.000000
+mean      222.010094
+std       210.704125
+min         0.000000
+25%        95.250000
+50%       163.000000
+75%       283.000000
+max      1319.000000
+
+=== verdict vs declared metadata ===
+pb_float  boa_offset_applied  raster_offset  verdict       
+0.01      False                0.0           OFFSET_ABSENT     239
+                                             OFFSET_PRESENT      1
+2.11      False                0.0           OFFSET_ABSENT     119
+                                             OFFSET_PRESENT      1
+2.12      False                0.0           OFFSET_ABSENT      12
+2.13      False                0.0           OFFSET_ABSENT      42
+2.14      False                0.0           OFFSET_ABSENT     138
+3.00      False                0.0           OFFSET_ABSENT      48
+3.01      False                0.0           OFFSET_ABSENT      24
+4.00      False               -0.1           OFFSET_ABSENT      30
+                                             OFFSET_PRESENT     24
+          True                -0.1           OFFSET_ABSENT      72
+5.00      True                -0.1           OFFSET_ABSENT      84
+5.09      True                -0.1           OFFSET_ABSENT     144
+5.10      False               -0.1           OFFSET_ABSENT       6
+          True                -0.1           OFFSET_ABSENT     126
+5.11      False               -0.1           OFFSET_ABSENT      48
+          True                -0.1           CORRUPT             2
+                                             OFFSET_ABSENT     178
+5.12      True                -0.1           OFFSET_ABSENT     112
+                                             OFFSET_PRESENT      2
+5.13      True                -0.1           OFFSET_ABSENT      36
+
+=== scenes where metadata and empirical check need care: 26 chip rows ===
+boa_offset_applied  verdict       
+False               OFFSET_ABSENT     706
+                    OFFSET_PRESENT     26
+True                CORRUPT             2
+                    OFFSET_ABSENT     752
+                    OFFSET_PRESENT      2
+
+saved -> C:\Users\datha\Desktop\wop\phase3\data\chip_offset_audit.csv , C:\Users\datha\Desktop\wop\phase3\data\chip_offset_audit_summary.json

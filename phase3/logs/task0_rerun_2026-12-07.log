@@ -1,0 +1,58 @@
+PRE: S2B_43PGQ_20220103_0_L2A  pb=03.01  boa_flag=False  sun_el=47.9°  cloud=1.29%
+POST: S2B_43PGQ_20230128_0_L2A  pb=05.09  boa_flag=True  sun_el=50.4°  cloud=0.00%
+
+=== Task 0f: 12-band mapping from Earth Search asset keys ===
+Idx TerraMind name       ES asset key eo_name_old  eo_name_new  wl µm  trap? 
+--------------------------------------------------------------------------------
+  0 COASTAL_AEROSOL      coastal      coastal      coastal      0.443  
+  1 BLUE                 blue         blue         blue         0.49   
+  2 GREEN                green        green        green        0.56   
+  3 RED                  red          red          red          0.665  
+  4 RED_EDGE_1           rededge1     rededge1     rededge1     0.704  
+  5 RED_EDGE_2           rededge2     rededge2     rededge2     0.74   
+  6 RED_EDGE_3           rededge3     rededge3     rededge3     0.783  
+  7 NIR_BROAD            nir          nir          nir          0.842  ⚠️ NIR broad (B08) not narrow
+  8 NIR_NARROW           nir08        nir08        nir08        0.865  ⚠️ narrow NIR (B8A)
+  9 WATER_VAPOR          nir09        nir09        nir09        0.945  ⚠️ WATER VAPOR not NIR
+ 10 SWIR_1               swir16       swir16       swir16       1.61   
+ 11 SWIR_2               swir22       swir22       swir22       2.19   
+
+=== Task 0c: Band medians (pre vs post, harmonised DN = raw uint16) ===
+surface         band     pre_raw  post_raw delta_dn pre_refl post_refl agree<200
+bright_road     blue          850      874      +24   0.0850   0.0874 ✓
+bright_road     green         958     1010      +52   0.0958   0.1009 ✓
+bright_road     red          1029     1144     +115   0.1029   0.1144 ✓
+bright_road     nir          1659     1740      +80   0.1659   0.1740 ✓
+bright_road     nir08        1912     1914       +2   0.1913   0.1915 ✓
+bright_road     nir09        2201     2124      -78   0.2201   0.2124 ✓
+bright_road     swir16       1775     1916     +140   0.1775   0.1915 ✓
+dark_water      blue          576      551      -24   0.0576   0.0551 ✓
+dark_water      green         746      748       +2   0.0746   0.0748 ✓
+dark_water      red           658      752      +94   0.0658   0.0752 ✓
+dark_water      nir          2272     2166     -106   0.2272   0.2166 ✓
+dark_water      nir08        2535     2448      -88   0.2535   0.2448 ✓
+dark_water      nir09        2552     2423     -130   0.2553   0.2423 ✓
+dark_water      swir16       1884     1990     +106   0.1884   0.1990 ✓
+
+=== Task 0d: Chip band medians vs TerraMind pre-training means ===
+band         TM_mean  pre_med  post_med pre_ratio post_ratio
+coastal          1390      573      579     0.412     0.416
+blue             1503      714      735     0.475     0.489
+green            1718      922      946     0.537     0.551
+red              1854      920     1020     0.496     0.550
+rededge1         2199     1255     1328     0.571     0.604
+rededge2         2780     1897     1847     0.682     0.664
+rededge3         2987     2131     2043     0.713     0.684
+nir              3083     2161     2141     0.701     0.694
+nir08            3132     2256     2184     0.720     0.697
+nir09            3163     2259     2173     0.714     0.687
+swir16           2425     2092     2125     0.863     0.876
+swir22           1858     1610     1699     0.867     0.915
+
+=== Task 0e: Token-level cosine similarity pre vs post ===
+  raw (no harmonisation needed — both already no-offset):
+    cosine mean=0.9946  min=0.9853  max=0.9991
+  wrong: post subtract 1000 (wrong for ES COGs):
+    cosine mean=0.9703  min=0.9586  max=0.9849
+
+Results saved to phase3/data/task0_results.json

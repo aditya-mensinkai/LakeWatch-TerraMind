@@ -19,3 +19,8 @@ numpy
 # These versions are documented for reference, not pinned as strict
 # requirements. torchvision and timm are pulled in by terratorch.
 # ---------------------------------------------------------------------------
+
+# Phase 3 additions (2026-12-03)
+# pystac-client pulls in pystac and all pystac-ext-* extensions (pure Python).
+# Pin the client; extensions are pinned transitively.
+pystac-client==0.9.1

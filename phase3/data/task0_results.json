@@ -1,0 +1,15 @@
+{
+ "pre_scene": "S2B_43PGQ_20220103_0_L2A",
+ "post_scene": "S2B_43PGQ_20230128_0_L2A",
+ "pre_pb": "03.01",
+ "post_pb": "05.09",
+ "pre_boa_flag": false,
+ "post_boa_flag": true,
+ "finding": "Earth Search COGs store raw uint16 = reflectance*10000 (no-offset) for ALL scenes regardless of processing baseline.  raster:bands offset=-0.1 describes original ESA encoding, NOT the actual COG content.  boa_offset_applied=True means offset has been removed.  Harmonisation rule: harmonised_DN = raw_uint16 always.",
+ "collection": "sentinel-2-l2a",
+ "band_key_traps": {
+  "nir": "\u26a0\ufe0f NIR broad (B08) not narrow",
+  "nir08": "\u26a0\ufe0f narrow NIR (B8A)",
+  "nir09": "\u26a0\ufe0f WATER VAPOR not NIR"
+ }
+}

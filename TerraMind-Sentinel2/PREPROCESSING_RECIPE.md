@@ -1,10 +1,22 @@
 # PREPROCESSING RECIPE — TerraMind S2L2A embeddings
 
-**Recipe version: `v2.0.0`** (module `tm_preprocess.py`, constant
+**Recipe version: `v2.2.0`** (module `tm_preprocess.py`, constant
 `PREPROCESSING_RECIPE_VERSION`). Every embedding `.npz` written by
-`save_chip_embeddings()` records this version; any embedding without it (or
-with `v1`/absent, i.e. the legacy `.npy` outputs) used the old, flawed
-recipe and must be regenerated before cross-date comparison.
+`save_chip_embeddings()` records this version.
+
+Change history:
+
+- **v2.2.0 (2026-12-07)** — **CORRECTS v2.1.0's offset rule, which was
+  wrong.** v2.1.0 asserted that Earth Search COGs are no-offset in *all*
+  cases. A multi-scene audit shows the stored convention is *not* uniform:
+  4 scenes in Feb 2022 carry the un-removed ESA `BOA_ADD_OFFSET = +1000`.
+  Under v2.1.0 those scenes were ingested ~1000 DN too bright, which is a
+  false step change inside the baseline window. The rule is now
+  per-scene and empirically verified — see §3.1. **24 already-cut chips
+  are affected and must be re-cut.**
+- **v2.1.0 (2026-12-03)** — Section 3 updated with the first Earth Search
+  Task 0 finding (single-scene pair). Superseded by v2.2.0.
+- **v2.0.0** — by-name bands, fixed-grid chipping, TerraMind standardization.
 
 ---
 
@@ -52,30 +64,102 @@ stacks) and ignored.
 
 ## 3. Input scaling (VERIFIED against TerraMind 1.0 pre-training)
 
-1. Inputs are **raw L2A DN** (reflectance × 10000), not divided by 10000.
-2. If the product is processing baseline ≥ 04.00 and the radiometric
-   offset was not yet applied, add `BOA_ADD_OFFSET = -1000`
-   (`boa_offset=-1000`), reproducing pre-04.00-equivalent DN. If the
-   GeoTIFF already contains offset-applied reflectance ×10000, use
-   `boa_offset=0`. **This choice must be recorded per data source.**
-   (ESA Sentinel-2 products after PB 04.00 carry the −1000 BOA offset;
-   whether TerraMind's TerraMesh pre-training data was offset-corrected is
-   not documented — flagged as an open question in PHASE1_REPORT.md.)
-3. Standardize per band with the TerraMind 1.0 S2L2A pre-training
-   statistics (DN units):
+1. Inputs are **raw L2A DN** (reflectance × 10000, no-offset convention),
+   not divided by 10000.
+
+2. **Source-specific offset rule (MUST be declared per data source):**
+
+   | Data source | BOA offset rule | Evidence |
+   |---|---|---|
+   | **Earth Search (Element84) `sentinel-2-l2a`** | **NOT uniform — decide per scene empirically (§3.1).** The majority of scenes are no-offset (`harmonised_DN = raw_uint16`). A minority carry the un-removed ESA `BOA_ADD_OFFSET = +1000` and MUST be corrected (`harmonised_DN = raw_uint16 - 1000`). Neither `earthsearch:boa_offset_applied` nor `raster:bands.offset` predicts this reliably. | VERIFIED Phase 3 Task 0 re-run, 2026-12-07 (§3.1). |
+   | ESA CDSE / raw ESA products (not via Earth Search) | `boa_offset = -1000` for processing baseline ≥ 04.00 (scenes after 25 Jan 2022); `boa_offset = 0` for pb < 04.00. Apply as: `harmonised_DN = raw_DN + boa_offset`. | ESA S2 MPC documentation. UNVERIFIED for CDSE COGs — verify empirically before use. |
+   | Planetary Computer `sentinel-2-l2a` | UNKNOWN — verify empirically before use with the test in §3.1. | — |
+
+3. **Earth Search harmonization rule (ADOPTED for Phase 3), per scene:**
+   ```
+   if scene carries the un-removed offset:  harmonised_DN = raw_uint16 - 1000
+   else:                                    harmonised_DN = raw_uint16
+   ```
+   `earthsearch:boa_offset_applied` and `raster:bands.offset` are recorded
+   per scene for audit but are **not sufficient to decide** — see §3.1.
+
+### 3.1 Per-scene offset determination (REQUIRED; supersedes "no offset ever")
+
+**Why the flag cannot be trusted.** Recorded for every scene:
+
+| signal | pre-04.00 | pb ≥ 04.00, flag False | pb ≥ 04.00, flag True |
+|---|---|---|---|
+| `earthsearch:boa_offset_applied` | `False` (250) | `False` (22) | `True` (414) |
+| declared `raster:bands.offset` | `0` | `-0.1` | `-0.1` |
+| **empirical verdict** | no offset (250) | **4 offset / 18 no offset** | no offset (414) |
+
+The 22 `pb ≥ 04.00, flag=False` scenes split *both ways*, so the flag has
+no predictive power for them. The declared `raster:bands.offset` is `-0.1`
+for every `pb ≥ 04.00` scene including the 4 that genuinely carry it, so it
+cannot separate them either.
+
+**The test (physical, per scene).** An un-removed `+1000` offset shifts
+*every* pixel, so an affected scene has essentially **no dark pixels**. Over
+the ~300 000 pixels covered by a scene's chips (urban + lake + margins),
+there are always shadows and water. Therefore, pooling all of a scene's
+chip B04 pixels:
+
+```
+OFFSET PRESENT   iff   p1(B04) >= 1000 DN   AND   frac(B04 < 500 DN) <= 0.001
+OFFSET ABSENT    otherwise
+```
+
+Definitional guard: `BOA_ADD_OFFSET` did not exist before baseline 04.00
+(introduced 2022-01-25), so any `pb < 04.00` scene is offset-free by
+construction. A scene where the empirical verdict contradicts the metadata
+is marked `offset_status = UNKNOWN` and REJECTed — never guessed.
+
+**Measured separation** (687 scenes, `phase3/data/offset_perscene.csv`):
+
+| verdict | scenes | min p1 | median p1 | max p1 |
+|---|---|---|---|---|
+| OFFSET_ABSENT | 244 | 1 | 233 | **902** |
+| OFFSET_PRESENT | **4** | **1199** | 1216 | 1332 |
+
+Gap = 297 DN; the threshold sits 98 DN above the highest clean scene. The
+"clean" tail above 600 DN consists of genuinely bright dry-season scenes
+(2018-03 / 2019-03 / 2021-04), all `pb < 04.00` and therefore incapable of
+carrying the offset.
+
+**Affected scenes in the current archive (all `pb 4.00`, `flag=False`):**
+
+| date | scene_id | pooled p1(B04) |
+|---|---|---|
+| 2022-02-02 | `S2B_43PGQ_20220202_0_L2A` | 1217 |
+| 2022-02-12 | `S2B_43PGQ_20220212_0_L2A` | 1216 |
+| 2022-02-17 | `S2A_43PGQ_20220217_0_L2A` | 1332 |
+| 2022-02-27 | `S2A_43PGQ_20220227_0_L2A` | 1199 |
+
+Independent confirmation at chip level: for these dates **0.0 % of pixels
+in every chip fall below 1000 DN** and the per-chip minimum is 1092–1282
+DN, whereas every other date has minima of 0–283 DN and 8–77 % of pixels
+below 1000 DN. An additive shift of ≈ +1000 DN moves p1, p5, p50 and p95
+together, which is what the data shows.
+
+> **Phase 3 consequence.** These 4 scenes are in the **baseline window
+> (Oct–Feb)** and all 4 were ACCEPTed, so their 24 chip files (6 chips per
+> scene: 3 Bellandur + 3 Varthur) were cut under v2.1.0 and are ~1000 DN
+> too bright. They must be re-cut. Until then, any multi-year baseline
+> containing Feb 2022 has a false step change of roughly +1000 DN.
+
+4. Standardize per band with the TerraMind 1.0 S2L2A pre-training
+   statistics (DN units, no-offset convention):
    - mean = [1390.458, 1503.317, 1718.197, 1853.910, 2199.100, 2779.975,
      2987.011, 3083.234, 3132.220, 3162.988, 2424.884, 1857.648]
    - std = [2106.761, 2141.107, 2038.973, 2134.138, 2085.321, 1889.926,
      1820.257, 1871.918, 1753.829, 1797.379, 1434.261, 1334.311]
-   Sources: terratorch `v1_pretraining_mean/std`; official IBM/terramind
-   notebook ("We use the pre-training values here"); openEO example
-   ("Standardization is baked into the ONNX graph, so raw S2 L2A DN go
-   straight in").
-4. The input units must be declared explicitly (`dn` or `reflectance`);
-   there is no auto-detection in the new pipeline. The legacy
-   `max > 2.0` heuristic is deprecated (kept only in the untouched legacy
-   module).
-5. NaN (edge/nodata) pixels are filled with 0 AFTER standardization
+   Sources: terratorch `v1_pretraining_mean/std` (VERIFIED Phase 1);
+   official IBM/terramind notebook; openEO example.
+
+5. The input units must be declared explicitly (`dn`); there is no
+   auto-detection. The legacy `max > 2.0` heuristic is deprecated.
+
+6. NaN/nodata pixels are filled with 0 AFTER standardization
    (= the pre-training mean).
 
 ## 4. Chipping (fixed geographic grid)

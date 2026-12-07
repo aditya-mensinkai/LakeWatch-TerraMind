@@ -1,6 +1,8 @@
 """New, geographically-aware preprocessing for TerraMind S2L2A embeddings.
 
-Version: PREPROCESSING_RECIPE_VERSION = 'v2.0.0'
+Version: PREPROCESSING_RECIPE_VERSION = 'v2.2.0'
+(see PREPROCESSING_RECIPE.md §3.1 — the Earth Search BOA offset is NOT
+uniform and must be decided per scene empirically.)
 
 This module is additive: the legacy pipeline in ``inference_sentinel2.py``
 (13-band index-10 drop, /10000 scaling, whole-image resize) is untouched and
@@ -34,13 +36,24 @@ Evidence for band order and normalization (quoted):
   * TerraMindViT.forward applies no internal scaling (terramind_vit.py),
     so the caller must standardize.
 
-Sentinel-2 processing baseline >= 04.00 note (UNKNOWN / explicitly
-parameterised): L2A BOA products carry BOA_ADD_OFFSET = -1000. TerraMesh
-pre-training statistics are DN values; whether the pre-training data was
-offset-corrected is not documented. Pass ``boa_offset=-1000`` (and
-``boa_scale`` if changed) when your GeoTIFF stores raw baseline>=04.00 DN
-without the offset applied; pass 0 when the offset is already applied or the
-product predates PB 04.00. Documented, not guessed.
+Sentinel-2 processing baseline >= 04.00 note (VERIFIED, per scene):
+L2A BOA products carry BOA_ADD_OFFSET = -1000 (introduced 2022-01-25),
+i.e. stored DN = reflectance x 10000 + 1000. Pass ``boa_offset=-1000``
+(and ``boa_scale`` if changed) when the GeoTIFF stores raw baseline>=04.00
+DN with the offset still present; pass 0 when the offset is already
+applied or the product predates PB 04.00.
+
+For Earth Search (Element84) `sentinel-2-l2a` COGs the convention is NOT
+uniform: most scenes are already offset-free, but a minority (4 scenes in
+the 2017-2026 Bellandur archive, all Feb 2022) still carry the +1000
+offset. Neither ``earthsearch:boa_offset_applied`` nor the declared
+``raster:bands.offset`` predicts which. Decide per scene with the
+empirical test in PREPROCESSING_RECIPE.md §3.1:
+
+    OFFSET PRESENT iff p1(B04) >= 1000 DN AND frac(B04 < 500 DN) <= 0.001
+
+over the scene's pooled chip pixels. Never infer the convention from the
+date or from the flag alone.
 """
 
 from __future__ import annotations
@@ -57,7 +70,7 @@ from rasterio.crs import CRS
 from rasterio.transform import Affine, from_origin
 from rasterio.warp import Resampling, reproject
 
-PREPROCESSING_RECIPE_VERSION = "v2.0.0"
+PREPROCESSING_RECIPE_VERSION = "v2.2.0"
 
 # ---------------------------------------------------------------------------
 # Band bookkeeping

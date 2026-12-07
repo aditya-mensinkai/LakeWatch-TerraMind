@@ -1,0 +1,13 @@
+{
+ "threshold_p1_DN": 1000.0,
+ "n_scenes": 248,
+ "offset_present_scenes": [
+  "2022-02-02",
+  "2022-02-12",
+  "2022-02-17",
+  "2022-02-27"
+ ],
+ "clean_max_p1": 902.0,
+ "offset_min_p1": 1199.0,
+ "margin_DN": 297.0
+}
