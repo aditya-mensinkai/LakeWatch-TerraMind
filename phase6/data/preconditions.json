@@ -1,0 +1,130 @@
+{
+ "checks": [
+  {
+   "check": "PHASE5_REPORT.md exists",
+   "ok": true,
+   "detail": "phase5\\PHASE5_REPORT.md",
+   "blocking": true
+  },
+  {
+   "check": "report states a status",
+   "ok": true,
+   "detail": "status line: COMPLETE",
+   "blocking": true
+  },
+  {
+   "check": "report states a verdict",
+   "ok": true,
+   "detail": "verdict paragraph present",
+   "blocking": true
+  },
+  {
+   "check": "changes for Phase 6 are listed",
+   "ok": true,
+   "detail": "PHASE5_REPORT.md section 13 lists 6 required changes",
+   "blocking": true
+  },
+  {
+   "check": "registry v3 present",
+   "ok": true,
+   "detail": "phase5\\registry\\lakewatch_v3.gpkg",
+   "blocking": true
+  },
+  {
+   "check": "registry v2 present (read-only source)",
+   "ok": true,
+   "detail": "phase2\\registry\\lakewatch.gpkg",
+   "blocking": true
+  },
+  {
+   "check": "token map has class + sub_zone + water_class",
+   "ok": true,
+   "detail": "1176 tokens, columns ['class', 'sub_zone', 'water_class']",
+   "blocking": true
+  },
+  {
+   "check": "INTERIOR / SHORELINE classes populated",
+   "ok": true,
+   "detail": "owned INTERIOR 117, all classes {'OUTSIDE': 940, 'SHORELINE': 119, 'INTERIOR': 117}",
+   "blocking": true
+  },
+  {
+   "check": "store file tokens_L5.npy",
+   "ok": true,
+   "detail": "895.9 MB",
+   "blocking": true
+  },
+  {
+   "check": "store file tokens_L11.npy",
+   "ok": true,
+   "detail": "895.9 MB",
+   "blocking": true
+  },
+  {
+   "check": "store file metadata.parquet",
+   "ok": true,
+   "detail": "0.1 MB",
+   "blocking": true
+  },
+  {
+   "check": "store file manifest.json",
+   "ok": true,
+   "detail": "0.0 MB",
+   "blocking": true
+  },
+  {
+   "check": "no stale embeddings",
+   "ok": true,
+   "detail": "1488 stored chips checked, 0 stale",
+   "blocking": true
+  },
+  {
+   "check": "store covers both layers",
+   "ok": true,
+   "detail": "layer_index values ['5,11']",
+   "blocking": true
+  },
+  {
+   "check": "registry_version recorded in the store manifest",
+   "ok": false,
+   "detail": "KNOWN GAP, non-blocking: Phase 5 REGISTRY_V3_PROPOSAL section 2.4 asked for this and it is still absent from the manifest. Embeddings are per-token and class-independent, so labelling is unaffected; the gap only means a later class-based query cannot be traced to a registry version from the store alone.",
+   "blocking": false
+  },
+  {
+   "check": "observation table present",
+   "ok": true,
+   "detail": "1488 rows, 248 scenes, 6 chips, recipe ['v2.2.0']",
+   "blocking": true
+  },
+  {
+   "check": "observation table carries the Phase 3 offset rule",
+   "ok": true,
+   "detail": "offset_applied values [np.int64(-1000), np.int64(0)]",
+   "blocking": true
+  },
+  {
+   "check": "split constants available",
+   "ok": true,
+   "detail": "baseline 2017-10-01..2024-02-29; held-out 2024-10-01..2026-11-30; gap 2024-03-01..2024-09-30",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 FREEZE.json hashes still verify",
+   "ok": true,
+   "detail": "7 artefacts, frozen 2026-12-07T17:36:21.389639+00:00",
+   "blocking": true
+  },
+  {
+   "check": "view angle: Phase 5 F9 refined",
+   "ok": true,
+   "blocking": false,
+   "detail": "217/929 scenes present; span 7.112-7.430 deg"
+  }
+ ],
+ "blocking_checks_passed": true,
+ "n_blocking": 18,
+ "non_blocking_failures": [
+  "registry_version recorded in the store manifest"
+ ],
+ "phase5_literal_ready_string_absent": true
+}

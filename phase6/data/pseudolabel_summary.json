@@ -1,0 +1,83 @@
+{
+ "version": "1.0.0",
+ "purpose": "TRAINING VOLUME ONLY -- never a test set",
+ "stac_wavelengths_nm": {
+  "green": 560.0,
+  "red": 665.0,
+  "nir": 842.0,
+  "swir1": 1610.0
+ },
+ "fai_interpolation_factor": 0.1873015873015873,
+ "offset_rule": "chips already harmonised by recipe v2.2.0; offset_applied verified per chip, not re-derived",
+ "thresholds": {
+  "mndwi_water": 0.0,
+  "ndvi_low": 0.2,
+  "ndvi_mat": 0.4,
+  "mndwi_veg": 0.0,
+  "fai_bloom": 0.0,
+  "dominant_min": 0.5
+ },
+ "absolute_perturbations": {
+  "mndwi_water": 0.02,
+  "ndvi_low": 0.02,
+  "ndvi_mat": 0.02,
+  "mndwi_veg": 0.02,
+  "fai_bloom": 0.002
+ },
+ "relative_perturbations": {
+  "mndwi_water": 0.0,
+  "ndvi_low": 0.020000000000000004,
+  "ndvi_mat": 0.04000000000000001,
+  "mndwi_veg": 0.0,
+  "fai_bloom": 0.0,
+  "dominant_min": 0.05
+ },
+ "relative_perturbation_note": "+/-10% relative is a no-op for the three thresholds sitting at exactly 0.0",
+ "dominant_flip_share": {
+  "mndwi_water_minus_abs": 0.006284973666886109,
+  "mndwi_water_plus_abs": 0.005228906078560456,
+  "ndvi_low_minus_abs": 0.06984789883695414,
+  "ndvi_low_plus_abs": 0.05943123217028747,
+  "ndvi_mat_minus_abs": 0.037318959842001315,
+  "ndvi_mat_plus_abs": 0.03895449308755761,
+  "mndwi_veg_minus_abs": 0.0003325927145051569,
+  "mndwi_veg_plus_abs": 0.0003600230414746544,
+  "fai_bloom_minus_abs": 8.229098090849243e-05,
+  "fai_bloom_plus_abs": 0.00010972130787798991,
+  "ndvi_low_minus_rel": 0.06984789883695414,
+  "ndvi_low_plus_rel": 0.05943123217028747,
+  "ndvi_mat_minus_rel": 0.07139428351985956,
+  "ndvi_mat_plus_rel": 0.07525853083168751,
+  "dominant_min_minus_rel": 0.0846259874917709,
+  "dominant_min_plus_rel": 0.09790569453587887
+ },
+ "n_tokens": 291648,
+ "n_uncertain": 73365,
+ "n_confident": 218283,
+ "class_balance_all": {
+  "emergent_shore_veg_frac": 99984,
+  "bare_built_other_frac": 89245,
+  "mixed": 63267,
+  "algal_bloom_frac": 25440,
+  "open_water_frac": 8610,
+  "floating_mat_frac": 5102
+ },
+ "class_balance_lake_tokens": {
+  "emergent_shore_veg_frac": 30958,
+  "mixed": 7657,
+  "open_water_frac": 5906,
+  "floating_mat_frac": 5102,
+  "bare_built_other_frac": 4990,
+  "algal_bloom_frac": 3915
+ },
+ "class_balance_confident_lake_tokens": {
+  "emergent_shore_veg_frac": 28770,
+  "open_water_frac": 5389,
+  "floating_mat_frac": 4803,
+  "bare_built_other_frac": 3886,
+  "mixed": 3540,
+  "algal_bloom_frac": 1804
+ },
+ "separability_warning": "floating mat, algal bloom and emergent shore vegetation are NOT separable by these indices. The mat/shore split here is POSITIONAL (JRC core_overlap >= 0.05) and inherits that geometry's error.",
+ "circularity": "THESE LABELS ARE THE INDICES. A model trained on them can only learn to reproduce MNDWI/NDVI/FAI. They are training volume and a stratification guide; they are never evidence that TerraMind adds value, and never the test set."
+}

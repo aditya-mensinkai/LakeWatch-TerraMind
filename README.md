@@ -30,6 +30,9 @@ assumptions and the dated ground-truth event table.
 | `phase4/` | TerraMind embedding store: 1488 chips × 196 tokens × 768 dims, two layers, lineage + read API | 1.80 GB store |
 | `phase5/` | Baseline, drift calibration, confounder tests, absolute indicator layer, held-out check | `PHASE5_REPORT.md` |
 | `phase5/registry/lakewatch_v3.gpkg` | Registry **v3.0.0** — adds `water_class`, leaves `class` untouched | supersedes 2.0.0 |
+| `phase6/` | Label schema, labelling guide, index pseudo-labels, 419-token labelling kit, frozen splits | **awaiting human labels** |
+| `phase6/LABELLING_GUIDE.md` | Annotator-facing guide v1.0.0 | needs two annotators |
+| `phase6/ANNOTATOR_INSTRUCTIONS.md` | Handover: exactly what an annotator does | start here |
 
 Phases build strictly in order: **Phase 0** scope → **Phase 1** recipe/pipeline →
 **Phase 2** spatial registry → **Phase 3** time series → *(Phase 4+)* embeddings,
@@ -199,6 +202,34 @@ harmonisation contract — c1 items carry no `earthsearch:boa_offset_applied`.
 - **A frozen baseline bank goes blind ~22 months after the baseline ends** —
   16 of 34 held-out scenes are unscorable under the frozen bank. The operational
   bank must expand.
+- **Phase 6 verdict: not enough labels to proceed to Phase 7** — and that is the
+  only thing missing. Schema v1.0.0, guide v1.0.0, 291 648 pseudo-labelled tokens
+  (25.2 % held out as uncertain and never used for training), a 419-token kit
+  with inclusion weights and a measured design effect, a frozen date-blocked
+  split, and QC machinery proven on synthetic sheets. **The labels are the
+  blocker; the annotators are the next step.** See
+  [`phase6/ANNOTATOR_INSTRUCTIONS.md`](phase6/ANNOTATOR_INSTRUCTIONS.md) and
+  [`phase6/PHASE6_REPORT.md`](phase6/PHASE6_REPORT.md).
+- **Index pseudo-labels are circular by construction** and are never a test set:
+  a model trained on them can only learn to reproduce MNDWI/NDVI/FAI. They are
+  training volume and a stratification guide only, and live in files separate
+  from any human label file.
+- **`algal_bloom` is not a usable pseudo-label class.** 53.9 % of its index
+  labels flip under a ±10 % threshold move — three times the rate of any other
+  class, and it halves under the confidence filter. `floating_mat`, which the
+  brief predicted would be the rare fragile class, is in fact the **most**
+  stable (5.9 %). Bloom stays in the human schema, out of pseudo-label training.
+- **Mat and shore vegetation are spectrally indistinguishable** — the same
+  `NDVI > 0.4`, `MNDWI < 0` — so the kit shows a 480 m context crop, and the
+  water/land boundary is the call the labels are most needed for.
+- **Glint is geometrically excluded at this tile.** The view is never closer than
+  **26.66°** to the specular sun beam, which is why `glint_flag` is never true.
+  *Corrected:* Phase 5 called view angle untestable because `relative_orbit` is
+  constant; the incidence angle does exist in the Phase 3 archive, it just spans
+  only **0.318°**. Same verdict, better reason.
+- **Textbook sample-size maths is wrong here by 15×** unless you cluster it.
+  Tokens within one (chip, date) have ICC 0.279; sampling whole chip-dates gives
+  a design effect of 17.19, the capped frame gives 1.11.
 - **Context dependence is local.** A cloud within 200 m of a lake token moves it
   by ~1.6 %; beyond 500 m the effect is ≤ 0.3 %. No mitigation is applied yet.
 - **NE_INFLOW / S_OUTLET do not read as water at 10 m** in any baseline

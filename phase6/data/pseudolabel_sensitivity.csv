@@ -1,0 +1,17 @@
+variant,dominant_flip_share,is_relative_move
+mndwi_water_minus_abs,0.006284973666886109,False
+mndwi_water_plus_abs,0.005228906078560456,False
+ndvi_low_minus_abs,0.06984789883695414,False
+ndvi_low_plus_abs,0.05943123217028747,False
+ndvi_mat_minus_abs,0.037318959842001315,False
+ndvi_mat_plus_abs,0.03895449308755761,False
+mndwi_veg_minus_abs,0.0003325927145051569,False
+mndwi_veg_plus_abs,0.0003600230414746544,False
+fai_bloom_minus_abs,8.229098090849243e-05,False
+fai_bloom_plus_abs,0.00010972130787798991,False
+ndvi_low_minus_rel,0.06984789883695414,True
+ndvi_low_plus_rel,0.05943123217028747,True
+ndvi_mat_minus_rel,0.07139428351985956,True
+ndvi_mat_plus_rel,0.07525853083168751,True
+dominant_min_minus_rel,0.0846259874917709,True
+dominant_min_plus_rel,0.09790569453587887,True

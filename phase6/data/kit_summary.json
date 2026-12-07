@@ -1,0 +1,39 @@
+{
+ "seed": 20261207,
+ "version": "1.0.0",
+ "universe_lake_tokens": 58528,
+ "n_sampled": 419,
+ "design": {
+  "srs": 100,
+  "stratified": 200,
+  "hard_cases": 60,
+  "varthur_transfer": 60,
+  "cap_per_chip_date": 6
+ },
+ "stratum_counts": {
+  "SRS_all": 100,
+  "varthur_transfer": 60,
+  "strat:algal_bloom_frac": 40,
+  "strat:open_water_frac": 40,
+  "strat:bare_built_other_frac": 40,
+  "strat:emergent_shore_veg_frac@MAIN_BASIN": 40,
+  "strat:floating_mat_frac": 39,
+  "hard:boundary": 20,
+  "hard:uncertain": 20,
+  "hard:turbid": 20
+ },
+ "double_label_n": 95,
+ "double_label_share": 0.2,
+ "gap_limit_days": 60,
+ "design_effect": {
+  "icc": 0.27922251508847273,
+  "de_if_whole_clusters": 17.19490587513142,
+  "de_this_frame": 1.1094626471110955,
+  "mean_cluster_universe": 59.0,
+  "mean_cluster_sample": 1.3920265780730896
+ },
+ "images_written": 419,
+ "images_missing_chips": [],
+ "no_pseudolabel_in_kit": true,
+ "weights_note": "inclusion_weight = stratum universe size / n drawn, per row. The SRS arm carries the unbiased prevalence and pseudo-label error; the enrichment arms must be DOWN-WEIGHTED when reconstructing prevalence, or rare classes are massively over-represented."
+}

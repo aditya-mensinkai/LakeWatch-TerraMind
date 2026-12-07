@@ -1,0 +1,113 @@
+{
+ "version": "1.0.0",
+ "frozen_utc": "2026-12-07T18:25:09.388235+00:00",
+ "status": "FROZEN BEFORE ANY HUMAN LABEL EXISTS",
+ "rule": {
+  "unit": "kit_id = one (token, date) observation",
+  "primary_block": "date block: season-year (Oct-Feb) or calendar month",
+  "assignment": "blocks ordered chronologically, alternate VALIDATION, TEST, VALIDATION, ...",
+  "forced_test": "any block touching 2024-10-01..2026-11-30 goes to TEST",
+  "varthur": "separate TRANSFER split, never mixed with Bellandur",
+  "chip_blocking": "NOT possible: the whole water core is in BEL_001_001, so a chip split would put the water core on one side only"
+ },
+ "blocks_forced_to_test": [
+  "SY2024-25",
+  "M2025-04",
+  "SY2025-26",
+  "M2026-04",
+  "M2026-06"
+ ],
+ "block_to_split": {
+  "SY2016-17": "VALIDATION",
+  "M2017-03": "TEST",
+  "M2017-04": "VALIDATION",
+  "M2017-05": "TEST",
+  "SY2017-18": "VALIDATION",
+  "M2018-03": "TEST",
+  "M2018-04": "VALIDATION",
+  "M2018-05": "TEST",
+  "M2018-09": "VALIDATION",
+  "SY2018-19": "TEST",
+  "M2019-03": "VALIDATION",
+  "M2019-04": "TEST",
+  "M2019-05": "VALIDATION",
+  "SY2019-20": "TEST",
+  "M2020-03": "VALIDATION",
+  "M2020-04": "TEST",
+  "M2020-05": "VALIDATION",
+  "SY2020-21": "TEST",
+  "M2021-03": "VALIDATION",
+  "M2021-04": "TEST",
+  "M2021-05": "VALIDATION",
+  "M2021-06": "TEST",
+  "SY2021-22": "VALIDATION",
+  "M2022-03": "TEST",
+  "M2022-04": "VALIDATION",
+  "M2022-05": "TEST",
+  "M2022-06": "VALIDATION",
+  "M2022-08": "TEST",
+  "M2022-09": "VALIDATION",
+  "SY2022-23": "TEST",
+  "M2023-03": "VALIDATION",
+  "M2023-04": "TEST",
+  "M2023-05": "VALIDATION",
+  "M2023-06": "TEST",
+  "SY2023-24": "VALIDATION",
+  "M2024-03": "TEST",
+  "M2024-04": "VALIDATION",
+  "M2024-05": "TEST",
+  "SY2024-25": "TEST",
+  "M2025-03": "TEST",
+  "M2025-04": "TEST",
+  "M2025-05": "TEST",
+  "SY2025-26": "TEST",
+  "M2026-03": "TEST",
+  "M2026-04": "TEST",
+  "M2026-05": "TEST",
+  "M2026-06": "TEST",
+  "SY2026-27": "TEST"
+ },
+ "split_sizes": {
+  "TEST": 232,
+  "VALIDATION": 127,
+  "TRANSFER": 60
+ },
+ "class_counts_by_split": {
+  "algal_bloom_frac": {
+   "TEST": 28,
+   "TRANSFER": 6,
+   "VALIDATION": 22
+  },
+  "bare_built_other_frac": {
+   "TEST": 30,
+   "TRANSFER": 7,
+   "VALIDATION": 21
+  },
+  "emergent_shore_veg_frac": {
+   "TEST": 71,
+   "TRANSFER": 31,
+   "VALIDATION": 32
+  },
+  "floating_mat_frac": {
+   "TEST": 41,
+   "TRANSFER": 2,
+   "VALIDATION": 21
+  },
+  "mixed": {
+   "TEST": 14,
+   "TRANSFER": 9,
+   "VALIDATION": 7
+  },
+  "open_water_frac": {
+   "TEST": 48,
+   "TRANSFER": 5,
+   "VALIDATION": 24
+  }
+ },
+ "warnings": [],
+ "sha256": {
+  "split_assignment.csv": "e322004b8b1c7e66838e42146a368e24ea0ff576c85306c7d685f809a7371d76",
+  "sample_frame.parquet": "d6533a452e62013105155630600cbe3717b8fd116cd081582422323b56ee2197",
+  "pseudolabels_all.parquet": "b80ad71087449ef19ef916ddf97ef356d55106c61400ae0572f57f70c240fedb"
+ }
+}
