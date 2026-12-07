@@ -1,0 +1,88 @@
+{
+ "checks": [
+  {
+   "check": "PHASE6_REPORT.md exists",
+   "ok": true,
+   "detail": "phase6\\PHASE6_REPORT.md",
+   "blocking": true
+  },
+  {
+   "check": "PHASE6_REPORT.md verdict allows proceeding",
+   "ok": false,
+   "detail": "verdict reads: 'NOT ENOUGH LABELS TO PROCEED TO PHASE 7' -- it does NOT allow proceeding",
+   "blocking": true
+  },
+  {
+   "check": "frozen split manifest exists",
+   "ok": true,
+   "detail": "phase6\\data\\split_manifest.json",
+   "blocking": true
+  },
+  {
+   "check": "split_assignment.csv matches the manifest hash",
+   "ok": true,
+   "detail": "e322004b8b1c7e66 vs e322004b8b1c7e66",
+   "blocking": true
+  },
+  {
+   "check": "human labels exist",
+   "ok": false,
+   "detail": "0 usable rows found; the kit template and manifest are empty of labels",
+   "blocking": true
+  },
+  {
+   "check": "documented annotator agreement exists",
+   "ok": false,
+   "detail": "no label_qc.json -- agreement cannot be computed without labels",
+   "blocking": true
+  },
+  {
+   "check": "no stale embeddings",
+   "ok": true,
+   "detail": "1488 stored chips checked, 0 stale",
+   "blocking": true
+  },
+  {
+   "check": "Phase 4 context-dependence available",
+   "ok": true,
+   "detail": "phase4\\data\\context_dependence.csv (9.4 KB)",
+   "blocking": true
+  },
+  {
+   "check": "Phase 4 batch-effect findings available",
+   "ok": true,
+   "detail": "PHASE4_REPORT.md section 5.4 present",
+   "blocking": true
+  }
+ ],
+ "blocking_failures": [
+  "PHASE6_REPORT.md verdict allows proceeding",
+  "human labels exist",
+  "documented annotator agreement exists"
+ ],
+ "proceed": false,
+ "human_labelled_rows": 0,
+ "candidate_files": [
+  {
+   "path": "phase6\\data\\split_assignment.csv",
+   "rows": 419,
+   "usable_rows": 0,
+   "why": "does not carry all five fraction columns"
+  },
+  {
+   "path": "phase6\\kit\\kit_manifest.csv",
+   "rows": 419,
+   "usable_rows": 0,
+   "why": "does not carry all five fraction columns"
+  },
+  {
+   "path": "phase6\\kit\\LABELLING_SHEET_TEMPLATE.csv",
+   "rows": 419,
+   "usable_rows": 0,
+   "annotators": [
+    NaN
+   ],
+   "why": "template or manifest only"
+  }
+ ]
+}
