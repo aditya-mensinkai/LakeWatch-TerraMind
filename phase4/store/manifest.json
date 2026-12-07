@@ -1,0 +1,58 @@
+{
+ "format_version": "1.0.0",
+ "created_utc": "2026-12-07T16:14:22.798364+00:00",
+ "n_rows": 1488,
+ "layers": [
+  5,
+  11
+ ],
+ "dtype": "float32",
+ "index": [
+  "lake_id",
+  "chip_id",
+  "datetime"
+ ],
+ "arrays": {
+  "L5": {
+   "tokens": [
+    1488,
+    196,
+    768
+   ],
+   "pooled": [
+    1488,
+    768
+   ],
+   "norms": [
+    1488,
+    196
+   ]
+  },
+  "L11": {
+   "tokens": [
+    1488,
+    196,
+    768
+   ],
+   "pooled": [
+    1488,
+    768
+   ],
+   "norms": [
+    1488,
+    196
+   ]
+  }
+ },
+ "lineage": {
+  "recipe_version": "v2.2.0",
+  "terratorch_version": "1.2.14",
+  "torch_version": "2.14.1+cu126",
+  "numpy_version": "2.5.4",
+  "model_id": "terramind_v1_base",
+  "parameter_key_hash": "7d414a3c05dba3c4",
+  "n_params": 87313920,
+  "config_digest": "e3b0c44298fc1c14"
+ },
+ "git_commit": "87b6ea38c44c10d3b379e7e3adacdcb6c16a3081"
+}

@@ -1,0 +1,35 @@
+{
+ "best_batch": 32,
+ "rows": [
+  {
+   "batch": 1,
+   "ok": true,
+   "peak_vram_gb": 0.38
+  },
+  {
+   "batch": 2,
+   "ok": true,
+   "peak_vram_gb": 0.41
+  },
+  {
+   "batch": 4,
+   "ok": true,
+   "peak_vram_gb": 0.45
+  },
+  {
+   "batch": 8,
+   "ok": true,
+   "peak_vram_gb": 0.54
+  },
+  {
+   "batch": 16,
+   "ok": true,
+   "peak_vram_gb": 0.71
+  },
+  {
+   "batch": 32,
+   "ok": true,
+   "peak_vram_gb": 0.77
+  }
+ ]
+}

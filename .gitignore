@@ -41,6 +41,12 @@ htmlcov/
 # phase3/scripts/p3_recut_affected.py and the pipeline; never committed.
 phase3/chips/
 
+# Phase 4 embedding store: the .npy arrays are ~1.7 GB and are already covered
+# by the *.npy rule below. The small lineage files ARE committed on purpose:
+#   store/manifest.json, store/metadata.parquet, store/progress.json
+# so the store's provenance is reviewable without the 1.7 GB of tensors.
+phase4/store/*.npy
+
 # Model weights and outputs
 *.pt
 *.pth

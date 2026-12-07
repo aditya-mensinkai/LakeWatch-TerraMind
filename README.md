@@ -26,7 +26,8 @@ assumptions and the dated ground-truth event table.
 | `TerraMind-Sentinel2/` | Inference package: Sentinel-2 GeoTIFF → TerraMind embeddings (CLI + API) | Working |
 | `TerraMind-Sentinel2/PREPROCESSING_RECIPE.md` | **The preprocessing contract.** Band order, resampling, the BOA-offset rule, chipping | **v2.2.0** |
 | `phase2/` | Lake registry: boundaries, fixed chip grid, token map, sub-zones | v2.0.0 |
-| `phase3/` | Scene inventory, lake-level QC, chip cutting, observation table, availability audit | Complete except the report |
+| `phase3/` | Scene inventory, lake-level QC, chip cutting, observation table, availability audit | v2.2.0 recipe |
+| `phase4/` | TerraMind embedding store: 1488 chips × 196 tokens × 768 dims, two layers, lineage + read API | 1.80 GB store |
 
 Phases build strictly in order: **Phase 0** scope → **Phase 1** recipe/pipeline →
 **Phase 2** spatial registry → **Phase 3** time series → *(Phase 4+)* embeddings,
@@ -107,6 +108,12 @@ python phase3/scripts/p0_chip_offset_audit.py
 python phase3/scripts/p3_recut_affected.py --dry-run
 python phase3/scripts/p3_recut_affected.py
 python phase3/scripts/p3_update_observation_table.py
+
+# 6. Phase 4: design decisions, embed, validate (~1 min on an RTX 3050 6 GB)
+python phase4/scripts/run_design.py        # layer / precision / context / edge
+python phase4/scripts/run_embeddings.py --bench     # batch-size probe
+python phase4/scripts/run_embeddings.py --segment 400
+python phase4/scripts/validate.py          # reproducibility, integrity, batch effects
 ```
 
 The scene pipeline (`phase3/scene_pipeline.py`) is resumable and idempotent: an
@@ -127,6 +134,7 @@ Committed: all code, the registry `.gpkg`, derived tables (`phase3/data/*.csv`,
 | `/data/` | ~5 GB | raw/interim scene archive |
 | `phase3/chips/` | ~1.5 GB | 1488 derived chips; re-cut from source by the pipeline |
 | `phase3/data/inventory_raw.json` | ~22 MB | cached STAC dump; regenerate via `scene_pipeline.search_scenes()` |
+| `phase4/store/*.npy` | ~1.7 GB | embedding tensors; rebuilt by `phase4/scripts/run_embeddings.py`. The small `manifest.json` / `metadata.parquet` / `progress.json` lineage files *are* committed |
 
 The pre-correction tables are kept alongside the current ones as explicit
 `*_v210_pre_offset_fix.csv` so the pre-v2.2.0 state stays reproducible.
@@ -150,12 +158,21 @@ harmonisation contract — c1 items carry no `earthsearch:boa_offset_applied`.
 
 ## Current state / open items
 
-- **`PHASE3_REPORT.md` (Task 6) does not exist yet.** Tasks 1–5 ran and their
-  outputs are in `phase3/data/`; the report was never written.
-- **The Phase 0 go/no-go is not currently met.** The best Oct–Feb baseline year is
-  2018–19 with **19** clear baseline-quality scenes, against a threshold of
-  "about 20"; no year reaches 20. This needs the Task 5 availability audit
-  finalised before it becomes a verdict. See `phase3/data/revalidation_v220.json`.
+- **Phase 3 verdict: feasible with changes.** Phase 0 condition 1 is not met — the
+  best Oct–Feb baseline year is 2018–19 with **19** clear baseline-quality scenes
+  and the most recent year has 13, against a threshold of "about 20" — so the
+  Phase 0 descope ladder applies: *monsoon-excluded design only*. See
+  [`phase3/PHASE3_REPORT.md`](phase3/PHASE3_REPORT.md).
+- **Phase 4 verdict: ready for Phase 5, with one required change.** The
+  batch-effect audit found that `year` and `processing_baseline` explain *more*
+  embedding variance than surface type, and satellite is recoverable at 0.671 vs
+  0.480 chance. Whether that is sensor drift or real multi-year lake change is
+  UNKNOWN with only 4 chips containing INTERIOR tokens. Phase 5 must control for
+  it (within-year comparisons, or regressing out the per-year mean) rather than
+  score drift straight off these embeddings. See
+  [`phase4/PHASE4_REPORT.md`](phase4/PHASE4_REPORT.md) §5.4 and §9.
+- **Context dependence is local.** A cloud within 200 m of a lake token moves it
+  by ~1.6 %; beyond 500 m the effect is ≤ 0.3 %. No mitigation is applied yet.
 - **Varthur was reported partly dry in 2025.** Reported areas (~370 ha Bellandur,
   ~180 ha Varthur) are legal/reported figures, not current water extent.
 - Boundaries and sub-zones are **PROVISIONAL** pending review by someone who knows

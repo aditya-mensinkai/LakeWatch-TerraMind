@@ -1,0 +1,113 @@
+{
+ "sample": {
+  "n_embedded": 801,
+  "probe": 57,
+  "stability_pairs": 30,
+  "date_min": "2017-04-24",
+  "date_max": "2026-06-01"
+ },
+ "model": {
+  "model_id": "terramind_v1_base",
+  "parameter_key_hash": "7d414a3c05dba3c4",
+  "n_params": 87313920,
+  "config_digest": "e3b0c44298fc1c14"
+ },
+ "layer_choice": {
+  "candidates": [
+   {
+    "layer": 5,
+    "probe_acc": 0.8792,
+    "probe_auc": 0.95,
+    "stability_cos": 0.9186,
+    "n_pairs": 30
+   },
+   {
+    "layer": 8,
+    "probe_acc": 0.8627,
+    "probe_auc": 0.9304,
+    "stability_cos": 0.9053,
+    "n_pairs": 30
+   },
+   {
+    "layer": 11,
+    "probe_acc": 0.8599,
+    "probe_auc": 0.931,
+    "stability_cos": 0.9501,
+    "n_pairs": 30
+   }
+  ],
+  "chosen": 5,
+  "rule": "within 0.005 AUC of best, then highest temporal stability",
+  "auc_spread": 0.0196
+ },
+ "precision": {
+  "cos_mean": 0.9999999797376202,
+  "cos_min": 0.9999999499333746,
+  "max_component_diff": 0.015625,
+  "max_rel_norm_drift": 0.00021620163170155138,
+  "verdict": "float16 is safe"
+ },
+ "context_dependence": {
+  "observational": {
+   "status": "inconclusive_confounded",
+   "n_pairs": 3,
+   "n_tokens": 113,
+   "corr_distance_vs_cosine": -0.35478290032282594,
+   "confound": "clear and cloudy dates are 6 months apart"
+  },
+  "controlled": {
+   "method": "paste 640 m synthetic cloud (DN 5500) at increasing offset from the lake, re-embed, compare lake tokens",
+   "n_variants": 84,
+   "n_tokens": 2688,
+   "corr_distance_vs_cosine": 0.5305900233816337,
+   "bins": [
+    {
+     "dist_bin": "overlapping",
+     "mean": "0.1789",
+     "std": "0.3148",
+     "count": "612"
+    },
+    {
+     "dist_bin": "<200m",
+     "mean": "0.9843",
+     "std": "0.0097",
+     "count": "624"
+    },
+    {
+     "dist_bin": "200-500m",
+     "mean": "0.9966",
+     "std": "0.0016",
+     "count": "756"
+    },
+    {
+     "dist_bin": "500-1000m",
+     "mean": "0.9978",
+     "std": "0.001",
+     "count": "648"
+    },
+    {
+     "dist_bin": "1-2km",
+     "mean": "0.9979",
+     "std": "0.0006",
+     "count": "48"
+    }
+   ],
+   "worst_overlapping_cosine": 0.17894669119023
+  }
+ },
+ "edge_effects": {
+  "grid_overlap": false,
+  "n_pairs": 30,
+  "border_cos": 0.9253029381297143,
+  "centre_cos": 0.9130863030040818,
+  "delta": 0.012216635125632536,
+  "border_lower_in": 11
+ },
+ "storage": {
+  "n_chips": 1488,
+  "float32_gb": 0.902,
+  "float16_gb": 0.454
+ },
+ "chosen_layer": 5,
+ "built_utc": "2026-12-07T16:05:01.874319+00:00"
+}

@@ -1,0 +1,224 @@
+{
+ "store": {
+  "root": "C:\\Users\\datha\\Desktop\\wop\\phase4\\store",
+  "n_rows": 1488,
+  "layers": [
+   5,
+   11
+  ],
+  "format_version": "1.0.0",
+  "lineage": {
+   "recipe_version": "v2.2.0",
+   "terratorch_version": "1.2.14",
+   "torch_version": "2.14.1+cu126",
+   "numpy_version": "2.5.4",
+   "model_id": "terramind_v1_base",
+   "parameter_key_hash": "7d414a3c05dba3c4",
+   "n_params": 87313920,
+   "config_digest": "e3b0c44298fc1c14"
+  },
+  "completed_rows": 1488,
+  "disk_gb": 1.804
+ },
+ "reproducibility": {
+  "n_chips": 20,
+  "per_layer": {
+   "5": {
+    "max_abs_diff": 9.34600830078125e-05,
+    "mean_abs_diff": 3.2839789128047414e-06,
+    "cos_mean": 1.0,
+    "cos_min": 0.9999997019767761,
+    "identical": false
+   },
+   "11": {
+    "max_abs_diff": 0.0362548828125,
+    "mean_abs_diff": 9.808711638470413e-07,
+    "cos_mean": 1.0,
+    "cos_min": 0.9999997615814209,
+    "identical": false
+   }
+  },
+  "same_batch_deterministic": {
+   "5": true,
+   "11": true
+  },
+  "note": "differences come from batch composition (the store was built in batches of 32, this re-run used one batch of 20), not from non-determinism; within a fixed batch the output is bit-exact"
+ },
+ "device_consistency": {
+  "5": {
+   "cos_mean": 1.0,
+   "cos_min": 0.9999997615814209,
+   "max_abs_diff": 4.1961669921875e-05
+  },
+  "11": {
+   "cos_mean": 1.0,
+   "cos_min": 0.9999997615814209,
+   "max_abs_diff": 0.0012299120426177979
+  }
+ },
+ "integrity": {
+  "5": {
+   "shape_tokens": [
+    1488,
+    196,
+    768
+   ],
+   "shape_pooled": [
+    1488,
+    768
+   ],
+   "shape_norms": [
+    1488,
+    196
+   ],
+   "has_nan": false,
+   "has_inf": false,
+   "zero_norm_tokens": 0,
+   "norm_vs_stored_max_err": 0.0,
+   "median_token_norm_p1_p50_p99": [
+    63.23135734558105,
+    71.27798080444336,
+    89.25909210205066
+   ],
+   "outlier_rows": 11,
+   "outlier_row_index": [
+    31,
+    87,
+    115,
+    230,
+    527,
+    780,
+    821,
+    1069,
+    1079,
+    1107,
+    1470
+   ]
+  },
+  "11": {
+   "shape_tokens": [
+    1488,
+    196,
+    768
+   ],
+   "shape_pooled": [
+    1488,
+    768
+   ],
+   "shape_norms": [
+    1488,
+    196
+   ],
+   "has_nan": false,
+   "has_inf": false,
+   "zero_norm_tokens": 0,
+   "norm_vs_stored_max_err": 0.0,
+   "median_token_norm_p1_p50_p99": [
+    23.47512414932251,
+    24.24446392059326,
+    24.637325897216797
+   ],
+   "outlier_rows": 0,
+   "outlier_row_index": []
+  }
+ },
+ "batch_effect": {
+  "n_tokens": 23868,
+  "n_chips": 4,
+  "pca_var_explained_50": 0.8152984976768494,
+  "variance_explained": [
+   {
+    "factor": "surface (MNDWI/NDVI)",
+    "type": "cat",
+    "variance_explained": 0.0408,
+    "null_variance": 0.0001,
+    "excess_over_null": 0.0407,
+    "z": 1007.36,
+    "levels": 3
+   },
+   {
+    "factor": "satellite",
+    "type": "cat",
+    "variance_explained": 0.0072,
+    "null_variance": 0.0001,
+    "excess_over_null": 0.0072,
+    "z": 164.18,
+    "levels": 3
+   },
+   {
+    "factor": "processing_baseline",
+    "type": "cat",
+    "variance_explained": 0.0666,
+    "null_variance": 0.0005,
+    "excess_over_null": 0.066,
+    "z": 616.99,
+    "levels": 14
+   },
+   {
+    "factor": "year",
+    "type": "cat",
+    "variance_explained": 0.0677,
+    "null_variance": 0.0004,
+    "excess_over_null": 0.0673,
+    "z": 939.53,
+    "levels": 10
+   },
+   {
+    "factor": "chip_id",
+    "type": "cat",
+    "variance_explained": 0.0502,
+    "null_variance": 0.0001,
+    "excess_over_null": 0.05,
+    "z": 944.56,
+    "levels": 4
+   },
+   {
+    "factor": "season",
+    "type": "cat",
+    "variance_explained": 0.0145,
+    "null_variance": 0.0001,
+    "excess_over_null": 0.0145,
+    "z": 482.79,
+    "levels": 3
+   },
+   {
+    "factor": "sun_elevation",
+    "type": "cont",
+    "variance_explained": 0.0112,
+    "null_variance": 0.0,
+    "excess_over_null": 0.0111,
+    "z": null,
+    "levels": "-"
+   }
+  ],
+  "ranked_by_excess": [
+   "year",
+   "processing_baseline",
+   "chip_id",
+   "surface (MNDWI/NDVI)",
+   "season",
+   "sun_elevation",
+   "satellite"
+  ],
+  "predictive": {
+   "satellite": {
+    "cv_accuracy": 0.6712,
+    "majority_chance": 0.4804
+   },
+   "processing_baseline": {
+    "cv_accuracy": 0.283,
+    "majority_chance": 0.152
+   },
+   "surface": {
+    "cv_accuracy": 0.7802,
+    "majority_chance": 0.4165
+   }
+  },
+  "caveat": "only the 4 chips that contain INTERIOR lake tokens contribute (BEL_001_000, BEL_001_001, VAR_000_001, VAR_000_002); chip_id is confounded with location and lake"
+ },
+ "spot_check": {
+  "n_queries": 10,
+  "n_neighbours": 30,
+  "surface_agreement": 0.8
+ }
+}
