@@ -50,7 +50,7 @@ LAYERS = [4, 5, 6, 7, 8]        # 30cm, 60cm, 1.2m, 2.4m, 4.8m — all finer tha
 MIN_RES_M = 5.0
 TIMEOUT = 30
 MAX_WORKERS = 6
-SAMPLE_PER_QUARTER = 2          # latest N releases in each calendar quarter
+SAMPLE_PER_HALF = 1             # latest N releases per half-year
 GAPS = [14, 30, 60]
 REGIMES = {"2017-2019": ("2017-01-01", "2019-12-31"),
            "2020-2024": ("2020-01-01", "2024-12-31"),
@@ -79,15 +79,17 @@ def main() -> int:
            for k, v in cfg.items()]
     rel = pd.DataFrame(rel).sort_values("published")
     rel = rel[rel.published >= "2016-01-01"].reset_index(drop=True)
-    rel["yq"] = pd.to_datetime(rel.published).dt.to_period("Q").astype(str)
+    rel["yq"] = (pd.to_datetime(rel.published).dt.year.astype(str) + "H"
+                 + ((pd.to_datetime(rel.published).dt.month > 6)
+                    .astype(int) + 1).astype(str))
     # the LATEST releases in a quarter are the ones most likely to carry newer
     # imagery, so the sample takes those rather than the first of the quarter
-    smp = (rel.groupby("yq").tail(SAMPLE_PER_QUARTER)
+    smp = (rel.groupby("yq").tail(SAMPLE_PER_HALF)
            .sort_values("published").reset_index(drop=True))
     print(f"  {len(cfg)} releases total, {len(rel)} published 2016+ "
           f"({rel.published.min()} .. {rel.published.max()})", flush=True)
-    print(f"  SAMPLED {len(smp)} releases (latest {SAMPLE_PER_QUARTER} per "
-          f"quarter) x {len(LAYERS)} layers = {len(smp)*len(LAYERS)} requests",
+    print(f"  SAMPLED {len(smp)} releases (latest {SAMPLE_PER_HALF} per "
+          f"half-year) x {len(LAYERS)} layers = {len(smp)*len(LAYERS)} requests",
           flush=True)
 
     print("\n=== 2. concurrent query ===", flush=True)
@@ -125,6 +127,8 @@ def main() -> int:
             if done % 25 == 0:
                 print(f"    {done}/{len(tasks)}  ({time.time()-t0:.0f}s, "
                       f"{len(rows)} records, {len(errs)} errors)", flush=True)
+                pd.DataFrame(rows).to_json(
+                    DATA / "wayback_partial.json", orient="records")
 
     print(f"  finished in {time.time()-t0:.0f}s: {len(rows)} records, "
           f"{len(errs)} failed of {len(tasks)}", flush=True)
@@ -197,8 +201,7 @@ def main() -> int:
         "queried_utc": pd.Timestamp.now("UTC").isoformat(),
         "releases_total": len(cfg), "releases_2016plus": int(len(rel)),
         "releases_sampled": int(len(smp)),
-        "sample_rule": f"latest {SAMPLE_PER_QUARTER} releases per calendar "
-                       f"quarter, 2016+",
+        "sample_rule": f"latest {SAMPLE_PER_HALF} release per half-year, 2016+",
         "IS_A_LOWER_BOUND": True,
         "layers": LAYERS, "min_reference_res_m": MIN_RES_M,
         "requests": len(tasks), "failed_requests": len(errs),

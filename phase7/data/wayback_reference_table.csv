@@ -1,0 +1,4 @@
+regime,s2_dates,s2_dates_within_14d,reference_clusters_14d,s2_dates_within_30d,reference_clusters_30d,s2_dates_within_60d,reference_clusters_60d
+2017-2019,70,12,4,28,4,43,5
+2020-2024,119,36,16,64,16,92,16
+2025-2026,59,19,4,31,4,39,4
