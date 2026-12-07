@@ -1,0 +1,4 @@
+regime,s2_dates_available,s2_dates_with_ref_within_gap,nearest_ref_gap_days,ref_dates_available
+2017-2019,70,0,,1
+2020-2024,119,0,,1
+2025-2026,59,15,1.0,1

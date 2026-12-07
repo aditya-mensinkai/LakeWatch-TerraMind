@@ -1,0 +1,76 @@
+{
+ "queried_utc": "2026-12-07T18:45:42.206363+00:00",
+ "service": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer",
+ "bbox": [
+  77.64,
+  12.915,
+  77.715,
+  12.97
+ ],
+ "gap_limit_days": 60,
+ "request_urls": [
+  "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/0/query?geometry=%7B%22xmin%22%3A+77.64%2C+%22ymin%22%3A+12.915%2C+%22xmax%22%3A+77.715%2C+%22ymax%22%3A+12.97%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&where=1%3D1&returnGeometry=false&outFields=%2A&f=json",
+  "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/1/query?geometry=%7B%22xmin%22%3A+77.64%2C+%22ymin%22%3A+12.915%2C+%22xmax%22%3A+77.715%2C+%22ymax%22%3A+12.97%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&where=1%3D1&returnGeometry=false&outFields=%2A&f=json",
+  "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/2/query?geometry=%7B%22xmin%22%3A+77.64%2C+%22ymin%22%3A+12.915%2C+%22xmax%22%3A+77.715%2C+%22ymax%22%3A+12.97%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&where=1%3D1&returnGeometry=false&outFields=%2A&f=json",
+  "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/3/query?geometry=%7B%22xmin%22%3A+77.64%2C+%22ymin%22%3A+12.915%2C+%22xmax%22%3A+77.715%2C+%22ymax%22%3A+12.97%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&where=1%3D1&returnGeometry=false&outFields=%2A&f=json"
+ ],
+ "errors": [],
+ "distinct_reference_dates": [
+  "2026-01-08"
+ ],
+ "n_distinct_reference_dates": 1,
+ "imagery_inventory": [
+  {
+   "layer": 0,
+   "date": 20260108.0,
+   "resolution_m": 0.5,
+   "sensor": "WV02",
+   "source": "Vivid Advanced",
+   "block": "DYNAMIC_ESRI_Bengaluru_26Q1",
+   "accuracy_m": 8.47
+  },
+  {
+   "layer": 2,
+   "date": 20260108.0,
+   "resolution_m": 0.5,
+   "sensor": "WV02",
+   "source": "Vivid Advanced",
+   "block": "DYNAMIC_ESRI_Bengaluru_26Q1",
+   "accuracy_m": 8.47
+  },
+  {
+   "layer": 3,
+   "date": 20260108.0,
+   "resolution_m": 0.5,
+   "sensor": "WV02",
+   "source": "Vivid Advanced",
+   "block": "DYNAMIC_ESRI_Bengaluru_26Q1",
+   "accuracy_m": 8.47
+  }
+ ],
+ "labelable_by_regime": [
+  {
+   "regime": "2017-2019",
+   "s2_dates_available": 70,
+   "s2_dates_with_ref_within_gap": 0,
+   "nearest_ref_gap_days": NaN,
+   "ref_dates_available": 1
+  },
+  {
+   "regime": "2020-2024",
+   "s2_dates_available": 119,
+   "s2_dates_with_ref_within_gap": 0,
+   "nearest_ref_gap_days": NaN,
+   "ref_dates_available": 1
+  },
+  {
+   "regime": "2025-2026",
+   "s2_dates_available": 59,
+   "s2_dates_with_ref_within_gap": 15,
+   "nearest_ref_gap_days": 1.0,
+   "ref_dates_available": 1
+  }
+ ],
+ "response_sha256": "5423b002e4583489c945c51f340b4d92b211d8706762743584e46442163aaedd",
+ "conclusion": "The machine-queryable high-resolution catalogue holds ONE date over this lake (2026-01-08, WorldView-2, 0.5 m). It is a mosaic, not an archive. Therefore the historical reference-imagery depth for 2017-2024 is UNKNOWN offline and must be measured by the annotator."
+}

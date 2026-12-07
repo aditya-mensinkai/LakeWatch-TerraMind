@@ -1,0 +1,841 @@
+{
+ "seed": 20261208,
+ "sims": 1000,
+ "bootstrap_reps": 400,
+ "endpoint": "per-token absolute error in open-water fraction (paired)",
+ "mepi": 0.05,
+ "mepi_is": "ASSUMED: a 0.05 reduction in MAE is the smallest gain that would justify a heavier pipeline than the index rules",
+ "designs": {
+  "VALIDATION": {
+   "blocks": 19,
+   "tokens": 127
+  },
+  "TEST": {
+   "blocks": 29,
+   "tokens": 232
+  },
+  "pooled": {
+   "blocks": 48,
+   "tokens": 359
+  }
+ },
+ "icc_proxy_raw_fraction": 0.24399424959352417,
+ "icc_assumption": "the ICC of a paired difference is plausibly lower than the raw fraction's ICC, so it is swept 0.00-0.50",
+ "power_at_mepi": [
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.0,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.0,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.996
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.0,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.925
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.0,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.811
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.1,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.998
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.1,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.913
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.1,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.726
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.1,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.551
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.28,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.915
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.28,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.604
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.28,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.428
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.28,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.33
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.5,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.623
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.5,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.397
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.5,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.255
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "tokens": 127,
+   "icc": 0.5,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.195
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.0,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.0,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.0,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.994
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.0,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.968
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.1,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.1,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.977
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.1,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.886
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.1,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.73
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.28,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.973
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.28,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.768
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.28,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.508
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.28,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.398
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.5,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.774
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.5,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.467
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.5,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.326
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "tokens": 232,
+   "icc": 0.5,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.214
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.0,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.0,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.0,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.0,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.999
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.1,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.1,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 1.0
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.1,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.957
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.1,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.899
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.28,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.996
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.28,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.916
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.28,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.72
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.28,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.538
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.5,
+   "sigma": 0.08,
+   "delta": 0.05,
+   "power": 0.884
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.5,
+   "sigma": 0.12,
+   "delta": 0.05,
+   "power": 0.65
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.5,
+   "sigma": 0.16,
+   "delta": 0.05,
+   "power": 0.387
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "tokens": 359,
+   "icc": 0.5,
+   "sigma": 0.2,
+   "delta": 0.05,
+   "power": 0.291
+  }
+ ],
+ "mde_80pct": [
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.0,
+   "sigma": 0.08,
+   "mde_80pct": 0.018759765625
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.0,
+   "sigma": 0.12,
+   "mde_80pct": 0.028662109375
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.0,
+   "sigma": 0.16,
+   "mde_80pct": 0.03932617187500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.0,
+   "sigma": 0.2,
+   "mde_80pct": 0.04770507812500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.1,
+   "sigma": 0.08,
+   "mde_80pct": 0.027138671875
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.1,
+   "sigma": 0.12,
+   "mde_80pct": 0.040849609375
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.1,
+   "sigma": 0.16,
+   "mde_80pct": 0.05608398437500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.1,
+   "sigma": 0.2,
+   "mde_80pct": 0.06903320312500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.28,
+   "sigma": 0.08,
+   "mde_80pct": 0.04008789062500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.28,
+   "sigma": 0.12,
+   "mde_80pct": 0.062177734375
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.28,
+   "sigma": 0.16,
+   "mde_80pct": 0.081220703125
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.28,
+   "sigma": 0.2,
+   "mde_80pct": 0.10407226562500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.5,
+   "sigma": 0.08,
+   "mde_80pct": 0.062177734375
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.5,
+   "sigma": 0.12,
+   "mde_80pct": 0.09264648437500002
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.5,
+   "sigma": 0.16,
+   "mde_80pct": 0.12387695312500001
+  },
+  {
+   "design": "VALIDATION",
+   "blocks": 19,
+   "icc": 0.5,
+   "sigma": 0.2,
+   "mde_80pct": 0.15739257812500002
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.0,
+   "sigma": 0.08,
+   "mde_80pct": 0.014951171874999999
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.0,
+   "sigma": 0.12,
+   "mde_80pct": 0.022568359375
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.0,
+   "sigma": 0.16,
+   "mde_80pct": 0.029423828125000002
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.0,
+   "sigma": 0.2,
+   "mde_80pct": 0.036279296875000006
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.1,
+   "sigma": 0.08,
+   "mde_80pct": 0.021806640625000005
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.1,
+   "sigma": 0.12,
+   "mde_80pct": 0.033994140625
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.1,
+   "sigma": 0.16,
+   "mde_80pct": 0.045419921875000005
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.1,
+   "sigma": 0.2,
+   "mde_80pct": 0.055322265625000006
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.28,
+   "sigma": 0.08,
+   "mde_80pct": 0.034755859375
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.28,
+   "sigma": 0.12,
+   "mde_80pct": 0.053798828125
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.28,
+   "sigma": 0.16,
+   "mde_80pct": 0.070556640625
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.28,
+   "sigma": 0.2,
+   "mde_80pct": 0.08959960937500001
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.5,
+   "sigma": 0.08,
+   "mde_80pct": 0.050751953125
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.5,
+   "sigma": 0.12,
+   "mde_80pct": 0.080458984375
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.5,
+   "sigma": 0.16,
+   "mde_80pct": 0.10559570312500001
+  },
+  {
+   "design": "TEST",
+   "blocks": 29,
+   "icc": 0.5,
+   "sigma": 0.2,
+   "mde_80pct": 0.13834960937500002
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.0,
+   "sigma": 0.08,
+   "mde_80pct": 0.011904296875000001
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.0,
+   "sigma": 0.12,
+   "mde_80pct": 0.017236328125
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.0,
+   "sigma": 0.16,
+   "mde_80pct": 0.024091796875
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.0,
+   "sigma": 0.2,
+   "mde_80pct": 0.028662109375
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.1,
+   "sigma": 0.08,
+   "mde_80pct": 0.017998046875
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.1,
+   "sigma": 0.12,
+   "mde_80pct": 0.026376953125000005
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.1,
+   "sigma": 0.16,
+   "mde_80pct": 0.036279296875000006
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.1,
+   "sigma": 0.2,
+   "mde_80pct": 0.045419921875000005
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.28,
+   "sigma": 0.08,
+   "mde_80pct": 0.026376953125000005
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.28,
+   "sigma": 0.12,
+   "mde_80pct": 0.043134765625
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.28,
+   "sigma": 0.16,
+   "mde_80pct": 0.054560546875000004
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.28,
+   "sigma": 0.2,
+   "mde_80pct": 0.06598632812500001
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.5,
+   "sigma": 0.08,
+   "mde_80pct": 0.042373046875
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.5,
+   "sigma": 0.12,
+   "mde_80pct": 0.064462890625
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.5,
+   "sigma": 0.16,
+   "mde_80pct": 0.083505859375
+  },
+  {
+   "design": "pooled",
+   "blocks": 48,
+   "icc": 0.5,
+   "sigma": 0.2,
+   "mde_80pct": 0.10788085937500001
+  }
+ ],
+ "by_block_count": [
+  {
+   "blocks": 3,
+   "tokens": 15,
+   "power_at_MEPI": 0.494,
+   "mde_80pct": 0.09112304687500002
+  },
+  {
+   "blocks": 5,
+   "tokens": 25,
+   "power_at_MEPI": 0.497,
+   "mde_80pct": 0.077412109375
+  },
+  {
+   "blocks": 8,
+   "tokens": 40,
+   "power_at_MEPI": 0.617,
+   "mde_80pct": 0.062177734375
+  },
+  {
+   "blocks": 12,
+   "tokens": 60,
+   "power_at_MEPI": 0.773,
+   "mde_80pct": 0.052275390625
+  },
+  {
+   "blocks": 19,
+   "tokens": 95,
+   "power_at_MEPI": 0.902,
+   "mde_80pct": 0.043134765625
+  },
+  {
+   "blocks": 29,
+   "tokens": 145,
+   "power_at_MEPI": 0.991,
+   "mde_80pct": 0.033994140625
+  },
+  {
+   "blocks": 48,
+   "tokens": 240,
+   "power_at_MEPI": 0.998,
+   "mde_80pct": 0.027138671875
+  }
+ ],
+ "headline": "power depends far more on the NUMBER OF INDEPENDENT BLOCKS than on the number of tokens; blocks are capped by reference imagery"
+}

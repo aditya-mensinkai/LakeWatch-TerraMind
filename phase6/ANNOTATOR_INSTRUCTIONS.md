@@ -13,6 +13,16 @@ floating vegetation, algal bloom, shore vegetation, and other. It is a
 judgement call about what you see, not a technical task. Expect roughly
 **2–4 minutes per token**, so **15–25 hours** of work in total, and about
 **30–40 hours** if you are also the second annotator on the 20 % overlap.
+*(These are **ASSUMED**, not measured — nobody has labelled a token yet. With
+Varthur deprioritised, the Bellandur-only load is 359 tokens, i.e. roughly
+**12–20 hours** per annotator.)*
+
+**Two things make a token slow, and both are expected:** finding reference
+imagery whose date is within 60 days of the satellite date, and deciding the
+water/land boundary. If the reference imagery turns out to be hard to find, say
+so early rather than at the end — it changes what Phase 7 can conclude, and it is
+better to know before spending the hours. See
+`phase7/PHASE7_ANALYSIS_PLAN.md` §10.
 
 ## 2. What to open
 
@@ -89,7 +99,16 @@ flatter a result. Each token belongs to exactly one split:
 |---|---|---|
 | **VALIDATION** | 127 | model development choices |
 | **TEST** | 232 | the final number, touched once |
-| **TRANSFER** | 60 | Varthur only — tests transfer, never mixed with Bellandur |
+| **TRANSFER** | 60 | Varthur only — tests transfer, never mixed with Bellandur. **DEPRIORITISED — label these LAST, or not at all** (see below) |
+
+> **Decision 2026-12-08: the 60-token Varthur arm is DEPRIORITISED.** It is too
+> small for a transfer test at any defensible precision — 27 date blocks with a
+> median of **one** token each — so it can support only a descriptive look. Do
+> **Bellandur first and completely**; Varthur only if hours remain afterwards.
+> Concentrating scarce annotator hours on Bellandur's date blocks raises the
+> number of independent blocks, which is what Phase 7's power actually depends
+> on (see `phase7/PHASE7_ANALYSIS_PLAN.md` §6–7). Varthur transfer is recorded
+> as **UNKNOWN**, not as a failed test.
 
 The split is by **date block**, not by random token: tokens from the same day and
 adjacent tokens are strongly correlated, so a random split would leak. Blocks
