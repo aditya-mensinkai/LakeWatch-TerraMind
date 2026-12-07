@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>LakeWatch — illustrative alerts</title><style>
+:root{--ink:#1b1b1b;--muted:#555;--bg:#fff;--line:#ddd;--crit:#b3261e;
+--warn:#8a5a00;--watch:#1f5fa8;--ok:#1e6b3a;--pend:#6b4fa0}
+*{box-sizing:border-box}body{margin:0;padding:16px;max-width:980px;
+margin:0 auto;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;
+color:var(--ink);background:var(--bg)}
+h1{font-size:1.35rem;margin:.2em 0}h2{font-size:1.1rem;margin-top:1.4em}
+.banner{background:#fff3cd;border:2px solid #c99700;padding:10px 12px;
+border-radius:6px;font-weight:600;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;color:#fff;
+font-size:.8rem;font-weight:700;margin-right:6px}
+.CRITICAL{background:var(--crit)}.WARNING{background:var(--warn)}
+.WATCH{background:var(--watch)}.NO_ALERT{background:var(--ok)}
+.NO_DATA{background:var(--muted)}.PENDING{background:var(--pend)}
+pre.sum{background:#f6f8fa;border:1px solid var(--line);border-radius:6px;
+padding:10px;white-space:pre-wrap;font-family:inherit;font-size:.95rem}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;
+vertical-align:top}
+.muted{color:var(--muted);font-size:.9rem}
+ul{padding-left:1.2em}
+</style></head><body>
+<h1>LakeWatch — Bellandur alert samples</h1>
+<div class='banner'>ILLUSTRATIVE REPLAY, NOT VALIDATION. These are past dates replayed to show what an alert looks like. They are not a test of the system and were not scored against ground truth.</div>
+<p class='muted'>Every image is Sentinel-2 (Copernicus). No proprietary imagery is used. Fractions are index-derived and uncalibrated.</p>
+<div class='card'>
+<span class='badge NO_ALERT'>NO_ALERT</span><span class='badge NO_ALERT'>NO_ALERT</span><b>2021-02-02</b>
+<h2>NO_ALERT</h2>
+<pre class='sum'>1. Nothing unusual on 2021-02-02. The lake is normally mostly covered around this time of year, so this is its expected state.
+2. About 0% of the central water area is open water (range 0% to 0%); the lake reads as mostly covered by vegetation-like material.
+3. How sure: high. This comes from satellite images, not a boat survey.
+4. What changed is the amount of open water. The cause is not observed.
+5. No action suggested.</pre>
+<p class='muted'>Why this sample: a quiet winter date: nothing unusual. Confidence: high.</p>
+<img alt='Sentinel-2 true and false colour with the flagged 160 m squares outlined' src='lake/BEL-20210202/quicklook/true_colour.png'>
+<p class='muted'>What this system cannot see: cloud and haze; channels narrower than about 160 m; plants below the water surface; and the cause of any change.</p>
+</div>
+<div class='card'>
+<span class='badge WATCH'>WATCH</span><span class='badge NEW'>NEW</span><b>2019-02-18</b>
+<h2>WATCH</h2>
+<pre class='sum'>1. An early-stage change was detected on 2019-02-18, before the amount of open water moved.
+2. About 40% of the central water area is open water (range 37% to 43%); the lake reads as mostly open water.
+3. How sure: medium. This comes from satellite images, not a boat survey.
+4. What changed is the amount of open water. The cause is not observed.
+5. Suggested: No action required. Recorded for trend.</pre>
+<p class='muted'>Why this sample: decision R-12: the change signal is high while the measured state is unchanged — an unexplained change. Confidence: medium.</p>
+<img alt='Sentinel-2 true and false colour with the flagged 160 m squares outlined' src='lake/BEL-20190218/quicklook/true_colour.png'>
+<p class='muted'>What this system cannot see: cloud and haze; channels narrower than about 160 m; plants below the water surface; and the cause of any change.</p>
+</div>
+<div class='card'>
+<span class='badge WARNING'>WARNING</span><span class='badge NEW'>NEW</span><b>2022-10-25</b>
+<h2>RECOVERY</h2>
+<pre class='sum'>1. More open water appeared and stayed on 2022-10-25.
+2. About 86% of the central water area is open water (range 82% to 90%); the lake reads as mostly open water.
+3. How sure: high. This comes from satellite images, not a boat survey.
+4. What changed is the amount of open water. The cause is not observed.
+5. Suggested: Note the change and compare with the next clear image.</pre>
+<p class='muted'>Why this sample: decision R-11: the lake moved from covered to mostly open water and stayed there. Confidence: high.</p>
+<img alt='Sentinel-2 true and false colour with the flagged 160 m squares outlined' src='lake/BEL-20221025/quicklook/true_colour.png'>
+<p class='muted'>What this system cannot see: cloud and haze; channels narrower than about 160 m; plants below the water surface; and the cause of any change.</p>
+</div>
+<div class='card'>
+<span class='badge NO_DATA'>NO_DATA</span><span class='badge NO_DATA'>NO_DATA</span><b>2021-08-15</b>
+<h2>NO_DATA</h2>
+<pre class='sum'>1. No usable Sentinel-2 picture of the lake on 2021-08-15.
+2. The last good picture is 69 days old.
+3. Confidence: low.
+4. This does NOT mean the lake is unchanged. It means we cannot see it.
+5. Check the pipeline log if this persists.</pre>
+<p class='muted'>Why this sample: a monsoon date with no usable Sentinel-2 observation — the system must say so. Confidence: low.</p>
+<p class='muted'>What this system cannot see: cloud and haze; channels narrower than about 160 m; plants below the water surface; and the cause of any change.</p>
+</div>
+<div class='card'>
+<span class='badge NO_ALERT'>NO_ALERT</span><span class='badge PENDING'>PENDING</span><b>2020-01-29</b>
+<h2>PENDING</h2>
+<pre class='sum'>1. No confident call for 2020-01-29.
+2. About 45% of the central water area reads as open water (range 38% to 52%), which sits close to the line between states.
+3. Confidence: low, so this is held back rather than sent as an alert.
+4. Nothing has been decided either way.
+5. Suggested: look again at the next clear image.</pre>
+<p class='muted'>Why this sample: the open-water fraction sits on the decision threshold, so confidence is low and the alert is held rather than sent. Confidence: low.</p>
+<img alt='Sentinel-2 true and false colour with the flagged 160 m squares outlined' src='lake/BEL-20200129/quicklook/true_colour.png'>
+<p class='muted'>What this system cannot see: cloud and haze; channels narrower than about 160 m; plants below the water surface; and the cause of any change.</p>
+</div>
+<h2>Questions for a lake official</h2><ol>
+<li>What would you do with this alert, and who would you tell?</li>
+<li>Does &#x27;mostly covered by vegetation-like material&#x27; mean what you would call it, or would you use a different phrase?</li>
+<li>What is missing that you would need before acting?</li>
+<li>Which panel or number is confusing, and what would make it clear?</li>
+<li>How quickly would this have to reach you to be useful, and in what form?</li>
+</ol></body></html>

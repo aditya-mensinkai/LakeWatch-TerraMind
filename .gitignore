@@ -88,3 +88,7 @@ phase7/data/_wayback_run.log
 
 # Phase 8 transient
 phase8/data/_*.log
+
+# Phase 9 run artifacts are regenerable from the demo script; the payloads and
+# quick looks are committed as evidence, the run logs are not.
+phase9/data/runs.jsonl

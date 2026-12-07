@@ -1,0 +1,31 @@
+{
+ "version": "1.0.0",
+ "note": "Every outbound channel is DISABLED by default. Nothing in this project sends a message to a person or a system without an explicit per-run approval from the project owner. No credentials are stored here or anywhere in the repository.",
+ "channels": {
+  "file_output": {"enabled": true, "kind": "local_files",
+                  "why": "the primary deliverable; safe, auditable, reversible"},
+  "static_html": {"enabled": true, "kind": "local_files",
+                  "why": "a human-readable index a non-specialist can open"},
+  "email": {"enabled": false, "kind": "smtp",
+            "credentials": "NOT STORED -- read from the environment at send time",
+            "requires_owner_approval": true},
+  "webhook": {"enabled": false, "kind": "http_post",
+              "credentials": "NOT STORED -- read from the environment at send time",
+              "requires_owner_approval": true},
+  "dashboard": {"enabled": false, "kind": "push",
+                "requires_owner_approval": true}
+ },
+ "recipients": {
+  "status": "UNKNOWN",
+  "value": [],
+  "note": "The project owner has not named recipients. With no recipient an alert is a log line, not a warning."
+ },
+ "language": {
+  "status": "UNKNOWN",
+  "primary": "en",
+  "note": "Kannada or other local languages have not been requested. Ask before translating; the plain-language summary is the part worth translating first."
+ },
+ "rate_limits": {"max_per_day": 3, "max_per_week": 10,
+                 "digest": "weekly"},
+ "dry_run_default": true
+}

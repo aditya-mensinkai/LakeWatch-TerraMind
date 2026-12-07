@@ -1,9 +1,9 @@
 {
- "queried_utc": "2026-12-07T20:02:26.761520+00:00",
+ "queried_utc": "2026-12-07T20:11:55.490929+00:00",
  "releases_total": 199,
  "releases_2016plus": 167,
- "releases_sampled": 22,
- "sample_rule": "latest 1 release per half-year, 2016+",
+ "releases_sampled": 88,
+ "sample_rule": "latest 2 releases per calendar quarter, 2016+",
  "IS_A_LOWER_BOUND": true,
  "layers": [
   4,
@@ -13,17 +13,37 @@
   8
  ],
  "min_reference_res_m": 5.0,
- "requests": 110,
- "failed_requests": 25,
+ "requests": 440,
+ "failed_requests": 103,
  "error_sample": [
   {
-   "release": 11509,
+   "release": 20443,
+   "layer": 8,
+   "error": "TimeoutError: The read operation timed out"
+  },
+  {
+   "release": 19085,
+   "layer": 5,
+   "error": "TimeoutError: The read operation timed out"
+  },
+  {
+   "release": 19085,
+   "layer": 7,
+   "error": "TimeoutError: The read operation timed out"
+  },
+  {
+   "release": 8551,
    "layer": 4,
    "error": "TimeoutError: The read operation timed out"
   },
   {
+   "release": 8551,
+   "layer": 5,
+   "error": "TimeoutError: The read operation timed out"
+  },
+  {
    "release": 11509,
-   "layer": 8,
+   "layer": 4,
    "error": "TimeoutError: The read operation timed out"
   },
   {
@@ -35,30 +55,12 @@
    "release": 11509,
    "layer": 6,
    "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "release": 11509,
-   "layer": 7,
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "release": 18966,
-   "layer": 4,
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "release": 18966,
-   "layer": 7,
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "release": 18966,
-   "layer": 6,
-   "error": "TimeoutError: The read operation timed out"
   }
  ],
- "n_records": 170,
+ "n_records": 786,
  "distinct_capture_dates": [
+  "2013-01-11",
+  "2013-01-16",
   "2013-02-09",
   "2014-02-15",
   "2016-02-05",
@@ -87,238 +89,259 @@
   "2025-04-16",
   "2026-01-08"
  ],
- "n_distinct_capture_dates": 27,
+ "n_distinct_capture_dates": 29,
  "capture_dates_table": [
+  {
+   "capture": "2013-01-11",
+   "src_res_m": "0.5",
+   "sensor": "WV02",
+   "provider": "India",
+   "n_releases": "1"
+  },
+  {
+   "capture": "2013-01-11",
+   "src_res_m": "0.5",
+   "sensor": "WV02",
+   "provider": "VPP_Bangalore_IN_V4",
+   "n_releases": "4"
+  },
+  {
+   "capture": "2013-01-16",
+   "src_res_m": "0.5",
+   "sensor": "WV02",
+   "provider": "India",
+   "n_releases": "1"
+  },
   {
    "capture": "2013-02-09",
    "src_res_m": "0.5",
    "sensor": "Pleiades",
    "provider": "",
-   "n_releases": "1"
+   "n_releases": "7"
   },
   {
    "capture": "2014-02-15",
    "src_res_m": "0.46",
    "sensor": "GeoEye-1",
    "provider": "Metro",
-   "n_releases": "5"
+   "n_releases": "14"
   },
   {
    "capture": "2016-02-05",
    "src_res_m": "0.46",
    "sensor": "GeoEye-1",
    "provider": "Metro",
-   "n_releases": "5"
+   "n_releases": "14"
   },
   {
    "capture": "2017-01-17",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Metro",
-   "n_releases": "4"
+   "n_releases": "16"
   },
   {
    "capture": "2017-01-17",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "9"
   },
   {
    "capture": "2017-12-10",
    "src_res_m": "0.31",
    "sensor": "WV03_VNIR",
    "provider": "Metro",
-   "n_releases": "2"
+   "n_releases": "5"
   },
   {
    "capture": "2018-12-14",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2019-02-06",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2019-12-28",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "2"
   },
   {
    "capture": "2020-01-28",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "2"
   },
   {
    "capture": "2020-02-28",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "2"
   },
   {
    "capture": "2020-02-29",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "2"
   },
   {
    "capture": "2020-02-29",
    "src_res_m": "0.31",
    "sensor": "WV03_VNIR",
    "provider": "Metro",
-   "n_releases": "3"
+   "n_releases": "13"
   },
   {
    "capture": "2021-03-08",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "6"
   },
   {
    "capture": "2021-03-13",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "6"
   },
   {
    "capture": "2021-12-22",
    "src_res_m": "0.46",
    "sensor": "GE01",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "7"
   },
   {
    "capture": "2021-12-24",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid Advanced",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2021-12-30",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid Advanced",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2022-01-02",
    "src_res_m": "0.46",
    "sensor": "GE01",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "7"
   },
   {
    "capture": "2022-01-02",
    "src_res_m": "0.46",
    "sensor": "GE01",
    "provider": "Vivid Advanced",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2022-02-21",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "7"
   },
   {
    "capture": "2022-02-21",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid Advanced",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2023-02-27",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid Advanced",
-   "n_releases": "3"
+   "n_releases": "10"
   },
   {
    "capture": "2023-03-27",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "8"
   },
   {
    "capture": "2023-11-13",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "7"
   },
   {
    "capture": "2023-11-13",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid Advanced",
-   "n_releases": "1"
+   "n_releases": "7"
   },
   {
    "capture": "2024-01-18",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "7"
   },
   {
    "capture": "2024-01-18",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid Advanced",
-   "n_releases": "1"
+   "n_releases": "7"
   },
   {
    "capture": "2024-05-03",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "2"
+   "n_releases": "7"
   },
   {
    "capture": "2025-02-13",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid Advanced",
-   "n_releases": "2"
+   "n_releases": "7"
   },
   {
    "capture": "2025-03-04",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "4"
   },
   {
    "capture": "2025-04-16",
    "src_res_m": "0.31",
    "sensor": "WV03",
    "provider": "Vivid",
-   "n_releases": "1"
+   "n_releases": "4"
   },
   {
    "capture": "2026-01-08",
    "src_res_m": "0.5",
    "sensor": "WV02",
    "provider": "Vivid Advanced",
-   "n_releases": "2"
+   "n_releases": "6"
   }
  ],
  "reference_table": [

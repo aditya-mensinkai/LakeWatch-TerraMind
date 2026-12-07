@@ -1,0 +1,84 @@
+{
+ "checks": [
+  {
+   "check": "PHASE8_REPORT.md exists",
+   "ok": true,
+   "detail": "phase8\\PHASE8_REPORT.md",
+   "blocking": true
+  },
+  {
+   "check": "verdict says ready",
+   "ok": true,
+   "detail": "verdict: READY FOR PHASE 9, NOT VALIDATED",
+   "blocking": true
+  },
+  {
+   "check": "rules config version recorded",
+   "ok": true,
+   "detail": "version 1.0.0",
+   "blocking": true
+  },
+  {
+   "check": "rules unchanged since freezing",
+   "ok": true,
+   "detail": "recorded c7d4d41dae4f6544 vs current c7d4d41dae4f6544",
+   "blocking": true
+  },
+  {
+   "check": "rules document unchanged since freezing",
+   "ok": true,
+   "detail": "recorded c99981cab36fe512 vs current c99981cab36fe512",
+   "blocking": true
+  },
+  {
+   "check": "rule IDs match the frozen config",
+   "ok": true,
+   "detail": "['R-01', 'R-10', 'R-11', 'R-12', 'R-20', 'R-30', 'R-31']",
+   "blocking": true
+  },
+  {
+   "check": "registry v3.0.0",
+   "ok": true,
+   "detail": "phase5\\registry\\lakewatch_v3.gpkg",
+   "blocking": true
+  },
+  {
+   "check": "observation table",
+   "ok": true,
+   "detail": "668 KB",
+   "blocking": true
+  },
+  {
+   "check": "embedding store",
+   "ok": true,
+   "detail": "phase4\\store",
+   "blocking": true
+  },
+  {
+   "check": "Phase 5 baseline frozen",
+   "ok": true,
+   "detail": "phase5\\data\\FREEZE.json",
+   "blocking": true
+  },
+  {
+   "check": "Phase 8 observation layer",
+   "ok": true,
+   "detail": "22.7 KB",
+   "blocking": true
+  },
+  {
+   "check": "no credentials in phase9/",
+   "ok": true,
+   "detail": "scan clean",
+   "blocking": true
+  },
+  {
+   "check": "output imagery is Sentinel-2 only (to be enforced at render time)",
+   "ok": true,
+   "detail": "quicklook renderer reads only Phase 3 chips, which are Sentinel-2 L2A; the check is re-run on the rendered PNG metadata in the test suite",
+   "blocking": true
+  }
+ ],
+ "blocking_failures": [],
+ "proceed": true
+}

@@ -1,0 +1,73 @@
+{
+ "illustrative": true,
+ "label": "ILLUSTRATIVE REPLAY, NOT VALIDATION",
+ "samples": [
+  {
+   "kind": "NO_ALERT",
+   "date": "2021-02-02",
+   "why": "a quiet winter date: nothing unusual",
+   "alert_id": "BEL-20210202",
+   "severity": "NO_ALERT",
+   "status": "NO_ALERT",
+   "summary": "1. Nothing unusual on 2021-02-02. The lake is normally mostly covered around this time of year, so this is its expected state.\n2. About 0% of the central water area is open water (range 0% to 0%); the lake reads as mostly covered by vegetation-like material.\n3. How sure: high. This comes from satellite images, not a boat survey.\n4. What changed is the amount of open water. The cause is not observed.\n5. No action suggested.",
+   "payload": "lake\\BEL-20210202\\payload.json",
+   "quicklook": "lake\\BEL-20210202\\quicklook\\true_colour.png",
+   "confidence": "high"
+  },
+  {
+   "kind": "WATCH",
+   "date": "2019-02-18",
+   "why": "decision R-12: the change signal is high while the measured state is unchanged \u2014 an unexplained change",
+   "alert_id": "BEL-20190218",
+   "severity": "WATCH",
+   "status": "NEW",
+   "summary": "1. An early-stage change was detected on 2019-02-18, before the amount of open water moved.\n2. About 40% of the central water area is open water (range 37% to 43%); the lake reads as mostly open water.\n3. How sure: medium. This comes from satellite images, not a boat survey.\n4. What changed is the amount of open water. The cause is not observed.\n5. Suggested: No action required. Recorded for trend.",
+   "payload": "lake\\BEL-20190218\\payload.json",
+   "quicklook": "lake\\BEL-20190218\\quicklook\\true_colour.png",
+   "confidence": "medium"
+  },
+  {
+   "kind": "RECOVERY",
+   "date": "2022-10-25",
+   "why": "decision R-11: the lake moved from covered to mostly open water and stayed there",
+   "alert_id": "BEL-20221025",
+   "severity": "WARNING",
+   "status": "NEW",
+   "summary": "1. More open water appeared and stayed on 2022-10-25.\n2. About 86% of the central water area is open water (range 82% to 90%); the lake reads as mostly open water.\n3. How sure: high. This comes from satellite images, not a boat survey.\n4. What changed is the amount of open water. The cause is not observed.\n5. Suggested: Note the change and compare with the next clear image.",
+   "payload": "lake\\BEL-20221025\\payload.json",
+   "quicklook": "lake\\BEL-20221025\\quicklook\\true_colour.png",
+   "confidence": "high"
+  },
+  {
+   "kind": "NO_DATA",
+   "date": "2021-08-15",
+   "why": "a monsoon date with no usable Sentinel-2 observation \u2014 the system must say so",
+   "alert_id": "BEL-20210815",
+   "severity": "NO_DATA",
+   "status": "NO_DATA",
+   "summary": "1. No usable Sentinel-2 picture of the lake on 2021-08-15.\n2. The last good picture is 69 days old.\n3. Confidence: low.\n4. This does NOT mean the lake is unchanged. It means we cannot see it.\n5. Check the pipeline log if this persists.",
+   "payload": "lake\\BEL-20210815\\payload.json",
+   "quicklook": "",
+   "confidence": "low"
+  },
+  {
+   "kind": "PENDING",
+   "date": "2020-01-29",
+   "why": "the open-water fraction sits on the decision threshold, so confidence is low and the alert is held rather than sent",
+   "alert_id": "BEL-20200129",
+   "severity": "NO_ALERT",
+   "status": "PENDING",
+   "summary": "1. No confident call for 2020-01-29.\n2. About 45% of the central water area reads as open water (range 38% to 52%), which sits close to the line between states.\n3. Confidence: low, so this is held back rather than sent as an alert.\n4. Nothing has been decided either way.\n5. Suggested: look again at the next clear image.",
+   "payload": "lake\\BEL-20200129\\payload.json",
+   "quicklook": "lake\\BEL-20200129\\quicklook\\true_colour.png",
+   "confidence": "low"
+  }
+ ],
+ "review_questions": [
+  "What would you do with this alert, and who would you tell?",
+  "Does 'mostly covered by vegetation-like material' mean what you would call it, or would you use a different phrase?",
+  "What is missing that you would need before acting?",
+  "Which panel or number is confusing, and what would make it clear?",
+  "How quickly would this have to reach you to be useful, and in what form?"
+ ]
+}

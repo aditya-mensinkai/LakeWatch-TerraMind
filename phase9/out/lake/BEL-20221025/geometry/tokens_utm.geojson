@@ -1,0 +1,245 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:32643"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       789990.0,
+       1431710.0
+      ],
+      [
+       789990.0,
+       1431870.0
+      ],
+      [
+       789830.0,
+       1431870.0
+      ],
+      [
+       789830.0,
+       1431710.0
+      ],
+      [
+       789990.0,
+       1431710.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "token_id": "BEL_001_001_T0405",
+    "chip_id": "BEL_001_001",
+    "tok_row": 4,
+    "tok_col": 5,
+    "class": "INTERIOR",
+    "water_class": "CORE",
+    "core_overlap": 0.9575
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       790150.0,
+       1431710.0
+      ],
+      [
+       790150.0,
+       1431870.0
+      ],
+      [
+       789990.0,
+       1431870.0
+      ],
+      [
+       789990.0,
+       1431710.0
+      ],
+      [
+       790150.0,
+       1431710.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "token_id": "BEL_001_001_T0406",
+    "chip_id": "BEL_001_001",
+    "tok_row": 4,
+    "tok_col": 6,
+    "class": "INTERIOR",
+    "water_class": "CORE",
+    "core_overlap": 0.951
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       789510.0,
+       1431550.0
+      ],
+      [
+       789510.0,
+       1431710.0
+      ],
+      [
+       789350.0,
+       1431710.0
+      ],
+      [
+       789350.0,
+       1431550.0
+      ],
+      [
+       789510.0,
+       1431550.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "token_id": "BEL_001_001_T0502",
+    "chip_id": "BEL_001_001",
+    "tok_row": 5,
+    "tok_col": 2,
+    "class": "INTERIOR",
+    "water_class": "CORE",
+    "core_overlap": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       789670.0,
+       1431550.0
+      ],
+      [
+       789670.0,
+       1431710.0
+      ],
+      [
+       789510.0,
+       1431710.0
+      ],
+      [
+       789510.0,
+       1431550.0
+      ],
+      [
+       789670.0,
+       1431550.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "token_id": "BEL_001_001_T0503",
+    "chip_id": "BEL_001_001",
+    "tok_row": 5,
+    "tok_col": 3,
+    "class": "INTERIOR",
+    "water_class": "CORE",
+    "core_overlap": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       789830.0,
+       1431550.0
+      ],
+      [
+       789830.0,
+       1431710.0
+      ],
+      [
+       789670.0,
+       1431710.0
+      ],
+      [
+       789670.0,
+       1431550.0
+      ],
+      [
+       789830.0,
+       1431550.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "token_id": "BEL_001_001_T0504",
+    "chip_id": "BEL_001_001",
+    "tok_row": 5,
+    "tok_col": 4,
+    "class": "INTERIOR",
+    "water_class": "CORE",
+    "core_overlap": 1.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       789990.0,
+       1431550.0
+      ],
+      [
+       789990.0,
+       1431710.0
+      ],
+      [
+       789830.0,
+       1431710.0
+      ],
+      [
+       789830.0,
+       1431550.0
+      ],
+      [
+       789990.0,
+       1431550.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "token_id": "BEL_001_001_T0505",
+    "chip_id": "BEL_001_001",
+    "tok_row": 5,
+    "tok_col": 5,
+    "class": "INTERIOR",
+    "water_class": "CORE",
+    "core_overlap": 1.0
+   }
+  }
+ ]
+}

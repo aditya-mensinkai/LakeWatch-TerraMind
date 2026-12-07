@@ -225,3 +225,31 @@ exceed the 12 the design requires. It stays available if the annotator proforma
 | A10 | The MEPI of 0.05 | **ASSUMED** — needs a stakeholder |
 | A11 | The catalogue date equals the date the annotator will see | **UNKNOWN** — proforma governs |
 | A12 | Whether reference-derived labels may be published | **UNRESOLVED** — escalate |
+
+---
+
+## A10. ERRATA — the cited sweep was superseded by a larger one (2026-12-08)
+
+The numbers in §A1.1 came from a **22-release sample** (110 requests, 25 failed)
+that was deliberately bounded because the metadata service is slow. A larger run —
+**88 releases sampled**, 440 requests, 103 failed — completed afterwards and
+overwrote `data/wayback_summary.json`. The fuller result:
+
+| | cited in §A1.1 | fuller run |
+|---|---|---|
+| releases sampled | 22 | **88** |
+| distinct capture dates at ≤5 m | 27 | **29** |
+| of which 2017+ | 24 | **24** |
+
+**The reference-cluster table is IDENTICAL**: 4 clusters for 2017-2019, 16 for
+2020-2024, 4 for 2025-2026, at both the 14-day and 30-day gaps. The two extra
+capture dates fall outside the 14-day window of any Sentinel-2 date, so they add
+no independent ground truth.
+
+**The conclusion in §A1.2 stands and is better supported:** 2020-2024 alone
+supplies 16 independent reference clusters at a 14-day gap, 2017-2024 supplies 20,
+and the design needs at least 12. **The reference-imagery constraint does not
+block Phase 7**, on a sample four times larger than the one originally cited.
+
+Nothing else in this amendment changes. Phase 8's alert rules and Phase 9's
+output layer do not depend on these figures.

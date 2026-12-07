@@ -1,0 +1,444 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://lakewatch.local/schemas/alert_payload-1.0.0.json",
+ "title": "LakeWatch alert payload",
+ "description": "One payload per pipeline run, including NO_ALERT and NO_DATA, so that silence can be distinguished from failure.",
+ "version": "1.0.0",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "alert_id",
+  "run_id",
+  "kind",
+  "lake_id",
+  "status",
+  "severity",
+  "acquisition",
+  "scene",
+  "rules_fired",
+  "metrics",
+  "data_age_days",
+  "confidence",
+  "affected_areas",
+  "links",
+  "limitations",
+  "recommended_actions",
+  "versions",
+  "generated_utc",
+  "summary"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0.0"
+  },
+  "alert_id": {
+   "type": "string",
+   "pattern": "^[A-Z]{3}-[A-Z0-9]{6,}$",
+   "description": "Stable key: lake + acquisition date + rule set. Re-running a day must not change it."
+  },
+  "run_id": {
+   "type": "string",
+   "minLength": 8
+  },
+  "kind": {
+   "enum": [
+    "LAKE",
+    "SYSTEM_HEALTH"
+   ],
+   "description": "SYSTEM_HEALTH covers pipeline failure, catalog unreachable, stale data, hash mismatch. Never mixed with LAKE."
+  },
+  "lake_id": {
+   "enum": [
+    "bellandur"
+   ]
+  },
+  "status": {
+   "enum": [
+    "NEW",
+    "UPDATED",
+    "ONGOING",
+    "RESOLVED",
+    "SUPERSEDED",
+    "NO_DATA",
+    "NO_ALERT",
+    "PENDING"
+   ],
+   "description": "PENDING = held because confidence is too low to act on. It is neither dropped nor notified as an alert; it appears in the history and the digest."
+  },
+  "severity": {
+   "enum": [
+    "NO_ALERT",
+    "WATCH",
+    "WARNING",
+    "CRITICAL",
+    "NO_DATA"
+   ]
+  },
+  "acquisition": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "utc",
+    "local",
+    "timezone",
+    "season"
+   ],
+   "properties": {
+    "utc": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "local": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "timezone": {
+     "type": "string"
+    },
+    "season": {
+     "enum": [
+      "baseline",
+      "summer",
+      "monsoon"
+     ]
+    }
+   }
+  },
+  "scene": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "scene_id",
+    "satellite",
+    "processing_baseline",
+    "scl_obscured",
+    "artifacts"
+   ],
+   "properties": {
+    "scene_id": {
+     "type": "string"
+    },
+    "satellite": {
+     "type": "string"
+    },
+    "processing_baseline": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ]
+    },
+    "scl_obscured": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "cloud_percent": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "artifacts": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "glint_risk",
+      "bright_cirrus_risk",
+      "turbidity_risk"
+     ],
+     "properties": {
+      "glint_risk": {
+       "type": "boolean"
+      },
+      "bright_cirrus_risk": {
+       "type": "boolean"
+      },
+      "turbidity_risk": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  },
+  "rules_fired": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "severity",
+     "evidence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^R-\\d{2}$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "NO_ALERT",
+       "WATCH",
+       "WARNING",
+       "CRITICAL",
+       "NO_DATA"
+      ]
+     },
+     "evidence": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "metrics": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "open_water_fraction",
+    "vegetation_like_fraction",
+    "baseline_comparison"
+   ],
+   "properties": {
+    "open_water_fraction": {
+     "$ref": "#/$defs/metric"
+    },
+    "vegetation_like_fraction": {
+     "$ref": "#/$defs/metric"
+    },
+    "drift": {
+     "$ref": "#/$defs/metric"
+    },
+    "baseline_comparison": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "state",
+      "reference",
+      "delta"
+     ],
+     "properties": {
+      "state": {
+       "type": "string"
+      },
+      "reference": {
+       "type": "string",
+       "description": "What the comparison is against, e.g. baseline regime median"
+      },
+      "delta": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "data_age_days": {
+   "type": "number",
+   "minimum": 0
+  },
+  "confidence": {
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "affected_areas": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "area",
+     "status"
+    ],
+    "properties": {
+     "area": {
+      "enum": [
+       "lake",
+       "main_basin",
+       "ne_inflow",
+       "s_outlet"
+      ]
+     },
+     "open_water_fraction": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "uncertainty": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "n_clear_px": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "status": {
+      "enum": [
+       "OK",
+       "LOW_COVERAGE",
+       "NO_DATA",
+       "PROVISIONAL_GEOMETRY"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "links": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "geometry_geojson",
+    "geometry_utm",
+    "quicklook_true_colour",
+    "quicklook_false_colour"
+   ],
+   "properties": {
+    "geometry_geojson": {
+     "type": "string"
+    },
+    "geometry_utm": {
+     "type": "string"
+    },
+    "quicklook_true_colour": {
+     "type": "string"
+    },
+    "quicklook_false_colour": {
+     "type": "string"
+    },
+    "timeseries_strip": {
+     "type": "string"
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "minItems": 4,
+   "items": {
+    "type": "string"
+   },
+   "description": "Must include: absolute fractions uncalibrated, vegetation-like cover wording, 160 m token resolution, probe status."
+  },
+  "recommended_actions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Suggestions to INSPECT. Never causes. Configurable by the authority."
+  },
+  "versions": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "rules",
+    "rules_sha256",
+    "baseline",
+    "recipe",
+    "model",
+    "registry",
+    "schema"
+   ],
+   "properties": {
+    "rules": {
+     "type": "string"
+    },
+    "rules_sha256": {
+     "type": "string",
+     "pattern": "^[a-f0-9]{64}$"
+    },
+    "baseline": {
+     "type": "string"
+    },
+    "recipe": {
+     "type": "string"
+    },
+    "model": {
+     "type": "string"
+    },
+    "registry": {
+     "type": "string"
+    },
+    "schema": {
+     "type": "string"
+    }
+   }
+  },
+  "generated_utc": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "summary": {
+   "type": "string",
+   "minLength": 20,
+   "maxLength": 1200
+  },
+  "illustrative": {
+   "type": "boolean",
+   "description": "True for replay samples that are NOT validation."
+  },
+  "illustrative_label": {
+   "type": "string",
+   "description": "Present on replay samples. Must read 'ILLUSTRATIVE REPLAY, NOT VALIDATION'."
+  }
+ },
+ "$defs": {
+  "metric": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "uncertainty",
+    "unit"
+   ],
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "uncertainty": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "unit": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}
