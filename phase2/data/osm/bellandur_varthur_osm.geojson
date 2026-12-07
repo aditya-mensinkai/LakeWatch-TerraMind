@@ -1,0 +1,107 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.7181058,
+       12.9156379
+      ],
+      [
+       77.7182347,
+       12.9157249
+      ],
+      [
+       77.7185404,
+       12.9158321
+      ],
+      [
+       77.7190209,
+       12.9157524
+      ],
+      [
+       77.7206002,
+       12.9153676
+      ],
+      [
+       77.7216008,
+       12.9155994
+      ],
+      [
+       77.7218769,
+       12.9155546
+      ],
+      [
+       77.7203685,
+       12.9113937
+      ],
+      [
+       77.7200559,
+       12.9105511
+      ],
+      [
+       77.7195102,
+       12.9098293
+      ],
+      [
+       77.7194204,
+       12.9093145
+      ],
+      [
+       77.7193643,
+       12.9089927
+      ],
+      [
+       77.7187034,
+       12.9097958
+      ],
+      [
+       77.7179094,
+       12.9111657
+      ],
+      [
+       77.7174996,
+       12.9121508
+      ],
+      [
+       77.7177421,
+       12.9129916
+      ],
+      [
+       77.7178493,
+       12.913376
+      ],
+      [
+       77.7180682,
+       12.9141608
+      ],
+      [
+       77.7181058,
+       12.9156379
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "osm_type": "way",
+    "osm_id": 27993463,
+    "name": "Chikka Bellanduru Lake",
+    "tags": {
+     "name": "Chikka Bellanduru Lake",
+     "name:kn": "\u0c9a\u0cbf\u0c95\u0ccd\u0c95 \u0cac\u0cc6\u0cb3\u0ccd\u0cb3\u0c82\u0ca6\u0cc2\u0cb0\u0cc1 \u0c95\u0cc6\u0cb0\u0cc6",
+     "natural": "water"
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "source": "OpenStreetMap via Overpass API (https://overpass-api.de/api/interpreter)",
+  "retrieved_utc": "2026-12-03T01:20:11.749393+00:00",
+  "licence": "ODbL 1.0 (Open Database License), (c) OpenStreetMap contributors",
+  "query": "[out:json][timeout:120];\n(\n  way[\"natural\"=\"water\"][\"name\"~\"Bellandur\",i](12.85,77.55,13.05,77.85);\n  relation[\"natural\"=\"water\"][\"name\"~\"Bellandur\",i](12.85,77.55,13.05,77.85);\n  way[\"landuse\"=\"reservoir\"][\"name\"~\"Bellandur\",i](12.85,77.55,13.05,77.85);\n  way[\"natural\"=\"water\"][\"name\"~\"Varthur\",i](12.85,77.55,13.10,77.90);\n  relation[\"natural\"=\"water\"][\"name\"~\"Varthur\",i](12.85,77.55,13.10,77.90);\n  way[\"landuse\"=\"reservoir\"][\"name\"~\"Varthur\",i](12.85,77.55,13.10,77.90);\n);\nout geom tags;"
+ }
+}
