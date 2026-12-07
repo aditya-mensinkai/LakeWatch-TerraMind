@@ -20,7 +20,7 @@ Claims are labelled **VERIFIED** (evidence shown), **ASSUMED**, or **UNKNOWN**.
 | Store size | **1.80 GB** |
 | Wall time | **47.6 s** for all 1488 chips, **0 failures** |
 | Batch size | 32 (peak VRAM 0.77 GB of 6 GB) |
-| Tests | **81 pass** (32 + 16 + 15 + 18) |
+| Tests | **83 pass** (32 + 16 + 15 + 20) |
 
 Preconditions were checked first and are met: `PHASE3_REPORT.md` exists with
 verdict *feasible with changes*; one offset rule (v2.2.0) is recorded on all 1488
@@ -322,10 +322,10 @@ nearest neighbours across dates of the same chip:
 | TerraMind preprocessing | 32 |
 | Phase 2 registry | 16 |
 | Phase 3 offset rule | 15 |
-| **Phase 4 store + stale check** | **18** |
-| **total** | **81 — all pass** |
+| **Phase 4 store + stale check** | **20** |
+| **total** | **83 — all pass** |
 
-Phase 4 tests cover: metadata round-trip, exact token read-back, date-sorted
+Phase 4 tests (20) cover multi-layer rows, partial-layer staleness and: metadata round-trip, exact token read-back, date-sorted
 `for_chip`, column filtering, unit-norm after read, denormalize round-trip,
 stored-norm equality, progress/resume, create-refuses-to-clobber, stale detection
 for old recipe / missing layer / current rows, sub-zone token selection, and the

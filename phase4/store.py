@@ -270,6 +270,7 @@ class EmbeddingStore:
         """
         cur = current_code_identity()
         df = self.meta.copy()
+        available = {str(x) for x in self.manifest["layers"]}
         reasons = []
         for _, r in df.iterrows():
             why = []
@@ -279,8 +280,15 @@ class EmbeddingStore:
                 why.append(f"model {r.get('model_id')} != {cur['model_id']}")
             if str(r.get("checkpoint_key_hash")) != str(cur.get("parameter_key_hash")):
                 why.append("checkpoint differs")
-            if str(r.get("layer_index")) not in [str(x) for x in self.manifest["layers"]]:
-                why.append(f"layer {r.get('layer_index')} not in store")
+            # a row may legitimately carry several layers ("5,11"); it is stale
+            # only if any layer it claims is no longer in the store. An exact
+            # string test here flagged every row, which is the opposite of a
+            # useful check.
+            claimed = {s.strip() for s in str(r.get("layer_index", "")).split(",")
+                       if s.strip()}
+            missing = claimed - available
+            if missing:
+                why.append(f"layers {sorted(missing)} not in store")
             reasons.append("; ".join(why))
         df["stale"] = [bool(x) for x in reasons]
         df["stale_reason"] = reasons

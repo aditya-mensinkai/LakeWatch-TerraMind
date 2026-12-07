@@ -144,6 +144,30 @@ class TestStaleCheck(StoreTestBase):
         self.assertTrue(res.stale.all())
         self.assertTrue(all("layer" in r for r in res.stale_reason))
 
+    def test_multi_layer_row_is_not_flagged(self):
+        """A row carrying several layers ("5,11") is current if all are present.
+
+        Regression test: an exact string membership test flagged every row of
+        the real store, because layer_index is "5,11" and the manifest holds
+        ["5", "11"].
+        """
+        meta = make_meta(4)
+        meta["layer_index"] = "5,11"
+        root = Path(self._tmp.name) / "multilayer"
+        st = EmbeddingStore.create(root, 4, [5, 11], meta)
+        res = st.stale_check()
+        layer_stale = res[res.stale_reason.str.contains("layer")]
+        self.assertEqual(len(layer_stale), 0,
+                         f"multi-layer rows wrongly flagged: {layer_stale.stale_reason.tolist()}")
+
+    def test_partially_missing_layer_is_flagged(self):
+        meta = make_meta(4)
+        meta["layer_index"] = "5,99"
+        root = Path(self._tmp.name) / "partial"
+        st = EmbeddingStore.create(root, 4, [5], meta)
+        res = st.stale_check()
+        self.assertTrue(all("99" in r for r in res.stale_reason))
+
 
 class TestSubzoneQuery(StoreTestBase):
     def test_subzone_selects_the_right_tokens(self):
