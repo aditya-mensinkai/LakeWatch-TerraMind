@@ -1,0 +1,12 @@
+{
+ "items": 929,
+ "relative_orbit_derived_from": "s2:product_uri, pattern _R(\\d{3})_",
+ "relative_orbits_present": [
+  19
+ ],
+ "constant_orbit": true,
+ "note": "Earth Search exposes NO sat:relative_orbit property; scene_pipeline left the column empty for all 687 scenes.",
+ "view_azimuth_available": 217,
+ "view_azimuth_missing": 712,
+ "view_angle_availability": "absent for 2017-2020, sparse 2021-2024, complete 2025-2026"
+}

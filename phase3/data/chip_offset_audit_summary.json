@@ -1,14 +1,10 @@
 {
  "chips_audited": 1488,
- "offset_present": 28,
- "offset_absent": 1458,
+ "offset_present": 4,
+ "offset_absent": 1484,
  "dates_with_offset": [
   "20180906",
   "20190305",
-  "20220202",
-  "20220212",
-  "20220217",
-  "20220227",
   "20260904"
  ],
  "rule": {

@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 PH3 = ROOT / "phase3"
 sys.path.insert(0, str(PH3))
 
-from scene_pipeline import CHIPS, DATA, verify_chip_readback, chip_checksum  # noqa: E402
+from scene_pipeline import (  # noqa: E402
+    CHIPS, DATA, RECIPE_VERSION, verify_chip_readback, chip_checksum,
+)
 
 OBS = DATA / "observation_table.csv"
 OLD_RULE = "harmonised_DN=raw_uint16"
@@ -71,6 +73,14 @@ def main() -> int:
     obs["chip_verified"] = verified
     obs["chip_verify_note"] = notes
     obs["checksum"] = sums
+
+    # The chip files are now all harmonised under the current recipe (the 24
+    # affected chips re-cut, the rest re-tagged), so the per-row recipe version
+    # must say so.  Leaving it at v2.1.0 made every row look stale to the
+    # Phase 4 stale check.
+    stale = int((obs["recipe_version"] != RECIPE_VERSION).sum())
+    obs["recipe_version"] = RECIPE_VERSION
+    print(f"recipe_version rows corrected v2.1.0 -> {RECIPE_VERSION}: {stale}")
 
     bad_verify = obs[~obs["chip_verified"]]
     print(f"\nchips failing read-back: {len(bad_verify)}")

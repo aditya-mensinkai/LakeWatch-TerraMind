@@ -1,0 +1,31 @@
+date,qc_status,scl_obscured,visual_over_lake,scored_by,note
+2017-12-15,ACCEPT_BASELINE,0.02,clear,visual contact sheet 2026-12-07,dark water visible; no cloud
+2018-02-18,ACCEPT_BASELINE,0.04,clear,visual contact sheet 2026-12-07,dark water + green margins; no cloud
+2018-06-18,REJECT,0.43,cloudy,visual contact sheet 2026-12-07,visually >50% cloud though SCL says 0.43; rejected anyway
+2018-07-28,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2019-03-05,ACCEPT_BASELINE,0.00,clear_but_bright,visual contact sheet 2026-12-07,no cloud but unusually bright/washed land; possible thin haze SCL did not flag - see caveat C1
+2019-11-15,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2020-01-25,REJECT,0.88,cloudy,visual contact sheet 2026-12-07,mostly cloud; small clear area lower-left
+2020-03-15,ACCEPT_BASELINE,0.00,clear,visual contact sheet 2026-12-07,dark water; no cloud
+2020-09-05,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2021-02-02,ACCEPT_BASELINE,0.01,clear,visual contact sheet 2026-12-07,dark water; no cloud
+2021-06-27,REJECT,0.47,cloudy,visual contact sheet 2026-12-07,visually ~60% cloud though SCL says 0.47; rejected anyway
+2021-11-29,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,uniform thin cirrus/haze over whole scene; SCL cirrus caught it
+2022-07-17,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2022-12-24,ACCEPT_BASELINE,0.00,clear,visual contact sheet 2026-12-07,dark water; no cloud
+2023-06-12,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2023-07-22,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2023-09-15,REJECT,0.69,cloudy,visual contact sheet 2026-12-07,~70-80% cloud
+2023-10-15,ACCEPT_BASELINE,0.00,clear,visual contact sheet 2026-12-07,dark water; no cloud
+2024-05-22,REJECT,0.77,cloudy,visual contact sheet 2026-12-07,mostly cloud
+2025-03-18,REJECT,0.69,cloudy,visual contact sheet 2026-12-07,mostly cloud
+2025-05-13,ACCEPT_BASELINE,0.00,clear,visual contact sheet 2026-12-07,dark water; no cloud
+2025-06-26,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2025-07-16,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2025-08-30,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2026-02-11,ACCEPT_BASELINE,0.00,clear,visual contact sheet 2026-12-07,dark water; no cloud
+2026-08-11,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2026-09-11,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2026-10-11,REJECT,0.85,cloudy,visual contact sheet 2026-12-07,mostly cloud
+2026-11-05,REJECT,1.00,cloudy,visual contact sheet 2026-12-07,full overcast
+2026-11-13,ACCEPT_BASELINE,0.00,clear,visual contact sheet 2026-12-07,no cloud; lake partially vegetated
