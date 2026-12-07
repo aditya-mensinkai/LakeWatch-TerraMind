@@ -1,0 +1,47 @@
+{
+ "ran_utc": "2026-12-07T17:38:42.058907+00:00",
+ "freeze_utc": "2026-12-07T17:36:21.389639+00:00",
+ "heldout_scenes": 34,
+ "heldout_range": [
+  "2024-10-29",
+  "2026-11-23"
+ ],
+ "V1_scored": 18,
+ "V1_unscored_dates": [
+  "2026-01-07",
+  "2026-01-17",
+  "2026-01-22",
+  "2026-01-27",
+  "2026-02-01",
+  "2026-02-06",
+  "2026-02-11",
+  "2026-02-16",
+  "2026-06-01",
+  "2026-09-04",
+  "2026-10-04",
+  "2026-10-14",
+  "2026-10-29",
+  "2026-11-13",
+  "2026-11-18",
+  "2026-11-23"
+ ],
+ "V2_scored": 34,
+ "V1_max_drift": 0.49361321330070496,
+ "V2_max_drift": 0.49361321330070496,
+ "V2_scenes_above_change_threshold": 4,
+ "absolute_R3_baseline_median": 0.034274711168164315,
+ "absolute_R4_baseline_median": 0.4648267008985879,
+ "absolute_heldout_median": 0.043517329910141206,
+ "absolute_heldout_winter_only_median": 0.044094993581514766,
+ "absolute_heldout_by_season_year": {
+  "2024": 0.099,
+  "2025": 0.04,
+  "2026": 0.003
+ },
+ "absolute_heldout_state_counts": {
+  "COVERED": 26,
+  "MIXED": 8
+ },
+ "thresholds_adjusted_after_seeing_heldout": false,
+ "reporting_bug_note": "the first execution completed ALL scoring and crashed in the reporting block (pandas KeyError). The scoring half is deterministic; task6_holdout.csv hashed identically across both executions, so no threshold, token set or bank definition moved."
+}

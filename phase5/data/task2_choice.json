@@ -1,0 +1,11 @@
+{
+ "chosen": "L5-rolling-knn5-mean",
+ "criteria": {
+  "C1_bank_split_rho": 0.9362522426232011,
+  "C2_temporal_noise": 0.5332509279251099
+ },
+ "posthoc_R3R4_contrast": -0.03403069078922272,
+ "n_scored": 64,
+ "selection_rule": "max C1; ties within 0.02 broken by min C2; no labels used",
+ "chosen_drift_series": "phase5/data/task2_scores_chosen.csv"
+}

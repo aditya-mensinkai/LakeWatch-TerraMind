@@ -1,0 +1,84 @@
+{
+ "frozen_utc": "2026-12-07T17:36:21.389639+00:00",
+ "phase": 5,
+ "status": "FROZEN BEFORE ANY HELD-OUT SCENE WAS SCORED",
+ "heldout_window": [
+  "2024-10-01",
+  "2026-11-30"
+ ],
+ "heldout_read_at_freeze_time": false,
+ "drift_scorer": {
+  "layer": 5,
+  "token_set_rule": "class == INTERIOR and is_owned and core_overlap >= 0.95",
+  "token_indices": [
+   61,
+   62,
+   72,
+   73,
+   74,
+   75,
+   76,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   100,
+   101,
+   102,
+   103,
+   104,
+   114,
+   115,
+   116,
+   117
+  ],
+  "n_tokens": 22,
+  "chip": "BEL_001_001",
+  "bank_statistic": "knn5",
+  "knn_k": 5,
+  "aggregation": "mean over tokens",
+  "bank": {
+   "definition": "bank(t) = { j : t-W <= date_j < t-B }",
+   "W_days": 730,
+   "B_days": 15,
+   "min_bank": 8
+  },
+  "chosen_by": "label-free criteria C1 (bank-split agreement) then C2",
+  "known_limitation": "insensitive to a PARTIAL RETURN toward the bank state; the 2023-24 recovery is not flagged by this score (R3->R4 = -0.034)"
+ },
+ "reference_levels": {
+  "drift_p95": 0.29193228483200073,
+  "drift_p95_ci_lo": 0.22905850410461426,
+  "drift_p95_ci_hi": 0.49100610613822937,
+  "empty_band": [
+   0.302,
+   0.491
+  ],
+  "drift_elevated": 0.292,
+  "drift_change": 0.4,
+  "drift_change_note": "midpoint of the empty band; every value in (0.302, 0.491) is equally consistent with the baseline, so the midpoint is declared rather than fitted"
+ },
+ "absolute_layer": {
+  "pixel_size_m": 10,
+  "primary_region": "CORE (JRC permanent-water core, 0.7753 km2)",
+  "water_like": "MNDWI > 0 and NDVI < 0.2",
+  "state_cut_open_water": 0.42474275914634146,
+  "state_cut_mixed": 0.10066541639922978,
+  "states": "OPEN_WATER >= 0.425 ; MIXED >= 0.101 ; COVERED below"
+ },
+ "heldout_bank_variants_declared_in_advance": {
+  "V1_frozen_baseline_bank": "bank = baseline scenes in [t-730d, t-15d]; tests the frozen artifact as calibrated.  Predicted to go unscored for late 2026 scenes, because the baseline recedes out of the window.",
+  "V2_expanding_history": "bank = every accepted scene before t (baseline + gap + earlier held-out), excluding t-15d..t; the operational variant."
+ },
+ "sha256": {
+  "data/task1_candidates.csv": "d014019a2ec3667d075769669245b63fc9fb01fdcb81368df041d169fed2c9b7",
+  "data/task3_calibration.json": "2c5c2f8f992e9003260c5bab66e91f0a0ffa37dd14835b0172758940b0ecfe5c",
+  "data/task3_quantiles.csv": "be315c908f66206fb035d103efd44434b8886ab7483720c2862173a0ede7fc6e",
+  "data/task4_covariates.csv": "bf4526a063d28a43520cfe977027fd01f9e3d6e4e1e348189ef665b2fccd9694",
+  "data/task5_state_thresholds.json": "0c7a871396081f0b563599c482c2e04ebf20d1ef857bb1b473e2331aef3cbf64",
+  "data/task5_absolute_baseline.csv": "80842397f772203c64da4f8e79a66c5d8af2d90bd5cb8d12abf34aaa4f2e8ff0",
+  "SCORING_CONTRACT.md": "84733b25594c446c05ec8b3af545599338300f16aae79805a09fd72e87ebf88f"
+ }
+}

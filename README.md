@@ -28,6 +28,8 @@ assumptions and the dated ground-truth event table.
 | `phase2/` | Lake registry: boundaries, fixed chip grid, token map, sub-zones | v2.0.0 |
 | `phase3/` | Scene inventory, lake-level QC, chip cutting, observation table, availability audit | v2.2.0 recipe |
 | `phase4/` | TerraMind embedding store: 1488 chips × 196 tokens × 768 dims, two layers, lineage + read API | 1.80 GB store |
+| `phase5/` | Baseline, drift calibration, confounder tests, absolute indicator layer, held-out check | `PHASE5_REPORT.md` |
+| `phase5/registry/lakewatch_v3.gpkg` | Registry **v3.0.0** — adds `water_class`, leaves `class` untouched | supersedes 2.0.0 |
 
 Phases build strictly in order: **Phase 0** scope → **Phase 1** recipe/pipeline →
 **Phase 2** spatial registry → **Phase 3** time series → *(Phase 4+)* embeddings,
@@ -171,8 +173,37 @@ harmonisation contract — c1 items carry no `earthsearch:boa_offset_applied`.
   it (within-year comparisons, or regressing out the per-year mean) rather than
   score drift straight off these embeddings. See
   [`phase4/PHASE4_REPORT.md`](phase4/PHASE4_REPORT.md) §5.4 and §9.
+  *Answered in Phase 5:* the drift score is **not** satellite-driven
+  (Mann-Whitney p = 0.590) and area/era-matched banks do not reduce it; the
+  surface block explains ~3× the acquisition block's variance. But regressing out
+  the per-era token mean **as literally worded destroys the signal** — a token
+  sits at cosine 0.90 with its own era mean. See
+  [`phase5/TASK4_CONFOUNDERS.md`](phase5/TASK4_CONFOUNDERS.md).
+- **Phase 5 verdict: complete, with low power.** Bellandur only. 73 baseline
+  scenes, 22 CORE scoring tokens (one chip, ESS ≈ 8.1 scenes), drift method
+  `L5-rolling-knn5-mean`, change threshold 0.40 = the midpoint of an **empty band**
+  in the baseline drift distribution (0.302–0.491). Held-out (2024-10…2026-11):
+  the drift score fires on 13 of 18 scorable scenes and the independent 10 m
+  absolute layer shows the **2023-24 recovery did not persist** — 0 of 34
+  held-out scenes reach OPEN_WATER. See
+  [`phase5/PHASE5_REPORT.md`](phase5/PHASE5_REPORT.md).
+- **The registry defect is fixed in v3.0.0.** 32 of 80 owned `INTERIOR` tokens
+  were land — every token of `BEL_001_000` has `core_overlap == 0` and is
+  water-like in 0 of 76 scenes, because `class` was assigned from the OSM polygon
+  (4.07× the JRC permanent-water core). Use `water_class`, not `class`, as the
+  scoring set. Phase 2 is unedited; v3 is written by `phase5/registry_v3.py`.
+- **Two factors Phase 4 §9 named cannot be tested at all:** `relative_orbit` is
+  constant across every baseline scene and `glint_flag` is never true, so view
+  angle and glint have no variation in the archive. Store view zenith/azimuth and
+  a real glint flag before making operational claims.
+- **A frozen baseline bank goes blind ~22 months after the baseline ends** —
+  16 of 34 held-out scenes are unscorable under the frozen bank. The operational
+  bank must expand.
 - **Context dependence is local.** A cloud within 200 m of a lake token moves it
   by ~1.6 %; beyond 500 m the effect is ≤ 0.3 %. No mitigation is applied yet.
+- **NE_INFLOW / S_OUTLET do not read as water at 10 m** in any baseline
+  season-year. Their geometry is PROVISIONAL (a union of 160 m tokens) and needs
+  surveyed channel polygons before any alert is built on them.
 - **Varthur was reported partly dry in 2025.** Reported areas (~370 ha Bellandur,
   ~180 ha Varthur) are legal/reported figures, not current water extent.
 - Boundaries and sub-zones are **PROVISIONAL** pending review by someone who knows

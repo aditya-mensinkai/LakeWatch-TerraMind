@@ -1,0 +1,194 @@
+{
+ "note": "diagnostic only; the frozen method choice is unchanged",
+ "layer": 5,
+ "chip": "BEL_001_001",
+ "n_tokens": 22,
+ "same_regime_drift_floor": {
+  "centroid-max|R1": {
+   "n_scenes_pure_bank": 18,
+   "drift_median": 0.43269768357276917,
+   "drift_min": 0.2951985001564026,
+   "drift_max": 1.5586148500442505
+  },
+  "centroid-max|R3": {
+   "n_scenes_pure_bank": 11,
+   "drift_median": 0.5639238357543945,
+   "drift_min": 0.4353755712509155,
+   "drift_max": 0.9538912773132324
+  },
+  "centroid-mean|R1": {
+   "n_scenes_pure_bank": 18,
+   "drift_median": 0.10966551676392555,
+   "drift_min": 0.07945994287729263,
+   "drift_max": 0.6747055649757385
+  },
+  "centroid-mean|R3": {
+   "n_scenes_pure_bank": 11,
+   "drift_median": 0.335810124874115,
+   "drift_min": 0.2874245345592499,
+   "drift_max": 0.4076935052871704
+  },
+  "knn5-max|R1": {
+   "n_scenes_pure_bank": 18,
+   "drift_median": 0.21141186356544495,
+   "drift_min": 0.051841914653778076,
+   "drift_max": 1.4903593063354492
+  },
+  "knn5-max|R3": {
+   "n_scenes_pure_bank": 11,
+   "drift_median": 0.44226497411727905,
+   "drift_min": 0.23912012577056885,
+   "drift_max": 0.8068996667861938
+  },
+  "knn5-mean|R1": {
+   "n_scenes_pure_bank": 18,
+   "drift_median": 0.05575954355299473,
+   "drift_min": 0.020411299541592598,
+   "drift_max": 0.5974231362342834
+  },
+  "knn5-mean|R3": {
+   "n_scenes_pure_bank": 11,
+   "drift_median": 0.13788796961307526,
+   "drift_min": 0.10283923149108887,
+   "drift_max": 0.30230632424354553
+  }
+ },
+ "q2_onset": [
+  {
+   "date": "2018-11-05",
+   "drift": 0.0597,
+   "core_water_frac": 1.0,
+   "core_ndvi_med": -0.1947,
+   "veg_like": false
+  },
+  {
+   "date": "2018-11-10",
+   "drift": 0.0559,
+   "core_water_frac": 0.9667,
+   "core_ndvi_med": 0.0406,
+   "veg_like": false
+  },
+  {
+   "date": "2018-11-25",
+   "drift": 0.0556,
+   "core_water_frac": 0.8667,
+   "core_ndvi_med": -0.0129,
+   "veg_like": false
+  },
+  {
+   "date": "2018-11-30",
+   "drift": 0.0402,
+   "core_water_frac": 0.8333,
+   "core_ndvi_med": 0.0962,
+   "veg_like": false
+  },
+  {
+   "date": "2018-12-15",
+   "drift": 0.0413,
+   "core_water_frac": 1.0,
+   "core_ndvi_med": -0.0802,
+   "veg_like": false
+  },
+  {
+   "date": "2018-12-20",
+   "drift": 0.0297,
+   "core_water_frac": 0.8667,
+   "core_ndvi_med": -0.155,
+   "veg_like": false
+  },
+  {
+   "date": "2018-12-25",
+   "drift": 0.0283,
+   "core_water_frac": 0.8667,
+   "core_ndvi_med": -0.2187,
+   "veg_like": false
+  },
+  {
+   "date": "2019-01-04",
+   "drift": 0.0204,
+   "core_water_frac": 0.8333,
+   "core_ndvi_med": 0.0568,
+   "veg_like": false
+  },
+  {
+   "date": "2019-01-09",
+   "drift": 0.0236,
+   "core_water_frac": 0.8333,
+   "core_ndvi_med": 0.085,
+   "veg_like": false
+  },
+  {
+   "date": "2019-01-14",
+   "drift": 0.0266,
+   "core_water_frac": 0.8,
+   "core_ndvi_med": 0.0626,
+   "veg_like": false
+  },
+  {
+   "date": "2019-01-19",
+   "drift": 0.0285,
+   "core_water_frac": 0.6667,
+   "core_ndvi_med": 0.1717,
+   "veg_like": false
+  },
+  {
+   "date": "2019-01-24",
+   "drift": 0.1408,
+   "core_water_frac": 0.6667,
+   "core_ndvi_med": 0.152,
+   "veg_like": false
+  },
+  {
+   "date": "2019-02-03",
+   "drift": 0.0561,
+   "core_water_frac": 0.7,
+   "core_ndvi_med": 0.0567,
+   "veg_like": false
+  },
+  {
+   "date": "2019-02-08",
+   "drift": 0.1972,
+   "core_water_frac": 0.4333,
+   "core_ndvi_med": 0.2945,
+   "veg_like": false
+  },
+  {
+   "date": "2019-02-13",
+   "drift": 0.1117,
+   "core_water_frac": 0.7667,
+   "core_ndvi_med": -0.2492,
+   "veg_like": false
+  },
+  {
+   "date": "2019-02-18",
+   "drift": 0.491,
+   "core_water_frac": 0.3,
+   "core_ndvi_med": 0.7961,
+   "veg_like": true
+  },
+  {
+   "date": "2019-02-23",
+   "drift": 0.2883,
+   "core_water_frac": 0.6333,
+   "core_ndvi_med": -0.0928,
+   "veg_like": false
+  },
+  {
+   "date": "2019-02-28",
+   "drift": 0.5974,
+   "core_water_frac": 0.4667,
+   "core_ndvi_med": 0.5212,
+   "veg_like": false
+  },
+  {
+   "date": "2019-11-05",
+   "drift": 0.0723,
+   "core_water_frac": 0.4667,
+   "core_ndvi_med": 0.2099,
+   "veg_like": false
+  }
+ ],
+ "q2_open_water_drift_median": 0.04126633703708649,
+ "q2_vegetation_drift_median": 0.5442146211862564,
+ "interpretation": "drift level is regime-dependent, so it is a change indicator only relative to that regime's own floor; a single global threshold cannot separate 'changed' from 'this regime is just variable'"
+}

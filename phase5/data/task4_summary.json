@@ -1,0 +1,130 @@
+{
+ "n_scenes": 73,
+ "n_scored": 64,
+ "layer": 5,
+ "method": "L5-rolling-knn5-mean",
+ "untestable": {
+  "view_angle": "relative_orbit is constant (19) across all 73 baseline scenes",
+  "glint": "glint_flag is False for all 73 baseline scenes"
+ },
+ "t1_paired_satellite": {
+  "test": "T1_paired_satellite",
+  "stat": "mean within-year median drift A-B",
+  "value": 0.005726323152581851,
+  "lo": -0.0032081895818312964,
+  "hi": 0.014334168285131454,
+  "verdict": "no detectable satellite effect",
+  "detail": {
+   "ab_5day_mean_absdiff": 0.05065134912729263,
+   "same_sat_10day_mean_absdiff": 0.04711906611919403,
+   "ab_n": 35,
+   "same_n": 32,
+   "mannwhitney_p": 0.5895680785179138,
+   "per_year_diff": [
+    0.007764209061861038,
+    -0.01302407681941986,
+    0.0007613450288772583,
+    0.02155904471874237,
+    -0.00032173097133636475,
+    0.017619147896766663
+   ]
+  }
+ },
+ "t5_sun_elevation": {
+  "test": "T5_sun_elevation",
+  "stat": "Spearman rho",
+  "value": 0.02298534798534798,
+  "lo": -0.593841194536169,
+  "hi": 0.5254370308484918,
+  "verdict": "no association"
+ },
+ "r2_models": [
+  {
+   "model": "surface (water_frac, ndvi)",
+   "r2": 0.2730818957947192,
+   "lo": 0.007753370601374257,
+   "hi": 0.47040960292489664
+  },
+  {
+   "model": "acquisition (PB, sat, sun)",
+   "r2": 0.09086216739149511,
+   "lo": 0.05216511130886477,
+   "hi": 0.45260119331288884
+  },
+  {
+   "model": "surface + acquisition",
+   "r2": 0.30103600664136254,
+   "lo": 0.1910846940232437,
+   "hi": 0.6141841600869697
+  },
+  {
+   "model": "time only (day number)",
+   "r2": 0.028631418923117713,
+   "lo": 0.00013387629004657509,
+   "hi": 0.3428308737649772
+  },
+  {
+   "model": "PB only",
+   "r2": 0.03420472059923729,
+   "lo": 0.0005353005246208492,
+   "hi": 0.19011854336771303
+  }
+ ],
+ "matched_bank": {
+  "satellite_matched_usable": 46,
+  "pb_matched_usable": 10,
+  "sat_matched_median": 0.2065417468547821,
+  "pb_matched_median": 0.17904287576675415,
+  "full_bank_median": 0.16425195336341858
+ },
+ "group_mean_removal": {
+  "PB": {
+   "mean_cos_token_with_removed_direction": 0.8963222130083702,
+   "median_drift_corrected": 0.784857988357544,
+   "median_drift_uncorrected": 0.16425195336341858,
+   "regime_medians_corrected": {
+    "R1": 0.7225810289382935,
+    "R2": 0.7831098437309265,
+    "R3": 0.7966976165771484,
+    "R4": 0.7955759167671204
+   },
+   "R1R2_max_ratio": 1.2027833461761475
+  },
+  "year": {
+   "mean_cos_token_with_removed_direction": 0.9110856795147674,
+   "median_drift_corrected": 0.7931264638900757,
+   "median_drift_uncorrected": 0.16425195336341858,
+   "regime_medians_corrected": {
+    "R1": 0.6232370734214783,
+    "R2": 0.787304162979126,
+    "R3": 0.818324625492096,
+    "R4": 0.8015691637992859
+   },
+   "R1R2_max_ratio": 1.1218757629394531
+  },
+  "PB_centred": {
+   "mean_cos_token_with_removed_direction": 0.37085632827710097,
+   "median_drift_corrected": 0.10135635733604431,
+   "median_drift_uncorrected": 0.16425195336341858,
+   "regime_medians_corrected": {
+    "R1": 0.07639813423156738,
+    "R2": 0.11359003186225891,
+    "R3": 0.1218172237277031,
+    "R4": 0.09382189065217972
+   },
+   "R1R2_max_ratio": 5.806326389312744
+  },
+  "year_centred": {
+   "mean_cos_token_with_removed_direction": 0.3942294283833814,
+   "median_drift_corrected": 0.09472993016242981,
+   "median_drift_uncorrected": 0.16425195336341858,
+   "regime_medians_corrected": {
+    "R1": 0.06382133066654205,
+    "R2": 0.0934065580368042,
+    "R3": 0.10149762034416199,
+    "R4": 0.09929987788200378
+   },
+   "R1R2_max_ratio": 6.239429473876953
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "region_primary": "CORE",
+ "region_geometry": "JRC permanent-water core, 0.7753 km2",
+ "pixel_size_m": 10,
+ "pixel_classes": {
+  "water_like": "MNDWI > 0.0 and NDVI < 0.2",
+  "vegetation_like": "NDVI > 0.4 and MNDWI < 0.0"
+ },
+ "state_cut_open_water": 0.42474275914634146,
+ "state_cut_mixed": 0.10066541639922978,
+ "cuts_derived_by": "Otsu on the baseline CORE water-like fraction (label-free)",
+ "calibrated_on": [
+  "2017-10-01",
+  "2024-02-29"
+ ],
+ "heldout_read": false
+}

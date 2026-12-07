@@ -1,0 +1,81 @@
+{
+ "registry_version": "3.0.0",
+ "supersedes": "2.0.0",
+ "written_utc": "2026-12-07T17:39:55.802401+00:00",
+ "source": "phase2\\registry\\lakewatch.gpkg",
+ "output": "phase5\\registry\\lakewatch_v3.gpkg",
+ "token_fingerprint": "5422d4d296c2495713ad164f08433dc43322191542dd1c0d7d2c3881141ee3c6",
+ "counts_by_lake_and_class": {
+  "bellandur": {
+   "CORE": 22,
+   "CORE_EDGE": 15,
+   "NONCORE": 551
+  },
+  "varthur": {
+   "CORE": 0,
+   "CORE_EDGE": 6,
+   "NONCORE": 582
+  }
+ },
+ "validation": [
+  {
+   "check": "no CORE token with core_overlap == 0",
+   "pass": true,
+   "detail": "0 violations"
+  },
+  {
+   "check": "v2 class column unchanged",
+   "pass": true,
+   "detail": "compared row-wise"
+  },
+  {
+   "check": "token indexing unchanged",
+   "pass": true,
+   "detail": "5422d4d296c2"
+  },
+  {
+   "check": "registry_version present on every row",
+   "pass": true,
+   "detail": "1176 rows"
+  }
+ ],
+ "zones_provisional": [
+  {
+   "lake": "bellandur",
+   "zone": "NE_INFLOW",
+   "source": "union of registry tokens with this sub_zone, intersected with the envelope",
+   "status": "PROVISIONAL",
+   "n_tokens": 20,
+   "area_km2": 0.3092773062635048,
+   "guess": "the zone EXTENT is still 160 m token-coarse even though Task 5 measures at 10 m inside it"
+  },
+  {
+   "lake": "bellandur",
+   "zone": "S_OUTLET",
+   "source": "union of registry tokens with this sub_zone, intersected with the envelope",
+   "status": "PROVISIONAL",
+   "n_tokens": 22,
+   "area_km2": 0.31850841672797503,
+   "guess": "the zone EXTENT is still 160 m token-coarse even though Task 5 measures at 10 m inside it"
+  },
+  {
+   "lake": "varthur",
+   "zone": "NE_INFLOW",
+   "source": "union of registry tokens with this sub_zone, intersected with the envelope",
+   "status": "PROVISIONAL",
+   "n_tokens": 9,
+   "area_km2": 0.13903207450529595,
+   "guess": "the zone EXTENT is still 160 m token-coarse even though Task 5 measures at 10 m inside it"
+  },
+  {
+   "lake": "varthur",
+   "zone": "S_OUTLET",
+   "source": "union of registry tokens with this sub_zone, intersected with the envelope",
+   "status": "PROVISIONAL",
+   "n_tokens": 2,
+   "area_km2": 0.03203886146004417,
+   "guess": "the zone EXTENT is still 160 m token-coarse even though Task 5 measures at 10 m inside it"
+  }
+ ],
+ "no_reembedding_required": true
+}

@@ -1,0 +1,4 @@
+sub_zone,n_tokens,median_veg_like_frac,n_scene_chips
+MAIN_BASIN,73,1.0,152
+NE_INFLOW,4,1.0,152
+S_OUTLET,3,1.0,152

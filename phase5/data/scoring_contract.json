@@ -1,0 +1,64 @@
+{
+ "version": "1.0.0",
+ "frozen_utc": "2026-12-07",
+ "confirmed_by_owner_utc": "2026-12-07",
+ "note": "Frozen BEFORE any drift score, baseline or threshold was computed. Changing any value invalidates every downstream artifact and requires re-running from Task 2.",
+ "decisions": {
+  "D1_pilot_lake": "bellandur",
+  "D2_scoring_token_set": {
+   "rule": "class == INTERIOR and is_owned and core_overlap >= 0.95",
+   "water_class": "CORE",
+   "n_tokens": 22,
+   "chips": ["BEL_001_001"]
+  },
+  "D3_sensitivity_token_set": {
+   "rule": "0.05 <= core_overlap < 0.95",
+   "water_class": "CORE_EDGE",
+   "n_tokens": 10,
+   "role": "reported as sensitivity, never primary"
+  },
+  "D4_bank_scheme": "rolling trailing window",
+  "D5_purpose": ["A recovery/relapse monitoring", "B absolute state tracking"]
+ },
+ "time_split": {
+  "baseline_fitting": ["2017-10-01", "2024-02-29"],
+  "gap_scored_by_neither": ["2024-03-01", "2024-09-30"],
+  "heldout": ["2024-10-01", "2026-11-30"],
+  "heldout_candidate_scenes": 34,
+  "heldout_by_season_year": {"2024-25": 13, "2025-26": 15, "2026-27": 6}
+ },
+ "rolling_bank": {
+  "W_days": 730,
+  "B_days": 15,
+  "min_bank": 8,
+  "definition": "bank(t) = { j : t-730d <= date_j < t-15d }",
+  "may_span_regime_boundary": true
+ },
+ "regimes": {
+  "R1_open_water": {"season_years": ["2017-18", "2018-19"], "core_water_frac": 0.85},
+  "R2_transition": {"season_years": ["2019-20"], "core_water_frac": 0.34},
+  "R3_mat_covered_low": {"season_years": ["2020-21", "2021-22", "2022-23"], "core_water_frac_range": [0.01, 0.13]},
+  "R4_partial_return": {"season_years": ["2023-24"], "core_water_frac": 0.37}
+ },
+ "anti_peeking_rules": [
+  "No held-out date may be read until Task 6, and then exactly once.",
+  "Layer 5 vs 11 is decided on baseline data only; Phase 4's probe touched 2026 dates and its conclusion does not count here.",
+  "Method selection uses label-free criteria only (C1 bank-split agreement, C2 temporal noise).",
+  "The R3/R4 contrast is reported after selection and never used to choose.",
+  "The word 'mat' is not a measurement; reports say water-like / vegetation-like fraction."
+ ],
+ "method_selection": {
+  "candidates": {"layer": [5, 11], "bank_stat": ["centroid", "knn5"], "agg": ["mean", "max"], "validation": ["rolling", "loo"]},
+  "C1_bank_split_agreement": "bank split by date parity, drift computed twice, Spearman rho; higher better",
+  "C2_temporal_noise": "mean |delta drift| over scene pairs <= 7 days apart divided by drift IQR; lower better",
+  "rule": "max C1; ties within 0.02 broken by min C2"
+ },
+ "register": {
+  "C1_core_22_is_valid_lake_surface": "ASSUMED",
+  "C2_W_B_min_bank_sensible": "ASSUMED",
+  "C3_effective_tokens_1.6_scenes_8.1": "VERIFIED",
+  "C4_heldout_never_scored_by_phase5": "VERIFIED",
+  "C5_heldout_seen_in_phase4_layer_probe_and_9_spotcheck_rows": "VERIFIED",
+  "C6_four_regimes_real_not_thresholding_artefact": "PARTLY - R2/R3 locations threshold-derived"
+ }
+}

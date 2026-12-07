@@ -1,0 +1,21 @@
+{
+ "frozen_method": "L5-rolling-knn5-mean",
+ "frozen": {
+  "C1_raw": 0.9362522426232011,
+  "C2_raw": 0.5332509279251099,
+  "C1_z": 0.7186278766825879,
+  "C2_z": 0.8822287844055359,
+  "R3R4_raw": -0.03403069078922272,
+  "R3R4_z": 0.14870022126111504
+ },
+ "best_by_C1_raw": "L5-rolling-knn5-mean",
+ "best_by_C1_z": "L5-rolling-knn5-max",
+ "median_C1_raw": 0.869546131236401,
+ "median_C1_z": 0.7638406426400347,
+ "median_C2_raw": 0.4483037292957306,
+ "median_C2_z": 0.46975609604448165,
+ "median_abs_R3R4_raw": 0.09979641437530518,
+ "median_abs_R3R4_z": 0.280872330351283,
+ "verdict": "z_does_not_win_on_label_free",
+ "rule": "adopting z is legitimate only if it improves the label-free criteria; improving the R3->R4 contrast alone is peeking"
+}

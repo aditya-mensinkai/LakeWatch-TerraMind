@@ -1,0 +1,9 @@
+{
+ "definition": "water-like = MNDWI>0 AND NDVI<0.2",
+ "n_scenes": 76,
+ "median": 0.13125,
+ "p10": 0.0,
+ "p90": 0.3625,
+ "max": 0.4125,
+ "scenes_gt_50pct": 0
+}

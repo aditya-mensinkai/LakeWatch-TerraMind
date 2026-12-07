@@ -1,0 +1,208 @@
+{
+ "mat_like": {
+  "definition": "veg-like = NDVI>0.3 OR FAI>0, per token",
+  "owned_interior_all_80": {
+   "median_veg_like_frac": 1.0,
+   "source": "phase5/scripts/p5_task1_audit.py (all owned INTERIOR tokens)"
+  },
+  "jrc_core_30": {
+   "median_veg_like_frac_open_water_regime": 0.6,
+   "median_veg_like_frac_mat_regime": 1.0
+  },
+  "per_sub_zone": [
+   {
+    "sub_zone": "MAIN_BASIN",
+    "n_tokens": 73,
+    "median_veg_like_frac": 1.0,
+    "n_scene_chips": 152
+   },
+   {
+    "sub_zone": "NE_INFLOW",
+    "n_tokens": 4,
+    "median_veg_like_frac": 1.0,
+    "n_scene_chips": 152
+   },
+   {
+    "sub_zone": "S_OUTLET",
+    "n_tokens": 3,
+    "median_veg_like_frac": 1.0,
+    "n_scene_chips": 152
+   }
+  ],
+  "reading": "In 'normal' baseline scenes the lake is already mat-like over most of its INTERIOR tokens. This is the definition of normal for this lake and it is why a drift alarm here cannot mean 'a mat appeared' - it has to mean 'the surface departed from its recent state'."
+ },
+ "pilot_lake": "bellandur",
+ "baseline_fitting": [
+  "2017-10-01",
+  "2024-02-29"
+ ],
+ "holdout": [
+  "2024-10-01",
+  "2026-11-30"
+ ],
+ "gap": "2024-03-01..2024-09-30 (summer+monsoon; scored by neither)",
+ "candidate_scenes": 76,
+ "dropped_event": 3,
+ "unsure": 8,
+ "final_baseline_scenes": 73,
+ "dates": [
+  "2017-11-10",
+  "2017-12-15",
+  "2017-12-25",
+  "2018-01-04",
+  "2018-01-09",
+  "2018-01-29",
+  "2018-02-03",
+  "2018-02-18",
+  "2018-02-23",
+  "2018-11-05",
+  "2018-11-10",
+  "2018-11-25",
+  "2018-11-30",
+  "2018-12-15",
+  "2018-12-20",
+  "2018-12-25",
+  "2019-01-04",
+  "2019-01-09",
+  "2019-01-14",
+  "2019-01-19",
+  "2019-01-24",
+  "2019-02-03",
+  "2019-02-08",
+  "2019-02-13",
+  "2019-02-18",
+  "2019-02-23",
+  "2019-02-28",
+  "2019-11-05",
+  "2020-01-09",
+  "2020-01-14",
+  "2020-01-24",
+  "2020-01-29",
+  "2020-02-03",
+  "2020-02-13",
+  "2020-02-18",
+  "2020-10-30",
+  "2020-12-14",
+  "2020-12-24",
+  "2020-12-29",
+  "2021-01-18",
+  "2021-01-23",
+  "2021-01-28",
+  "2021-02-02",
+  "2021-02-07",
+  "2021-02-12",
+  "2021-02-27",
+  "2021-12-19",
+  "2021-12-24",
+  "2022-01-03",
+  "2022-01-23",
+  "2022-02-02",
+  "2022-02-12",
+  "2022-02-17",
+  "2022-02-27",
+  "2022-12-24",
+  "2022-12-29",
+  "2023-01-08",
+  "2023-01-18",
+  "2023-01-28",
+  "2023-02-07",
+  "2023-02-12",
+  "2023-02-17",
+  "2023-02-22",
+  "2023-02-27",
+  "2023-11-19",
+  "2023-12-24",
+  "2024-01-18",
+  "2024-01-23",
+  "2024-02-07",
+  "2024-02-12",
+  "2024-02-17",
+  "2024-02-22",
+  "2024-02-27"
+ ],
+ "per_winter_year": {
+  "2017": 9,
+  "2018": 18,
+  "2019": 8,
+  "2020": 11,
+  "2021": 8,
+  "2022": 10,
+  "2023": 9
+ },
+ "token_sets": {
+  "owned_interior": 80,
+  "owned_interior_in_jrc_core": 30,
+  "note": "BEL_001_000 contributes 32 INTERIOR tokens that are never water-like (median 0.000, max 0.219); the 30 core tokens are all in BEL_001_001"
+ },
+ "sub_zone_interior_tokens": {
+  "MAIN_BASIN": 73,
+  "NE_INFLOW": 4,
+  "S_OUTLET": 3
+ },
+ "sub_zone_interior_tokens_in_core": {
+  "MAIN_BASIN": 30
+ },
+ "non_stationarity": [
+  {
+   "y": "2017",
+   "n": 3,
+   "core_water_frac_median": 0.8,
+   "core_ndvi_med": -0.4084845185279846,
+   "core_mndwi_med": 0.6655147075653076
+  },
+  {
+   "y": "2018",
+   "n": 14,
+   "core_water_frac_median": 0.8500000000000001,
+   "core_ndvi_med": -0.1101347953081131,
+   "core_mndwi_med": 0.7408855855464935
+  },
+  {
+   "y": "2019",
+   "n": 12,
+   "core_water_frac_median": 0.6666666666666666,
+   "core_ndvi_med": 0.11846514791250229,
+   "core_mndwi_med": 0.6285916268825531
+  },
+  {
+   "y": "2020",
+   "n": 11,
+   "core_water_frac_median": 0.2,
+   "core_ndvi_med": 0.48553377389907837,
+   "core_mndwi_med": -0.21407602727413177
+  },
+  {
+   "y": "2021",
+   "n": 9,
+   "core_water_frac_median": 0.0,
+   "core_ndvi_med": 0.5158224105834961,
+   "core_mndwi_med": -0.49587926268577576
+  },
+  {
+   "y": "2022",
+   "n": 8,
+   "core_water_frac_median": 0.11666666666666667,
+   "core_ndvi_med": 0.6245457828044891,
+   "core_mndwi_med": -0.43985001742839813
+  },
+  {
+   "y": "2023",
+   "n": 12,
+   "core_water_frac_median": 0.05,
+   "core_ndvi_med": 0.4950457811355591,
+   "core_mndwi_med": 0.02233011368662119
+  },
+  {
+   "y": "2024",
+   "n": 7,
+   "core_water_frac_median": 0.3333333333333333,
+   "core_ndvi_med": 0.3512483239173889,
+   "core_mndwi_med": -0.2746158838272095
+  }
+ ],
+ "regimes": {
+  "OPEN_WATER_2017_2019": 29,
+  "MAT_COVERED_2020_plus": 47
+ },
+ "adequacy": "Phase 0 asked for roughly 20 or more clear acquisitions. There are 73 candidate scenes in the baseline season, which meets the count on paper. It does not meet the intent, for two reasons: (a) only 30 of the 80 INTERIOR tokens are actually lake surface, so the effective observation is one chip, not the lake; (b) the series is not stationary - the core goes from ~80% open water (2017-2019) to ~0-12% (2020-2024) - so a single baseline bank spans two different lakes."
+}
