@@ -49,6 +49,13 @@ annotator. Do not edit anyone else's sheet.
    `bing_aerial` or `esri_world_imagery` link for that row. **Google Earth Pro
    is best** — it exposes historical imagery with dates. Record **the date of the
    image you looked at** in `ref_image_date`.
+
+   > **Licensing caveat:** all three sources are **proprietary** (Esri Master
+   > License Agreement, Google ToS, Microsoft ToS) — not open data like the rest
+   > of this project. Whether labels derived from them may be published is **not
+   > established**. Record `ref_image_source` and `ref_image_date` for every
+   > token so the question can be settled retroactively, and raise it rather than
+   > assuming. See `LABELLING_GUIDE.md` §7.
 3. Fill the five fractions in your sheet row. **They must sum to 1.00.** Work in
    steps of 0.05.
 4. Fill `mat_type`, `turbidity`, `artifact`, `water_present`, `confidence`.

@@ -82,3 +82,6 @@ Thumbs.db
 
 # Keep committed sample outputs in the merged subproject
 !TerraMind-Sentinel2/sample_outputs/*.npy
+
+# Phase 7 transient run log (progress output from the Wayback sweep)
+phase7/data/_wayback_run.log

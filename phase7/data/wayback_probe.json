@@ -1,0 +1,40 @@
+{
+ "_note": "Probe of THREE Wayback releases, run before the full sweep, recorded because it already refutes the 'zero label-able dates' conclusion. Superseded by wayback_summary.json when the full 167-release sweep lands. Values are copied verbatim from the query output.",
+ "method": "GET {metadataLayerUrl}/{layer}/query over bbox xmin=77.640 ymin=12.915 xmax=77.715 ymax=12.970, spatialRel=esriSpatialRelIntersects, where=1=1, outFields=*",
+ "results": {
+  "World_Imagery_Metadata_2026_r10": {
+   "layers_with_data": [4, 5, 6, 7, 8, 9, 10, 11],
+   "layers_empty": [2, 3],
+   "capture_dates": ["2026-01-08"],
+   "sensor": "WV02",
+   "resolution_m": 0.5,
+   "accuracy_m": 8.47
+  },
+  "World_Imagery_Metadata_2020_r05": {
+   "layers_4_to_7": {"capture_dates": ["2017-12-10"], "n_features": 1},
+   "layers_8_to_11": {"capture_dates": ["2018-12-14", "2019-02-06"], "n_features": 2},
+   "note": "different resolution bands hold DIFFERENT capture dates over the same lake, which is why several zoom levels must be queried"
+  },
+  "World_Imagery_Metadata_2017_r01": {
+   "layer_5": {"capture_dates": ["2013-02-09"]},
+   "layer_6": {"capture_dates": ["2013-01-11"]},
+   "layers_7_to_9": {"capture_dates": ["2013-01-11"]},
+   "layers_10_to_11": {"capture_dates": ["2007-01-15"]},
+   "note": "a release published 2017-01 held 2007-2013 imagery over this lake"
+  }
+ },
+ "single_request_confirmation": {
+  "url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2020_r05/MapServer/6/query",
+  "http_status": 200,
+  "latency_s": 1.2,
+  "attributes": {"SRC_DATE": 20171210, "SRC_RES": 0.31, "SRC_ACC": 4.23,
+                 "SRC_DESC": "WV03_VNIR", "NICE_NAME": "Metro", "NICE_DESC": "Maxar"}
+ },
+ "distinct_capture_dates_found": ["2007-01-15", "2013-01-11", "2013-02-09",
+                                  "2017-12-10", "2018-12-14", "2019-02-06",
+                                  "2026-01-08"],
+ "n_distinct": 7,
+ "n_at_or_after_2017": 4,
+ "conclusion": "REFUTES p7_reference_ceiling.py. That script queried the LIVE World Imagery service, which returns only the current mosaic, so one date is exactly what it should have returned. Wayback holds historical capture dates and yields at least 4 distinct dates from 2017 onward out of only three releases probed. The reference-imagery ceiling is therefore NOT zero and must be re-measured by the full sweep.",
+ "terms_of_use": "Esri Master License Agreement (licenseInfo on the Wayback item); accessInformation 'Esri, Vantor, Earthstar Geographics, and the GIS User Community'. Proprietary - not an open licence."
+}

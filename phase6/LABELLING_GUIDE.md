@@ -198,21 +198,36 @@ water/land boundary right.
 
 ## 7. Reference imagery and the date gap
 
+> **LICENSING — read this before relying on the reference imagery.**
+> Every reference source linked in the kit is **proprietary**: Esri World
+> Imagery and its Wayback archive are under the **Esri Master License
+> Agreement**, Google Earth/Maps imagery under **Google's Terms of Service**, and
+> Bing under Microsoft's. None is an open licence like the OSM (ODbL) and JRC GSW
+> (CC BY 4.0) data this project otherwise uses.
+> **Whether deriving training labels from them is permitted has NOT been
+> established, and this guide does not assume it is.** Record the source and its
+> acquisition date for every token so the question can be applied retroactively,
+> and get a licence read before any label derived from these sources is
+> published. Escalate rather than guess.
+
 The chip is a specific date. Floating cover changes in **days**. So:
 
 1. Open the reference imagery at the token's coordinates.
 2. **Record the reference image date** in the sheet.
 3. Compute the gap: `gap_days = |reference date − acquisition date|`.
-4. The kit pre-computes this column. **If `gap_days > 60`, the token is marked
-   `LOW_CONFIDENCE`** and you should not use the reference imagery for the
-   water/land boundary — rely on the Sentinel-2 panels alone and set
-   `confidence` no higher than `medium`.
+4. The kit pre-computes this column. Gap limits are **tiered**, because a mat can
+   reorganise within two weeks:
 
-**Why 60 days:** hyacinth rafts on Bellandur visibly reorganise within a single
-week, and there is no high-resolution archive dense enough to guarantee a match.
-The number is **ASSUMED**, chosen to be permissive enough that some reference
-imagery is usable at all, and `LOW_CONFIDENCE` tokens are excluded from any
-later claim that depends on the reference image.
+   | gap | status |
+   |---|---|
+   | **≤ 14 days** | strongest — supports a headline claim |
+   | ≤ 30 days | reported separately, never pooled with the ≤14 d set |
+   | ≤ 60 days | weak, reported but not used for a headline number |
+   | > 60 days | marked `LOW_CONFIDENCE`; rely on the Sentinel-2 panels alone and set `confidence` no higher than `medium` |
+
+**Why 14 days is the strong tier:** hyacinth rafts on Bellandur visibly
+reorganise within a single week, so a reference image a month away may show a
+different surface. The 60-day figure used earlier was too permissive.
 
 ---
 
