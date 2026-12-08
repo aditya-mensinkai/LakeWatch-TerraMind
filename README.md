@@ -33,6 +33,7 @@ assumptions and the dated ground-truth event table.
 | `phase6/` | Label schema, labelling guide, index pseudo-labels, 419-token labelling kit, frozen splits | **awaiting human labels** |
 | `phase6/LABELLING_GUIDE.md` | Annotator-facing guide v1.0.0 | needs two annotators |
 | `phase6/ANNOTATOR_INSTRUCTIONS.md` | Handover: exactly what an annotator does | start here |
+| `frontend/` | Offline demo app (React 19 + Vite): scroll story, explorer, trust panel, roadmap | working; see `frontend/FRONTEND_REPORT.md` |
 
 Phases build strictly in order: **Phase 0** scope → **Phase 1** recipe/pipeline →
 **Phase 2** spatial registry → **Phase 3** time series → *(Phase 4+)* embeddings,
@@ -124,6 +125,56 @@ python phase4/scripts/validate.py          # reproducibility, integrity, batch e
 The scene pipeline (`phase3/scene_pipeline.py`) is resumable and idempotent: an
 existing chip is skipped unless `force=True`, every write is verified by read-back,
 and a failed re-cut never destroys a readable chip.
+
+---
+
+## Running the frontend
+
+Node **24.20.0**, npm **11.19.0**. Everything runs offline: no CDN, no tile
+server, no analytics. The app is an *explanation and demonstration only* — it is
+not connected to any live feed and operates no early-warning service.
+
+```bash
+cd frontend
+npm install
+
+# 1. the demo data. Reads the frozen artifacts above, writes public/data/ only.
+#    Needs the repo-root .venv. Re-run after any pipeline change.
+#    The npm script hard-codes .venv/Scripts/python.exe (Windows); on another OS
+#    call it directly:  ../.venv/bin/python scripts/export_demo_data.py
+npm run data:export        # -> 1037 files, 38.06 MB, SHA-256 per file
+
+# 2. production build, then serve it. This is the build to demo from.
+npm run build              # tsc -b && vite build  -> dist/
+npm run preview            # http://localhost:4173
+
+# 3. or, for editing, with hot reload
+npm run dev                # http://localhost:5173
+```
+
+The front-end gates:
+
+```bash
+npm run typecheck          # tsc -b
+npm test                   # 27 Playwright tests: smoke, lineage, wording, offline, perf
+npm run test:offline       # just the "zero non-localhost requests" check
+npm run build:single       # one self-contained dist-single/index.html, numbers only
+```
+
+**Two port gotchas.** `preview` uses `--strictPort` on **4173** and the Playwright
+suite serves itself on **4174**. If either port is taken the command fails rather
+than picking another — and a stale server on 4173 will quietly serve an old build.
+Check `netstat -ano | grep 4173` before assuming the code is wrong.
+
+**On a fresh clone the map will be empty.** `public/data/imagery/` (992 raster
+quick looks, 33 MB) is not in git — the same policy that keeps `phase3/chips/`
+and the `.npy` stores out. The tables *are* committed, so the app boots and
+validates everything, and the map shows an explicit `DATA NOT EXPORTED` panel
+until `npm run data:export` re-cuts the imagery. Run step 1 before demoing.
+
+Written for judges: `frontend/DEMO_SCRIPT.md` (timed 3-minute and 60-second runs),
+`frontend/JUDGE_QA.md` (the 15 hardest questions), `frontend/FRONTEND_REPORT.md`
+(what is real vs schematic, what is measured, what is still unknown).
 
 ---
 
