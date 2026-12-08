@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
  "alert_id": "BEL-20210815",
- "run_id": "20261207T205633-3beadb",
+ "run_id": "20261208T091810-072004",
  "kind": "LAKE",
  "lake_id": "bellandur",
  "status": "NO_DATA",
@@ -88,7 +88,7 @@
   "registry": "3.0.0",
   "schema": "1.0.0"
  },
- "generated_utc": "2026-12-07T20:56:33.405070+00:00",
+ "generated_utc": "2026-12-08T09:18:10.142091+00:00",
  "summary": "1. No usable Sentinel-2 picture of the lake on 2021-08-15.\n2. The last good picture is 69 days old.\n3. Confidence: low.\n4. This does NOT mean the lake is unchanged. It means we cannot see it.\n5. Check the pipeline log if this persists.",
  "illustrative": true,
  "illustrative_label": "ILLUSTRATIVE REPLAY, NOT VALIDATION"

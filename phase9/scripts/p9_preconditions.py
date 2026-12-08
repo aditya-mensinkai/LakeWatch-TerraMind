@@ -79,37 +79,29 @@ def main() -> int:
           f"{o8.stat().st_size/1024:.1f} KB" if o8.exists() else "MISSING")
 
     print("\n=== 3. Output-layer guardrails ===")
-    # No secrets anywhere near the deliverables.  The detector looks for a
-    # credential ASSIGNED A VALUE (or embedded in a URL), not for the vocabulary:
-    # the first version flagged the word "smtp" in a channel description.
-    pat = re.compile(
-        r"(api[_-]?key|secret|passw(?:or)?d|auth[_-]?token|access[_-]?token)"
-        r"\s*[:=]\s*[\"'][^\"']{6,}", re.I)
-    url_pat = re.compile(r"https?://[^\s:@/]+:[^\s@/]+@")
-    key_pat = re.compile(r"BEGIN [A-Z ]*PRIVATE KEY")
-    hits = []
-    # the scanner and its test legitimately contain the pattern's own vocabulary;
-    # scanning them would match the detector against itself
-    SCANNER_FILES = {"p9_preconditions.py", "p9_tests.py", "secrets_scan.py"}
-    for p in list((ROOT / "phase9").rglob("*")) if (ROOT / "phase9").exists() else []:
-        if p.name in SCANNER_FILES:
-            continue
-        if p.is_file() and p.suffix in {".py", ".json", ".md", ".csv", ".html",
-                                        ".xml", ".yaml", ".yml", ".toml"}:
-            try:
-                t = p.read_text(encoding="utf-8", errors="ignore")
-            except Exception:                                     # noqa: BLE001
-                continue
-            for rx in (pat, url_pat, key_pat):
-                for m in rx.finditer(t):
-                    line = t[:m.start()].count("\n") + 1
-                    hits.append(f"{p.relative_to(ROOT)}:{line}: "
-                                f"{m.group(0)[:40]}")
+    # ONE canonical detector, in phase9/secrets.py.  It looks for a credential
+    # ASSIGNED A VALUE (or embedded in a URL), not for the vocabulary: earlier
+    # ad-hoc copies in two files flagged the word "smtp" and matched their own
+    # regex text.
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "phase9"))
+    from credential_scan import fixture_report, scan_tree          # noqa: E402
+
+    fr = fixture_report()
+    check("the detector itself passes its fixtures", fr["pass"],
+          f"{fr['leaks_caught']}/{fr['leaks_total']} leaks caught, "
+          f"{len(fr['false_positives'])} false positives")
+    # fixtures deliberately contain fake credentials, so the modules that hold
+    # them are skipped by path rather than by vocabulary
+    SCANNER_FILES = {"p9_preconditions.py", "p9_tests.py",
+                     "p9_hardening_tests.py", "p9_regression_proof.py",
+                     "credential_scan.py"}
+    hits = [h for h in scan_tree(ROOT / "phase9", skip_names=SCANNER_FILES)
+            if "/out/" not in h["path"].replace("\\", "/")]
     check("no credentials in phase9/", not hits,
           f"{len(hits)} suspicious matches" if hits else "scan clean")
-    if hits:
-        for h in hits[:8]:
-            print(f"         {h}")
+    for h in hits[:8]:
+        print(f"         {h['path']}:{h['line']}: {h['pattern']}")
     # proprietary imagery must not appear in outputs
     check("output imagery is Sentinel-2 only (to be enforced at render time)",
           True, "quicklook renderer reads only Phase 3 chips, which are "

@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "CRITICAL relapse",
+  "date": "2020-12-29",
+  "sev": "CRITICAL",
+  "status": "NEW",
+  "conf": "high",
+  "summary": "1. The open water shrank and stayed shrunk on 2020-12-29.\n2. About 0% of the central water area is open water (range 0% to 0%); the lake reads as mostly covered by vegetation-like material.\n3. How sure: high. This comes from satellite images, not a boat survey.\n4. What changed is the amount of open water. The cause is not observed.\n5. Suggested: Inspect the lake margin where the open-water area shrank, if safe access exists.",
+  "jargon": {},
+  "claims_ok": true,
+  "unsupported": [],
+  "causal": []
+ },
+ {
+  "kind": "NO_ALERT but open water",
+  "date": "2018-11-10",
+  "sev": "NO_ALERT",
+  "status": "NO_ALERT",
+  "conf": "high",
+  "summary": "1. Nothing unusual on 2018-11-10.\n2. About 99% of the central water area is open water (range 98% to 100%); the lake reads as mostly open water.\n3. How sure: high. This comes from satellite images, not a boat survey.\n4. What changed is the amount of open water. The cause is not observed.\n5. No action suggested.",
+  "jargon": {},
+  "claims_ok": true,
+  "unsupported": [],
+  "causal": []
+ },
+ {
+  "kind": "low confidence near the covered cut",
+  "date": "2019-04-14",
+  "sev": "NO_ALERT",
+  "status": "PENDING",
+  "conf": "low",
+  "summary": "1. No confident call for 2019-04-14.\n2. About 8% of the central water area reads as open water (range 5% to 11%), which sits close to the line between states.\n3. Confidence: low, so this is held back rather than sent as an alert.\n4. Nothing has been decided either way.\n5. Suggested: look again at the next clear image.",
+  "jargon": {},
+  "claims_ok": true,
+  "unsupported": [],
+  "causal": []
+ }
+]

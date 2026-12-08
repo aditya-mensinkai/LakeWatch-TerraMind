@@ -149,7 +149,7 @@ def main() -> int:
     cl = (keep.groupby(["capture", "src_res_m", "sensor", "provider"])
           .agg(n_releases=("release", "nunique")).reset_index()
           .sort_values("capture"))
-    cl.to_csv(DATA / "wayback_capture_dates.csv", index=False)
+    # written to the run-id directory below, never to a fixed cited path
     print(f"\n=== 3. distinct CAPTURE dates at <= {MIN_RES_M} m "
           f"(LOWER BOUND — sampled releases) ===")
     print(cl.to_string(index=False), flush=True)
@@ -175,7 +175,6 @@ def main() -> int:
             rec[f"reference_clusters_{g}d"] = len(clus)
         out.append(rec)
     T = pd.DataFrame(out)
-    T.to_csv(DATA / "wayback_reference_table.csv", index=False)
     print("\n=== 4. Sentinel-2 dates with reference imagery, by gap ===")
     print("    reference_clusters = distinct capture dates = the block proxy")
     print(T.to_string(index=False), flush=True)
@@ -197,7 +196,9 @@ def main() -> int:
         tou = {"error": str(e)}
         print(f"  lookup failed: {e}")
 
-    (DATA / "wayback_summary.json").write_text(json.dumps({
+    run_id = pd.Timestamp.now("UTC").strftime("%Y%m%dT%H%M%SZ")
+    payload = {
+        "run_id": run_id,
         "queried_utc": pd.Timestamp.now("UTC").isoformat(),
         "releases_total": len(cfg), "releases_2016plus": int(len(rel)),
         "releases_sampled": int(len(smp)),
@@ -212,8 +213,34 @@ def main() -> int:
         "capture_dates_table": cl.astype(str).to_dict("records"),
         "reference_table": T.to_dict("records"),
         "terms_of_use": tou,
-    }, indent=1, default=str))
-    print(f"\nsaved -> {DATA/'wayback_summary.json'}", flush=True)
+    }
+    # P2 ROOT CAUSE: this script used to overwrite paths a document already cited
+    # (Amendment 1 cited wayback_summary.json, then a later, larger sweep rewrote
+    # it underneath the citation).  Outputs now go to a RUN-ID directory, carry a
+    # finished marker, and a `latest` pointer names the run -- so a re-run cannot
+    # silently replace cited evidence.
+    import hashlib
+    run_id = payload["run_id"]
+    outdir = DATA / "wayback_runs" / run_id
+    outdir.mkdir(parents=True, exist_ok=True)
+    summary_path = outdir / "wayback_summary.json"
+    summary_path.write_text(json.dumps(payload, indent=1, default=str),
+                            encoding="utf-8")
+    cl.to_csv(outdir / "wayback_capture_dates.csv", index=False)
+    T.to_csv(outdir / "wayback_reference_table.csv", index=False)
+    digest = hashlib.sha256(summary_path.read_bytes()).hexdigest()
+    (outdir / "wayback_summary.json.done").write_text(json.dumps({
+        "run_id": run_id, "sha256": digest,
+        "finished_utc": pd.Timestamp.now("UTC").isoformat()}, indent=1))
+    (DATA / "wayback_latest.json").write_text(json.dumps({
+        "run_id": run_id,
+        "summary": str(summary_path.relative_to(ROOT)),
+        "sha256": digest,
+        "note": "Run-ID outputs. A citing document must reference this path and "
+                "hash, not a fixed filename that a later run can overwrite."},
+        indent=1))
+    print(f"\nsaved -> {summary_path}  sha256 {digest[:16]}", flush=True)
+    print(f"pointer -> {DATA/'wayback_latest.json'}", flush=True)
     return 0
 
 

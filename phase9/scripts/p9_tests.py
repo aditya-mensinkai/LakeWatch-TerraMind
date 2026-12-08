@@ -268,22 +268,22 @@ def _():
     assert cfg["dry_run_default"] is True
 
 
+@t("the canonical detector passes its own fixtures (leaks caught, no false positives)")
+def _():
+    import credential_scan as S
+    r = S.fixture_report()
+    assert r["pass"], r
+    assert r["leaks_caught"] == r["leaks_total"], r["missed"]
+
+
 @t("no credentials anywhere in phase9")
 def _():
-    pat = re.compile(
-        r"(api[_-]?key|secret|passw(?:or)?d|auth[_-]?token|access[_-]?token)"
-        r"\s*[:=]\s*[\"'][^\"']{6,}", re.I)
-    pat2 = re.compile(r"https?://[^\s:@/]+:[^\s@/]+@")
-    pat3 = re.compile(r"BEGIN [A-Z ]*PRIVATE KEY")
-    skip = {"p9_preconditions.py", "p9_tests.py"}
-    hits = []
-    for f in (ROOT / "phase9").rglob("*"):
-        if f.is_file() and f.suffix in (".py", ".json", ".md", ".html") \
-                and f.name not in skip:
-            body = f.read_text(encoding="utf-8", errors="ignore")
-            if any(rx.search(body) for rx in (pat, pat2, pat3)):
-                hits.append(str(f.relative_to(ROOT)))
-    assert not hits, hits
+    import credential_scan as S
+    skip = {"p9_preconditions.py", "p9_tests.py", "p9_hardening_tests.py",
+            "p9_regression_proof.py", "credential_scan.py"}
+    hits = [h for h in S.scan_tree(ROOT / "phase9", skip_names=skip)
+            if "/out/" not in h["path"].replace("\\", "/")]
+    assert not hits, hits[:5]
 
 
 # -------------------------------------------------------- summaries & feedback

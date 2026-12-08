@@ -1,0 +1,91 @@
+{
+ "version": "1.0.0",
+ "written_utc": "2026-12-08T09:04:24.686352+00:00",
+ "note": "Any change to a listed file must update this manifest AND the documents that cite it. A pre-commit hook enforces it.",
+ "entries": [
+  {
+   "path": "phase5/SCORING_CONTRACT.md",
+   "why": "Phase 5 scoring contract, confirmed by owner",
+   "sha256": "84733b25594c446c05ec8b3af545599338300f16aae79805a09fd72e87ebf88f",
+   "commit": "0673f50926eec34ea1cc01a65b64c0eea0257994",
+   "missing": false
+  },
+  {
+   "path": "phase5/data/scoring_contract.json",
+   "why": "machine-readable contract, D1-D5",
+   "sha256": "0c2ef0b1f4e1a2341d1190f2894269c0c28f3033dc3da800141309ff4351cbef",
+   "commit": "0673f50926eec34ea1cc01a65b64c0eea0257994",
+   "missing": false
+  },
+  {
+   "path": "phase5/data/FREEZE.json",
+   "why": "Phase 5 baseline freeze",
+   "sha256": "505862e7ad8c6e4d160217b94ecde7f83aa426efb81dc97ec883043b5d025b37",
+   "commit": "0673f50926eec34ea1cc01a65b64c0eea0257994",
+   "missing": false
+  },
+  {
+   "path": "phase5/registry/lakewatch_v3.gpkg",
+   "why": "registry v3.0.0, defines water_class",
+   "sha256": "d7d764ee5ff3097805a670edc53042d95641745e9c0bb1aa15609e9a803edfb8",
+   "commit": "0673f50926eec34ea1cc01a65b64c0eea0257994",
+   "missing": false
+  },
+  {
+   "path": "phase7/PHASE7_ANALYSIS_PLAN.md",
+   "why": "Phase 7 plan v1.0.0",
+   "sha256": "07799c6253935b8769159de3819dcf04ef5557458bc730983e376599e7661a19",
+   "commit": "862f94d184974c2fe3c2c127ff9d78fb50d78008",
+   "missing": false
+  },
+  {
+   "path": "phase7/PHASE7_ANALYSIS_PLAN_AMENDMENT_1.md",
+   "why": "Amendment 1 incl. A10 errata",
+   "sha256": "8ee1a144409fafb763b1c71f8e035ca6699c9afb26f5ff69321f51663fda778f",
+   "commit": "f4ee637f14843895d2fae6fbe9c13678f66048e8",
+   "missing": false
+  },
+  {
+   "path": "phase7/data/amendment_1.sha256",
+   "why": "amendment hash sidecar",
+   "sha256": "c2be5ab149b75cb9b5531651acd755824300c4e05b1f80ede818e1e4cd63865f",
+   "commit": "f4ee637f14843895d2fae6fbe9c13678f66048e8",
+   "missing": false
+  },
+  {
+   "path": "phase8/rules_config.json",
+   "why": "frozen alert rules v1.0.0",
+   "sha256": "c7d4d41dae4f6544d8d2ce4138096466cf99a26e4efbba9949618a2132457d0c",
+   "commit": "3f2d92852920cd51cc27654f225c33646368b8a2",
+   "missing": false
+  },
+  {
+   "path": "phase8/PHASE8_ALERT_RULES.md",
+   "why": "frozen alert rules document",
+   "sha256": "c99981cab36fe5121754e8a37611b51a53857a16c8aa6a3bc0676e23a1120b49",
+   "commit": "3f2d92852920cd51cc27654f225c33646368b8a2",
+   "missing": false
+  },
+  {
+   "path": "phase8/data/freeze.sha256",
+   "why": "Phase 8 freeze sidecar",
+   "sha256": "0441716ab1181149ae7d218f69e30f248bdbafefc95ab7e1371c5b4f8196d6dd",
+   "commit": "3f2d92852920cd51cc27654f225c33646368b8a2",
+   "missing": false
+  },
+  {
+   "path": "phase9/payload_schema.json",
+   "why": "Phase 9 payload schema v1.0.0",
+   "sha256": "f24fbce625e0858e44924051c3197eccb5ec5eb9eb1b4cfc5f06b75a175854e9",
+   "commit": "f4ee637f14843895d2fae6fbe9c13678f66048e8",
+   "missing": false
+  },
+  {
+   "path": "phase9/delivery_config.json",
+   "why": "delivery channel defaults",
+   "sha256": "c769bdc3daa51a905b57975916e3cc8ce471e41c65679a55727fadc8514d0973",
+   "commit": "f4ee637f14843895d2fae6fbe9c13678f66048e8",
+   "missing": false
+  }
+ ]
+}

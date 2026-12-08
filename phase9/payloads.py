@@ -38,7 +38,9 @@ LIMITATIONS = [
 
 DEFAULT_ACTIONS = {
     "CRITICAL": [
-        "Inspect the lake margin where the open-water area shrank, if safe access exists.",
+        # never name a LOCATION the payload does not measure: the first version
+        # said "lake margin", which nothing here observes
+        "Inspect the lake where the open-water area shrank, if safe access exists.",
         "Compare with the previous clear image to confirm the change is sustained.",
     ],
     "WARNING": [

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Frozen-artifact integrity gate. Enable with: git config core.hooksPath .githooks
+PY=".venv/Scripts/python.exe"
+[ -x "$PY" ] || PY="python"
+exec "$PY" phase9/scripts/p9_precommit.py

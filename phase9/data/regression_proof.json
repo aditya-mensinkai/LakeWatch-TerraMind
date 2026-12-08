@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "issue": "B1",
+   "assertion": "a continuing alert on day 2 is not NEW",
+   "pre_fix": "FAIL",
+   "current": "PASS",
+   "discriminates": true
+  },
+  {
+   "issue": "B2",
+   "assertion": "a RECOVERY summary uses increase wording, not recession",
+   "pre_fix": "FAIL",
+   "current": "PASS",
+   "discriminates": true
+  },
+  {
+   "issue": "B3",
+   "assertion": "a NO_ALERT on a normally-covered lake says what is normal and when",
+   "pre_fix": "FAIL",
+   "current": "PASS",
+   "discriminates": true
+  },
+  {
+   "issue": "B4",
+   "assertion": "a PENDING summary does not claim the day was normal",
+   "pre_fix": "FAIL",
+   "current": "PASS",
+   "discriminates": true
+  },
+  {
+   "issue": "P1",
+   "assertion": "every leak caught AND no clean fixture flagged",
+   "pre_fix": "FAIL",
+   "current": "PASS",
+   "discriminates": true
+  }
+ ],
+ "all_discriminate": true
+}

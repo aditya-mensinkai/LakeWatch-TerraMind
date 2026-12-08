@@ -67,6 +67,12 @@
    "blocking": true
   },
   {
+   "check": "the detector itself passes its fixtures",
+   "ok": true,
+   "detail": "9/9 leaks caught, 0 false positives",
+   "blocking": true
+  },
+  {
    "check": "no credentials in phase9/",
    "ok": true,
    "detail": "scan clean",

@@ -98,13 +98,19 @@ def summarise(p: dict) -> str:
                      "year, so this is its expected state.")
 
     acts = p.get("recommended_actions") or []
+    # On a NO_ALERT nothing changed, so claiming a change happened is a statement
+    # the payload does not support.  The second read-aloud review caught this.
+    line4 = ("4. Nothing is reported as changed. The cause of any change is not "
+             "observed." if sev == "NO_ALERT" else
+             "4. What changed is the amount of open water. The cause is not "
+             "observed.")
     lines = [
         lead,
         f"2. About {_fmt_pct(v)} of the central water area is open water "
         f"(range {_fmt_pct(ci[0])} to {_fmt_pct(ci[1])}); the lake reads as {state}.",
         f"3. How sure: {p['confidence']}. This comes from satellite images, "
         f"not a boat survey.",
-        "4. What changed is the amount of open water. The cause is not observed.",
+        line4,
     ]
     lines.append(f"5. Suggested: {acts[0]}" if acts else "5. No action suggested.")
     return "\n".join(lines)

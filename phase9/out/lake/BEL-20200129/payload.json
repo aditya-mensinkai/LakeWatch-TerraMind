@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
  "alert_id": "BEL-20200129",
- "run_id": "20261207T205633-63ef31",
+ "run_id": "20261208T091810-3439bf",
  "kind": "LAKE",
  "lake_id": "bellandur",
  "status": "PENDING",
@@ -115,7 +115,7 @@
   "registry": "3.0.0",
   "schema": "1.0.0"
  },
- "generated_utc": "2026-12-07T20:56:33.453289+00:00",
+ "generated_utc": "2026-12-08T09:18:10.194529+00:00",
  "summary": "1. No confident call for 2020-01-29.\n2. About 45% of the central water area reads as open water (range 38% to 52%), which sits close to the line between states.\n3. Confidence: low, so this is held back rather than sent as an alert.\n4. Nothing has been decided either way.\n5. Suggested: look again at the next clear image.",
  "illustrative": true,
  "illustrative_label": "ILLUSTRATIVE REPLAY, NOT VALIDATION"

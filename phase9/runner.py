@@ -370,9 +370,12 @@ def run_once(date: str | None = None, *, dry_run: bool = True,
                 d["note"] = (d.get("note", "") + " held as PENDING: low confidence").strip()
     for d in limited["decisions"]:
         led.append({"event_key": d["event_key"],
+                    "rule_key": d.get("rule_key", ""),
+                    "episode": d.get("episode", 1),
                     "dedup_key": d.get("dedup_key", ""),
                     "status": d["status"],
-                    "severity": d["severity"], "rule_id": d["event_key"].split(":")[-1],
+                    "severity": d["severity"],
+                    "rule_id": d.get("rule_id", ""),
                     "acquisition_utc": p["acquisition"]["utc"],
                     "alert_id": p["alert_id"], "run_id": run_id,
                     "notify": d.get("notify", False),

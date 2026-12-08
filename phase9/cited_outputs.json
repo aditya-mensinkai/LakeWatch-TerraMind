@@ -1,0 +1,50 @@
+{
+ "version": "1.0.0",
+ "note": "Derived evidence cited by a document. These files ARE regenerable, so a change is expected on a rerun -- but a document citing them must be updated, and this pinning is what makes that visible.",
+ "entries": [
+  {
+   "path": "phase7/data/wayback_summary.json",
+   "sha256": "a39ec1b8a57c434dd1abe2701cd8c5f8fa3fbaa7f57d305e83d1e1d00f5a3609"
+  },
+  {
+   "path": "phase7/data/wayback_capture_dates.csv",
+   "sha256": "75ece933af3128b60a3793d7fb7b7c5dc0246671459a4f63fd18db0a268988de"
+  },
+  {
+   "path": "phase7/data/wayback_reference_table.csv",
+   "sha256": "6198a77792275bfae46120afb1449826a15a4bd7b6fefac14cf1f12c100961f8"
+  },
+  {
+   "path": "phase6/data/pseudolabel_summary.json",
+   "sha256": "172fdc5da7034fbbcd01c975291520968ff1039c86f8b4a89efbe5f64e7dd5d5"
+  },
+  {
+   "path": "phase6/data/split_manifest.json",
+   "sha256": "1a65e39396f4db87e2a5b46ef26797bd6479c761a804dc69e6ce009e41eb5fe3"
+  },
+  {
+   "path": "phase8/data/observations.csv",
+   "sha256": "7ec147fd85c77b32ee9369970a7797fcac97833c008e11ab0cc34262d9fa1b13"
+  },
+  {
+   "path": "phase8/data/replay.json",
+   "sha256": "75affa87a8666b0ce305a4f97858769b07487191fe55953f9692acbcf8e99307"
+  },
+  {
+   "path": "phase8/data/state_thresholds.json",
+   "sha256": "a5fd47f6c53bd160c8b169a74690447a479cb69f1a1c6dcf31d5caf7337efbe2"
+  },
+  {
+   "path": "phase5/data/task5_absolute_baseline.csv",
+   "sha256": "80842397f772203c64da4f8e79a66c5d8af2d90bd5cb8d12abf34aaa4f2e8ff0"
+  },
+  {
+   "path": "phase5/data/task2_scores_chosen.csv",
+   "sha256": "5d7557838156292018ce7976281137048747392bfb07a0c9045e4e83b8954372"
+  },
+  {
+   "path": "phase9/data/samples.json",
+   "sha256": "4b5597cabaf7644b5f9c57ecd199cd380666191beee81b1c1fe18f3e21ffa056"
+  }
+ ]
+}
