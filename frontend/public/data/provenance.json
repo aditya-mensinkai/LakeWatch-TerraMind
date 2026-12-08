@@ -117,6 +117,12 @@
    "source_artifact": "phase3/chips/bellandur/ (12-band GeoTIFF, recipe v2.2.0)"
   },
   {
+   "ui": "bands",
+   "file": "imagery/index.json",
+   "field": "true_colour, false_colour",
+   "source_artifact": "phase3/chips/bellandur/ (12-band GeoTIFF, recipe v2.2.0)"
+  },
+  {
    "ui": "mask",
    "file": "imagery/index.json",
    "field": "mask_encoding",

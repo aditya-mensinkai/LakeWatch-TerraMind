@@ -1,11 +1,11 @@
 {
  "schema": "manifest/1",
- "generated_utc": "2026-12-08T12:39:27+00:00",
+ "generated_utc": "2026-12-08T19:34:49+00:00",
  "generator": "frontend/scripts/export_demo_data.py",
  "note": "Every file the app loads is listed here with its SHA-256, its source artifact and its size. Any file not listed is not loaded.",
  "attribution": "Contains modified Copernicus Sentinel data 2017-2026",
  "read_only_sources": true,
- "total_bytes": 38061442,
+ "total_bytes": 38061624,
  "n_files": 1037,
  "files": [
   {
@@ -7220,8 +7220,8 @@
   },
   {
    "path": "provenance.json",
-   "bytes": 8497,
-   "sha256": "bd784937f3ddba2ecd5526608a45dce11f196d55dd79fe872d5f5801470ced77",
+   "bytes": 8679,
+   "sha256": "d591bb814542b0f5bde894187b8b252a43cdd5087b10da9da37066c7d3a6d750",
    "source": "phase9/cited_outputs.json",
    "note": ""
   },
@@ -7249,7 +7249,7 @@
   {
    "path": "tests_summary.json",
    "bytes": 2200,
-   "sha256": "cfffd85c265417f696cb4e07f1a12a2be828083c8f1ac4c9511f7632d0b81a5d",
+   "sha256": "829b064f48f9a3cc6416dbf54f46c1d77a4e3b2abb328ddb0ddccee7fb55a01d",
    "source": "phase*/  test suites",
    "note": ""
   },

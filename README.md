@@ -156,7 +156,7 @@ The front-end gates:
 
 ```bash
 npm run typecheck          # tsc -b
-npm test                   # 27 Playwright tests: smoke, lineage, wording, offline, perf
+npm test                   # 35 Playwright tests: smoke, lineage, wording, offline, perf
 npm run test:offline       # just the "zero non-localhost requests" check
 npm run build:single       # one self-contained dist-single/index.html, numbers only
 ```

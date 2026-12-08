@@ -37,6 +37,12 @@ function VectorStrip({ values }: { values: number[] }) {
  * The causal step the viewer should take away is stated as a caption, not
  * implied by the animation: similar surface type produces similar vectors, so
  * similar colour means similar surface.
+ *
+ * `data-stage` on the root is a deliberate test hook: the reveal ends at 3, and
+ * a test asserts it gets there. It is here because the reveal is keyed to the
+ * app-wide date, so anything that keeps moving the date -- a hero animation that
+ * never stops, say -- silently resets it forever and the panel reads "awaiting"
+ * with no visible cause.
  */
 export function ModelBlock() {
   const app = useApp()
@@ -66,7 +72,7 @@ export function ModelBlock() {
   const evr = viz?.explained_variance_ratio ?? []
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-model-block data-stage={stage}>
       {/* the model block */}
       <div className="relative overflow-hidden rounded-lg border border-white/10 bg-ink-900 p-3">
         <div className="absolute right-2 top-2">

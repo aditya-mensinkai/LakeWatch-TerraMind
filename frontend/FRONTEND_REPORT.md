@@ -230,13 +230,13 @@ observed. So a run that loaded nothing would fail rather than pass.
 
 ## 6. Tests
 
-### 6.1 Front-end suite — 27 tests
+### 6.1 Front-end suite — 35 tests
 
 ```
 npm test          # playwright test
 ```
 
-**Result: 27 passed (1.1 m).** Verified on 2026-12-08 against a production build
+**Result: 35 passed (1.8 m).** Verified on 2026-12-08 against a production build
 served by `vite preview`. The web server is started by `playwright.config.ts`,
 which builds `dist-test/` from scratch and runs `--strictPort`, so the suite can
 never silently test a stale bundle.
@@ -248,6 +248,9 @@ never silently test a stale bundle.
 | `wording.spec.ts` | No unnegated "hyacinth", no causal claim, no bare accuracy claim, no naked "early warning" |
 | `nonetwork.spec.ts` | Zero non-localhost requests, and the app really did load local data |
 | `perf.spec.ts` | Paint timings and frame timings; writes `_perf/perf-measured.json` |
+
+Eight further tests under `@smoke reported defects` are regressions for the six
+defects below; §6.4 says what each one pins down.
 
 Two notes on how these tests were made honest rather than merely green:
 
@@ -292,6 +295,45 @@ exporter opens every pipeline artifact read-only and writes only inside
 
 ---
 
+### 6.4 Six front-end defects reported from a judge walkthrough
+
+Found by walking the app in judge mode, all six fixed, all six now pinned by a
+test. They are listed because the pattern matters: **five of the six had a single
+root cause**, and it was not in the section that appeared broken.
+
+The root cause: the S0 hero started its time-lapse when it first scrolled into
+view and **never stopped it**. `advance` drives the app-wide observation date, and
+every later visual is keyed to that date, so the date ticked on for the whole
+visit at ~900 ms per step. Nothing below the hero was wrong; it was being reset
+underneath the reader.
+
+| # | What a viewer saw | What was actually wrong |
+|---|---|---|
+| 1 | "the orbit diagram is not working" | The satellite was animated with a bare `rotate()` about the diagram's centre. A rotation about the centre does not follow an ellipse — it traces a **circle of radius 24** (the satellite's own distance from that centre), so the body jittered in a small ring in the middle of the panel, nowhere near the drawn orbit, while its swath cone stayed behind at a fixed place. It now translates along points sampled from the same ellipse that is drawn, and the cone and nadir line ride with it. |
+| 2 | "in this box SUN-SYNCHRONOUS all the text are clustered and touching" | The mission parameters were a 54-character monospace line **inside the viewBox**, running the full width of the drawing and straight under the SCHEMATIC badge and the geometry chip. They are now a wrapping row in normal flow below the drawing, so they cannot collide at any width. |
+| 3 | "why no image is showing in rejected 2017-06-03" | Nothing was broken: that pass failed quality control *before* chipping, so no image exists. The empty tile was truthful but carried no evidence. The space now holds the measurement that rejected it — the obscured fraction, drawn against the boundary the inventory itself shows (worst accepted 23.6%, best rejected 25.0%). |
+| 4 | "bands are not getting showed" | The `BANDS` chip was a provenance chip misread as a view toggle, and it was **mislabelled**: it pointed at `imagery/index.json#dates`, not at the bands. A `bands` entry was added to the provenance registry, and the band is now stated on screen — the chart is the red band, true colour is `B04,B03,B02`, false colour `B08,B04,B03`, read from the export rather than written into the component. |
+| 5 | "it is showing awaiting" for *Each token becomes 768 numbers* | The reveal restarts whenever the date changes. With the date advancing every 900 ms it was reset before its 2.6 s sequence could reach step 2, so the panel advertised "awaiting" forever. Fixed by the root cause. |
+| 6 | "no information is showing and no images are getting showed" in the alert | Two separate faults. The payload — which holds all three headline numbers — was fetched only **after** "show JSON payload" was pressed, so the card showed three em-dashes. And the quicklook path in the export is relative to `data/`, so used raw as an `src` it resolved against the site root and every quicklook 404'd. |
+
+Two further defects surfaced while fixing these, neither reported:
+
+- **A cached image could be stuck on "loading" forever.** `SceneImage` revealed
+  the picture only when `onLoad` fired. When the browser already had the file, the
+  image was `complete` with a real `naturalWidth` *before* React attached the
+  handler, and no event ever arrived — the image sat decoded, at `opacity: 0`,
+  behind a "loading…" label. It now reconciles against the element after commit.
+  This was measurable: `complete: true, naturalWidth: 448, opacity: 0`.
+- **A missing file was reported as "Imagery not reachable"**, a claim about the
+  whole build, when only one file was absent. The two states are now distinct.
+
+The root cause is pinned by a test written as the symptom rather than the fix —
+*"the date stops advancing once the hero is off screen"* — so a future refactor
+that reintroduces a global clock fails a test instead of quietly breaking S2
+through S8.
+
+---
+
 ## 7. Measured performance
 
 All figures below are from `_perf/perf-measured.json`, written by
@@ -303,26 +345,37 @@ floor**, not a representative phone result.
 
 ### 7.1 Paint, at 1920×1080
 
-Measured `2026-12-08T13:48:12Z` by the final `npm test` run. Paint timings vary
+Measured `2026-12-08T19:30:47Z` by the final `npm test` run. Paint timings vary
 run to run with machine load, so these are one real run, not a best case:
 
 | Metric | Value |
 |---|---|
-| First Contentful Paint | **96 ms** |
-| Largest Contentful Paint | **216 ms** |
-| DOMContentLoaded | 38 ms |
-| Load | 39 ms |
-| Time to usable app | **197 ms** |
+| First Contentful Paint | **320 ms** |
+| Largest Contentful Paint | **628 ms** |
+| DOMContentLoaded | 95 ms |
+| Load | 97 ms |
+| Time to usable app | **578 ms** |
 | Resources | 36 |
-| Transferred | **2.03 MB** |
+| Transferred | **2.04 MB** |
+
+**On the run-to-run spread, because it is large and it would be dishonest to
+quote a single figure silently.** Across seven runs on this machine the same
+build measured FCP 252–320 ms and LCP 500–672 ms. To check that the defects fixed
+in §6.4 had not cost anything, the pre-change build was rebuilt from the same
+working tree and measured three times on the same machine: FCP 232–296 ms, LCP
+488–564 ms. The two ranges overlap, so the difference between the 96 ms reported
+earlier and the 320 ms here is **machine load and measurement noise, not a
+regression** — the entry chunk did grow 5 kB (264 → 269 kB) for the added code,
+which is the only real change. Every figure in this section was produced while an
+export, three builds and a browser run were competing for the same machine.
 
 ### 7.2 Frames
 
 | Scenario | p50 | p95 | Worst | fps |
 |---|---|---|---|---|
-| Story scroll (S0 time-lapse) | 16.7 ms | 16.7 ms | 16.8 ms | **60.1** |
-| Explorer scrub (20 steps) | 16.7 ms | 16.8 ms | 16.8 ms | **60.4** |
-| Explorer idle (map static) | 16.7 ms | 16.7 ms | 16.8 ms | **60.5** |
+| Story scroll (S0 time-lapse) | 16.7 ms | 16.8 ms | 16.8 ms | **60.1** |
+| Explorer scrub (20 steps) | 16.7 ms | 16.8 ms | 33.4 ms | **58.2** |
+| Explorer idle (map static) | 16.7 ms | 16.8 ms | 16.8 ms | **60.8** |
 
 60 fps is the vsync ceiling under SwiftShader here, so these say "no frame was
 dropped on this machine", not "this is the fastest possible".
@@ -331,8 +384,8 @@ dropped on this machine", not "this is the fastest possible".
 
 | | Raw | Gzip |
 |---|---|---|
-| 18 assets, total | 3077 kB | **930 kB** |
-| entry (`index-*.js`) | 264 kB | **74 kB** |
+| 18 assets, total | 3082 kB | **932 kB** |
+| entry (`index-*.js`) | 269 kB | **75 kB** |
 | `maplibre-gl` | 1076 kB | 293 kB |
 | `three` (lazy) | 725 kB | 182 kB |
 | `react` | 178 kB | 56 kB |
@@ -429,7 +482,18 @@ Honest list. None of these are hidden by the UI.
    This is the honest outcome and is labelled as such, but it should be said out
    loud rather than discovered.
 7. **`--only X` partial exports rewrite `manifest.json` from that run alone.** A
-   partial export must be followed by a full one. Documented in the exporter.
+   partial export must be followed by a full one. It is silent and it breaks
+   verification — every file the partial run did not write drops out of
+   `files[]` and is then never checked. This bit us during the §6.4 work:
+   `--only meta` cut the manifest from 1037 entries to 8, and the trust panel
+   would have gone on reporting a clean result over a fragment. The exporter now
+   prints a loud warning before a partial run.
+8. **A section reached by a programmatic jump can show an empty visual column.**
+   `LazyMount` mounts on intersection; a jump that outruns it (a scroll-restored
+   reload, for instance) can leave a section's visual unmounted until the reader
+   scrolls again, at which point it appears. Not reachable by scrolling normally,
+   and not reachable at all from the in-app UI, which has no jump navigation —
+   the header spine is a status indicator, not a control.
 
 ---
 
@@ -525,7 +589,7 @@ python phase9/scripts/p9_precommit.py
 # 3. front-end gates
 cd frontend
 npm run typecheck
-npm test                       # 27 passed
+npm test                       # 35 passed
 npm run build                  # dist/
 npm run build:single           # dist-single/  (one HTML file, numbers only)
 
@@ -533,5 +597,17 @@ npm run build:single           # dist-single/  (one HTML file, numbers only)
 #    frontend/_perf/perf-measured.json
 ```
 
-Expected: 27/27 Playwright tests pass, frozen manifest OK before and after,
+Expected: 35/35 Playwright tests pass, frozen manifest OK before and after,
 `manifest.json` reports 1037 files.
+
+Two probes reproduce the §6.4 defects directly against a served build. They are
+read-only and they assert geometry the suite cannot see — that the satellite sits
+*on* the drawn ellipse, that the SCHEMATIC badge and the mission parameters do not
+touch, and that the quicklook image actually decoded:
+
+```bash
+cd frontend
+npm run build && npm run preview &     # serve dist/ on 4173
+node _shots/bugcheck.mjs               # all six, printed pass/fail
+node _shots/s4probe.mjs                # the stuck-image case, with the raw <img> state
+```

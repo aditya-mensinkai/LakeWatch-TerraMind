@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ProvenanceChip } from '../../components/ProvenanceChip'
 import { Badge } from '../../components/Badge'
 import { loadRawJson } from '../../data/load'
+import { useApp } from '../../state/AppState'
 import { int } from '../../lib/format'
 
 type Harm = {
@@ -34,8 +35,13 @@ type Harm = {
  * That gap is the whole argument.
  */
 export function HarmoniseCompare() {
+  const app = useApp()
   const [harm, setHarm] = useState<Harm | null>(null)
   const [err, setErr] = useState<string | null>(null)
+
+  /* Which bands the imagery is made of. Read from imagery/index.json rather than
+     written into this file, so the two can never disagree. */
+  const im = app.bundle?.imagery.status === 'ok' ? app.bundle.imagery.data : null
 
   useEffect(() => {
     loadRawJson<Harm>('harmonisation.json').then(setHarm).catch((e) => setErr(String(e)))
@@ -98,8 +104,21 @@ export function HarmoniseCompare() {
           <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-water-300" /><span className="text-2xs text-ink-200">{harm.n_offset_absent} scenes, offset absent</span></span>
           <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-drift-400" /><span className="text-2xs text-ink-200">{harm.n_offset_present} scenes, offset present</span></span>
           <Badge kind="real">Real data</Badge>
-          <ProvenanceChip metric="imagery" label="bands" />
+          <ProvenanceChip metric="bands" label="band source" />
         </div>
+
+        {/* The band is stated on screen, not left behind a hover. This chart is
+            one band's 1st percentile, and "which band" is the difference between
+            a number a reader can interpret and a number they cannot. */}
+        {im ? (
+          <p className="mt-2 text-2xs leading-relaxed text-ink-300" data-band-note>
+            <span className="text-ink-100">This chart is the red band.</span> The scenes are
+            rendered true colour from <span className="value-data text-water-200">{im.true_colour}</span>
+            {' '}(red, green, blue) and false colour from{' '}
+            <span className="value-data text-drift-300">{im.false_colour}</span>. The 1st percentile
+            is taken per scene over the lake polygon, so one bright cloud edge cannot move it.
+          </p>
+        ) : null}
       </div>
 
       <div className="panel p-3">

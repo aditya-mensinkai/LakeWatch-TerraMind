@@ -1272,6 +1272,8 @@ def export_meta() -> None:
              "source_artifact": "phase3/data/scene_inventory_qc.csv"},
             {"ui": "imagery", "file": "imagery/index.json", "field": "dates",
              "source_artifact": "phase3/chips/bellandur/ (12-band GeoTIFF, recipe v2.2.0)"},
+            {"ui": "bands", "file": "imagery/index.json", "field": "true_colour, false_colour",
+             "source_artifact": "phase3/chips/bellandur/ (12-band GeoTIFF, recipe v2.2.0)"},
             {"ui": "mask", "file": "imagery/index.json", "field": "mask_encoding",
              "source_artifact": "phase3/chips/ bands, rule from phase5/data/FREEZE.json:absolute_layer.water_like"},
             {"ui": "embedding_pca", "file": "embedding_viz.json", "field": "explained_variance_ratio, mosaic_rgb_b64",
@@ -1461,6 +1463,20 @@ def main() -> int:
 
     only = set(x.strip() for x in a.only.split(",") if x.strip())
     def want(k): return not only or k in only
+
+    if only:
+        # `manifest.json` is assembled from what THIS RUN writes, so a partial
+        # export replaces the full index with a fragment. That is silent, and it
+        # breaks the trust panel's verification: every file the run did not
+        # rewrite drops out of `files[]` and is then never checked. It bit us
+        # once -- `--only meta` cut the index from 1037 entries to 8 -- so the
+        # warning is printed rather than left as a footnote somewhere.
+        print("!" * 72)
+        print(f"! PARTIAL EXPORT (--only {a.only}).")
+        print("! manifest.json will list ONLY what this run wrote, so every other")
+        print("! exported file drops out of the manifest. Run the exporter with no")
+        print("! --only before shipping, or the trust panel checks a fragment.")
+        print("!" * 72)
 
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useApp } from '../../state/AppState'
 import { usePlayback, Timeline } from '../../components/Timeline'
 import { OpenWaterCurve } from './OpenWaterCurve'
@@ -20,30 +20,52 @@ import { Badge } from '../../components/Badge'
 export function TimeLapse() {
   const app = useApp()
   const { dateIndex, setDateIndex, dates, reduced, advance } = app
-  const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
-  const startedRef = useRef(false)
+  /** the viewer's own choice; null until they touch the transport */
+  const [manual, setManual] = useState<boolean | null>(null)
+  /** true only while the hero is actually on screen */
+  const [heroVisible, setHeroVisible] = useState(false)
+
+  /**
+   * Playback is scoped to the hero.
+   *
+   * This used to start once when the hero was first seen and never stop, which
+   * mattered far beyond S0: `advance` drives the app-wide date, and every
+   * downstream visual is keyed to it. The date ticked on for the whole visit, so
+   * ModelBlock's staged reveal (which restarts on each date) was reset every
+   * 900 ms and could never reach its last step -- it advertised "awaiting"
+   * forever -- and any scene image asked to load a new date before it had
+   * finished the previous one. A hero animation must not keep driving a global
+   * clock after the hero has left the screen.
+   *
+   * The viewer's explicit choice wins: press pause and it stays paused, even on
+   * re-entry. Under reduced motion nothing autoplays at all, because a clock the
+   * viewer cannot see moving is worse than a still frame.
+   */
+  const playing = manual ?? (heroVisible && !reduced)
 
   usePlayback(dates.length, playing, speed, useCallback(() => advance(1), [advance]))
 
   const date = dates[dateIndex] ?? null
   const prev = dates[Math.max(0, dateIndex - 1)] ?? null
 
-  /* auto-start once, when the hero is on screen */
   useEffect(() => {
+    if (reduced) return
     const el = document.getElementById('story-hero-visual')
-    if (!el || !('IntersectionObserver' in window) || startedRef.current) return
+    if (!el || !('IntersectionObserver' in window)) return
     const io = new IntersectionObserver((ents) => {
-      for (const e of ents) {
-        if (e.isIntersecting && !startedRef.current) {
-          startedRef.current = true
-          setPlaying(true)
-        }
-      }
+      for (const e of ents) setHeroVisible(e.isIntersecting)
     }, { threshold: 0.35 })
     io.observe(el)
-    return () => io.disconnect()
-  }, [])
+    return () => {
+      io.disconnect()
+      setHeroVisible(false)
+    }
+  }, [reduced])
+
+  const togglePlay = useCallback(() => {
+    setManual((p) => !(p ?? (heroVisible && !reduced)))
+  }, [heroVisible, reduced])
 
   const year = date?.slice(0, 4) ?? ''
   const ts = app.bundle?.ts.status === 'ok' ? app.bundle.ts.data : null
@@ -135,7 +157,7 @@ export function TimeLapse() {
 
       <Timeline
         dates={dates} index={dateIndex} onChange={setDateIndex}
-        playing={playing} onTogglePlay={() => setPlaying((v) => !v)}
+        playing={playing} onTogglePlay={togglePlay}
         speed={speed} onSpeed={setSpeed} height={44} id="hero"
       />
     </div>

@@ -21,6 +21,99 @@ import { pct, qcLabel } from '../../lib/format'
  * with the pipeline's water-like rule. Cloud is shown as a NUMBER, from the
  * real SCL class fractions, which do exist.
  */
+/**
+ * What the rejections are actually made of, read off the inventory rather than
+ * asserted.
+ *
+ * Phase 3's own thresholds live in `phase3/scene_pipeline.py` and were never
+ * exported to the UI, and inventing a number here would be exactly the kind of
+ * decoration this app is not allowed to add. So two things are measured from the
+ * shipped scenes instead:
+ *
+ *   * the boundary -- the highest obscured fraction that was ACCEPTED and the
+ *     lowest that was REJECTED. On this inventory those are 0.236 and 0.250:
+ *     disjoint, which is the point, since no accepted pass is worse than a
+ *     rejected one.
+ *   * the composition -- the mean share of each obscuring SCL class across the
+ *     rejected passes, so the claim "cloud is the binding constraint" is a
+ *     measurement rather than a slogan.
+ */
+type QcRow = {
+  qc_status: string
+  scl_obscured: number | null
+  scl_fractions?: Record<string, number | null>
+}
+
+/** The SCL classes that count as obscured, and how to name them in prose. */
+const OBSCURING = [
+  ['cloud_hi', 'high cloud'],
+  ['cloud_med', 'medium cloud'],
+  ['cirrus', 'cirrus'],
+  ['shadow', 'shadow'],
+  ['cloud_low', 'low cloud'],
+  ['nodata', 'no data'],
+] as const
+
+function useRejectShape(scenes: QcRow[] | null) {
+  return useMemo(() => {
+    if (!scenes?.length) return null
+    let worstAccepted = -Infinity
+    let bestRejected = Infinity
+    const sums: Record<string, number> = {}
+    let n = 0
+    for (const s of scenes) {
+      if (s.scl_obscured !== null) {
+        if (s.qc_status === 'REJECT') bestRejected = Math.min(bestRejected, s.scl_obscured)
+        else worstAccepted = Math.max(worstAccepted, s.scl_obscured)
+      }
+      if (s.qc_status !== 'REJECT' || !s.scl_fractions) continue
+      n += 1
+      for (const [k] of OBSCURING) sums[k] = (sums[k] ?? 0) + (s.scl_fractions[k] ?? 0)
+    }
+    if (!Number.isFinite(worstAccepted) || !Number.isFinite(bestRejected)) return null
+    /* The two or three classes that actually do the rejecting, as means. */
+    const top = OBSCURING
+      .map(([k, label]) => ({ label, mean: n ? (sums[k] ?? 0) / n : 0 }))
+      .filter((c) => c.mean >= 0.02)
+      .sort((a, b) => b.mean - a.mean)
+    const parts = top.map((c) => `${c.label} ${(c.mean * 100).toFixed(0)}%`)
+    const composition = parts.length <= 1
+      ? parts.join('')
+      : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
+    return { worstAccepted, bestRejected, composition, nReject: n }
+  }, [scenes])
+}
+
+/** A single measured fraction, with the observed boundary marked. */
+function ObscuredMeter({
+  value, boundary,
+}: {
+  value: number | null
+  boundary: { worstAccepted: number; bestRejected: number } | null
+}) {
+  if (value === null) {
+    return <span className="value-data text-2xs text-ink-400">obscured not recorded</span>
+  }
+  const pctOf = (v: number) => `${Math.min(100, Math.max(0, v * 100))}%`
+  return (
+    <div>
+      <div className="label-instrument text-ink-300">obscured over polygon</div>
+      <div className="relative mt-1 h-2.5 overflow-hidden rounded-xs bg-white/6">
+        <span className="absolute inset-y-0 left-0 bg-drift-400/80" style={{ width: pctOf(value) }} />
+        {/* the boundary the data shows, not a rule quoted from elsewhere */}
+        {boundary ? (
+          <span
+            className="absolute inset-y-0 w-px bg-ink-050/70"
+            style={{ left: pctOf(boundary.bestRejected) }}
+            title={`the worst accepted pass is ${(boundary.worstAccepted * 100).toFixed(1)}%; the best rejected is ${(boundary.bestRejected * 100).toFixed(1)}%`}
+          />
+        ) : null}
+      </div>
+      <div className="value-data mt-0.5 text-2xs text-ink-200">{pct(value, 1)}</div>
+    </div>
+  )
+}
+
 export function QcPanel() {
   const app = useApp()
   const reduced = app.reduced
@@ -40,6 +133,7 @@ export function QcPanel() {
     [scenes, date],
   )
   const clear = useCountUp(current?.lake_clear_fraction ?? null, 900, !reduced)
+  const shape = useRejectShape(scenes?.scenes ?? null)
 
   /* three real scenes, one per tier, chosen deterministically */
   const trio = useMemo(() => {
@@ -126,13 +220,22 @@ export function QcPanel() {
                 <LakeOverlay showReference showCore={false} />
               </div>
             ) : (
+              /* The tile has no image because none exists: this pass failed
+                 quality control, so it was never chipped. Rather than leave an
+                 empty hole, the space carries the measurement that rejected it,
+                 drawn against the boundary the data itself shows. Nothing is
+                 drawn here that was not measured. */
               <div
-                className="mt-2 flex aspect-[4/3] flex-col items-center justify-center rounded-sm border border-dashed border-white/12 p-2 text-center"
+                className="mt-2 flex aspect-[4/3] flex-col justify-center gap-2 rounded-sm border border-dashed border-drift-400/30 bg-drift-400/5 p-2.5 text-left"
                 data-no-chip={s.date}
               >
-                <span className="label-instrument text-ink-400">no chip cut</span>
-                <span className="mt-1 text-2xs leading-snug text-ink-400">
-                  rejected before chipping, so no image exists
+                <span className="label-instrument text-drift-300">
+                  no chip cut &mdash; rejected before chipping
+                </span>
+                <ObscuredMeter value={s.scl_obscured} boundary={shape} />
+                <span className="text-[10px] leading-snug text-ink-400">
+                  No image can be shown for this pass, because the rejection
+                  happened before any pixels were cut.
                 </span>
               </div>
             )}
@@ -149,8 +252,14 @@ export function QcPanel() {
 
       <Callout tone="info" eyebrow="Why this matters" title="Cloud is the binding constraint">
         Rejected scenes are rejected <em>before</em> chipping, which is why they have no image to
-        show. On average a usable look at this lake arrives roughly every three weeks. The monthly
-        availability below is the honest picture of that.
+        show &mdash; the empty tile is the finding, not a missing asset. Across the{' '}
+        {shape?.nReject ?? scenes?.counts.by_qc.REJECT ?? 0} rejected passes the obscured fraction
+        averages out as {shape ? shape.composition : '&mdash;'}, so the constraint really is cloud
+        and the shadow it casts. The white line on that tile is where the inventory itself divides:
+        the worst accepted pass is {shape ? pct(shape.worstAccepted, 1) : '&mdash;'} obscured and the
+        best rejected one is {shape ? pct(shape.bestRejected, 1) : '&mdash;'}. On average a usable look
+        at this lake arrives roughly every three weeks; the monthly availability below is the honest
+        picture of that.
       </Callout>
     </div>
   )

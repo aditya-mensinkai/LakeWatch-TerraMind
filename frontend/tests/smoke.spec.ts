@@ -288,3 +288,199 @@ test.describe('@smoke motion', () => {
     await expect(page.locator('[data-app-ready="true"]')).toHaveAttribute('data-motion', 'reduced')
   })
 })
+/**
+ * Regressions for six defects reported from judge mode.
+ *
+ * Each test is keyed to something a viewer could SEE -- a stuck animation, an
+ * empty panel, a word on top of another word -- rather than to the line of code
+ * that was wrong, so a future refactor cannot pass them by accident.
+ *
+ * Five of the six traced back to one root cause: the S0 hero started its
+ * time-lapse when it was first scrolled into view and never stopped it. `advance`
+ * drives the app-wide date, and every later visual is keyed to that date, so the
+ * date ticked on for the whole visit. The 768-number reveal restarts on each
+ * date change, so it was reset every 900 ms and could never finish; scene images
+ * were asked for a new date before the previous one had decoded. The first test
+ * here is that root cause, stated as the symptom.
+ */
+test.describe('@smoke reported defects', () => {
+  test('the date stops advancing once the hero is off screen', async ({ page }) => {
+    await boot(page, 'story')
+    const date = page.locator('[data-timeline="hero"] [data-testid="timeline-date"]')
+    await expect(date).toBeVisible()
+
+    // the hero autoplays while it is on screen: that part is intended
+    const first = await date.innerText()
+    await expect.poll(() => date.innerText(), { timeout: 15_000 }).not.toBe(first)
+
+    // and stops the moment it is not. This is the fix: a hero animation must not
+    // keep driving a global clock after the hero has left the viewport.
+    await page.locator('[data-section="S5"]').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(600)
+    const parked = await date.innerText()
+    await page.waitForTimeout(3000)
+    expect(
+      await date.innerText(),
+      'the date kept moving with the reader on S5, so every date-keyed visual below the hero is being reset underneath them',
+    ).toBe(parked)
+  })
+
+  test('the 768-number reveal finishes instead of sitting on "awaiting"', async ({ page }) => {
+    const errors = watchErrors(page)
+    await boot(page, 'story')
+    await page.locator('[data-section="S5"]').scrollIntoViewIfNeeded()
+
+    const block = page.locator('[data-section="S5"] [data-model-block]')
+    await expect(block).toBeVisible({ timeout: 15_000 })
+    // the staged reveal ends at 3, ~2.6 s after the date settles
+    await expect(block).toHaveAttribute('data-stage', '3', { timeout: 15_000 })
+    await expect(block).not.toContainText(/awaiting/i)
+    await expect(block).toContainText(/token \d+ · L2 norm/)
+    expect(errors).toEqual([])
+  })
+
+  test('the satellite travels the drawn orbit, not a small ring at the centre', async ({ page }) => {
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S1"]')
+    await sec.scrollIntoViewIfNeeded()
+    await expect(sec.locator('svg .orbit-sat')).toBeAttached({ timeout: 15_000 })
+
+    // the orbit the diagram draws: <ellipse cx=200 cy=112 rx=142 ry=52>
+    const ORBIT = { cx: 200, cy: 112, rx: 142, ry: 52 }
+    const samples: { x: number; y: number }[] = []
+    for (let i = 0; i < 4; i += 1) {
+      samples.push(
+        await sec.evaluate((root) => {
+          const svg = root.querySelector('svg') as SVGSVGElement
+          const g = svg.querySelector('.orbit-sat') as SVGGraphicsElement
+          const p = svg.createSVGPoint()
+          const q = svg.createSVGPoint()
+          const origin = p.matrixTransform(g.getScreenCTM()!)
+          q.x = origin.x
+          q.y = origin.y
+          const o = q.matrixTransform(svg.getScreenCTM()!.inverse())
+          return { x: o.x, y: o.y }
+        }),
+      )
+      await page.waitForTimeout(450)
+    }
+
+    for (const s of samples) {
+      const r = ((s.x - ORBIT.cx) / ORBIT.rx) ** 2 + ((s.y - ORBIT.cy) / ORBIT.ry) ** 2
+      // exactly 1 on the ellipse. The transform is a straight line between 24
+      // sampled stops, so the path cuts each corner by under 1%; the animation
+      // that this replaced sat at r ~= 0.03.
+      expect(r, `satellite at (${s.x.toFixed(1)}, ${s.y.toFixed(1)}) is not on the orbit`).toBeGreaterThan(0.96)
+      expect(r).toBeLessThan(1.04)
+    }
+    expect(new Set(samples.map((s) => Math.round(s.x))).size).toBeGreaterThan(1)
+  })
+
+  test('the mission parameters are outside the drawing and clear of the badge', async ({ page }) => {
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S1"]')
+    await sec.scrollIntoViewIfNeeded()
+    await expect(sec.locator('svg')).toBeAttached({ timeout: 15_000 })
+
+    // they used to be a 54-character line INSIDE the viewBox, running the full
+    // width of the drawing and straight under the SCHEMATIC badge
+    const svgText = await sec.locator('svg').evaluate((el) => el.textContent ?? '')
+    expect(svgText).not.toMatch(/sun-synchronous/i)
+
+    const boxes = await sec.evaluate((root) => {
+      const r = (el: Element | null) => {
+        const b = el?.getBoundingClientRect()
+        return b ? { l: b.left, t: b.top, r: b.right, b: b.bottom } : null
+      }
+      return {
+        badge: r(root.querySelector('[class*="badge"]')),
+        params: r([...root.querySelectorAll('span')].find((e) => /sun-synchronous/i.test(e.textContent ?? '')) ?? null),
+      }
+    })
+    expect(boxes.badge, 'no SCHEMATIC badge found').not.toBeNull()
+    expect(boxes.params, 'the mission parameters are not rendered at all').not.toBeNull()
+    const A = boxes.badge!
+    const B = boxes.params!
+    const disjoint = A.r <= B.l || B.r <= A.l || A.b <= B.t || B.b <= A.t
+    expect(disjoint, 'the SCHEMATIC badge overlaps the mission parameters').toBe(true)
+  })
+
+  test('a rejected pass carries its measurement where the image would be', async ({ page }) => {
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S2"]')
+    await sec.scrollIntoViewIfNeeded()
+
+    const tile = sec.locator('[data-no-chip]')
+    await expect(tile).toBeAttached({ timeout: 15_000 })
+    await expect(tile).toContainText(/rejected before chipping/i)
+    await expect(tile).toContainText(/obscured over polygon/i)
+    await expect(tile).toContainText(/%/)
+    // the boundary it is drawn against is measured from the inventory, not
+    // quoted from a threshold the app was never given
+    await expect(tile.locator('[title*="worst accepted"]')).toBeAttached()
+    await expect(sec).toContainText(/worst accepted pass is [\d.]+%/i)
+  })
+
+  test('the band the chart is drawn from is stated on screen, not only on hover', async ({ page }) => {
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S3"]')
+    await sec.scrollIntoViewIfNeeded()
+
+    const note = sec.locator('[data-band-note]')
+    await expect(note).toBeVisible({ timeout: 15_000 })
+    await expect(note).toContainText(/red band/i)
+
+    // the values shown must be the exported ones, so the two cannot drift apart
+    const im = await page.evaluate(async () => {
+      const res = await fetch('data/imagery/index.json', { cache: 'no-store' })
+      return (await res.json()) as { true_colour: string; false_colour: string }
+    })
+    await expect(note).toContainText(im.true_colour)
+    await expect(note).toContainText(im.false_colour)
+    await expect(sec.locator('[data-metric="bands"]')).toBeAttached()
+  })
+
+  test('the alert card shows its numbers and its quicklook without opening the JSON', async ({ page }) => {
+    const errors = watchErrors(page)
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S8"]')
+    await sec.scrollIntoViewIfNeeded()
+
+    const card = sec.locator('[data-alert-card]')
+    await expect(card).toBeVisible({ timeout: 15_000 })
+
+    // the payload holds all three headline numbers and used to be fetched only
+    // after "show JSON payload" was pressed -- so the card showed three dashes
+    const dl = card.locator('dl')
+    await expect(dl).toContainText(/%/, { timeout: 15_000 })
+    await expect(dl).toContainText(/\d\.\d{3}/) // the drift value
+    await expect(dl).not.toContainText('—')
+    await expect(card).toContainText(/open water dominant|mixed|covered/i)
+
+    // the quicklook is relative to data/, like every other exported path
+    const img = card.locator('img').first()
+    await expect(img).toHaveAttribute('src', /^data\//)
+    await expect
+      .poll(async () => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), { timeout: 15_000 })
+      .toBeGreaterThan(0)
+    await expect(card).toContainText(/Contains modified Copernicus Sentinel data/)
+    expect(errors).toEqual([])
+  })
+
+  test('a scene image that the browser already has is shown, not left on "loading"', async ({ page }) => {
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S4"]')
+    await sec.scrollIntoViewIfNeeded()
+
+    const figure = sec.locator('figure').first()
+    await expect(figure).toBeVisible({ timeout: 15_000 })
+    const img = figure.locator('img').first()
+    await expect
+      .poll(async () => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), { timeout: 15_000 })
+      .toBeGreaterThan(0)
+    // decoded AND on screen. It used to be complete with opacity 0, because a
+    // cache hit can finish before React attaches onLoad and no event arrives.
+    await expect.poll(async () => img.evaluate((el) => getComputedStyle(el).opacity), { timeout: 15_000 }).toBe('1')
+    await expect(figure).not.toContainText(/loading/i)
+  })
+})

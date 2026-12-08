@@ -32,14 +32,30 @@ export function AlertCard({
   const [err, setErr] = useState<string | null>(null)
   const sev = SEVERITY_COLOR[sample.severity] ?? 'var(--color-ink-300)'
 
+  /* The payload is fetched on mount, not when the JSON is revealed.
+     The three headline numbers -- open water, drift, state -- live inside
+     `payload.metrics`, so gating the fetch on `open` meant the card showed three
+     em-dashes and no explanation until a viewer happened to press "show JSON
+     payload". The evidence was there and simply was not being read. */
   useEffect(() => {
-    if (!open || payload || !sample.payload) return
+    if (payload || !sample.payload) return
     loadRawJson<Record<string, unknown>>(sample.payload).then(setPayload).catch((e) => setErr(String(e)))
-  }, [open, payload, sample.payload])
+  }, [payload, sample.payload])
 
   const metrics = (payload?.metrics ?? {}) as Record<string, any>
   const owf = metrics.open_water_fraction
   const drift = metrics.drift
+
+  /* Exported alert paths are relative to `data/` -- the same convention
+     `loadRawJson` uses. Used as a raw `src` they resolve against the site root
+     instead, so every quicklook 404'd and the card showed a broken image. */
+  const quicklook = sample.quicklook?.true_colour
+    ? `data/${sample.quicklook.true_colour.replace(/^\/?data\//, '')}`
+    : null
+
+  /* While the payload is in flight say so. An em-dash in a value slot reads as
+     "the pipeline produced nothing", which is a different and false claim. */
+  const pending = err ? 'unavailable' : sample.payload ? 'reading…' : 'not in this sample'
 
   return (
     <article className="panel overflow-hidden p-0" data-alert-card={sample.alert_id}>
@@ -69,10 +85,10 @@ export function AlertCard({
 
         {!compact ? (
           <div className="mt-2 flex gap-2">
-            {sample.quicklook?.true_colour ? (
+            {quicklook ? (
               <div className="flex-1">
                 <img
-                  src={sample.quicklook.true_colour}
+                  src={quicklook}
                   alt={`Quick look, ${sample.date}`}
                   className="w-full rounded-sm ring-1 ring-inset ring-white/10"
                   loading="lazy"
@@ -86,7 +102,7 @@ export function AlertCard({
               <div>
                 <dt className="label-instrument">open water (core)</dt>
                 <dd className="value-data text-sm text-water-300">
-                  {owf ? pct(owf.value, 1) : '—'}
+                  {owf ? pct(owf.value, 1) : pending}
                   {owf?.uncertainty ? (
                     <span className="ml-1 text-2xs text-ink-300">
                       [{pct(owf.uncertainty[0], 0)}, {pct(owf.uncertainty[1], 0)}]
@@ -96,12 +112,20 @@ export function AlertCard({
               </div>
               <div>
                 <dt className="label-instrument">drift</dt>
-                <dd className="value-data text-sm text-drift-300">{drift ? num(drift.value, 3) : '—'}</dd>
+                <dd className="value-data text-sm text-drift-300">{drift ? num(drift.value, 3) : pending}</dd>
               </div>
               <div>
                 <dt className="label-instrument">state</dt>
                 <dd className="text-xs text-ink-100">
-                  {metrics.baseline_comparison?.state ? humanState(metrics.baseline_comparison.state) : '—'}
+                  {metrics.baseline_comparison?.state
+                    ? humanState(metrics.baseline_comparison.state)
+                    : pending}
+                  {typeof metrics.baseline_comparison?.delta === 'number' ? (
+                    <span className="ml-1 text-2xs text-ink-300">
+                      ({metrics.baseline_comparison.delta > 0 ? '+' : ''}
+                      {num(metrics.baseline_comparison.delta, 2)} vs baseline)
+                    </span>
+                  ) : null}
                 </dd>
               </div>
             </dl>

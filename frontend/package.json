@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "build:single": "tsc -b && vite build --mode single",
     "preview": "vite preview --port 4173 --strictPort",
-    "typecheck": "tsc -b --noEmit false --pretty",
+    "typecheck": "tsc -b",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:offline": "playwright test --grep @nonetwork",

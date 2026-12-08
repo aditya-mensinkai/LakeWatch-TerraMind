@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useApp } from '../state/AppState'
 
 export type SceneKind = 'true' | 'false' | 'mask'
@@ -31,11 +31,28 @@ export function SceneImage({
   const app = useApp()
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+
+  /**
+   * Reconcile against the element, not only against the load event.
+   *
+   * When the browser already has the file -- it is in the HTTP cache, or the
+   * same date is rendered elsewhere on the page -- the image can be complete
+   * before React attaches `onLoad`, and then no event ever arrives. The figure
+   * sat on "loading" forever with the picture decoded and invisible underneath
+   * it. Reading `complete`/`naturalWidth` off the element after commit closes
+   * that window; it is idempotent, so calling it again costs nothing.
+   */
+  const reconcile = useCallback(() => {
+    const el = imgRef.current
+    if (el?.complete && el.naturalWidth > 0) setLoaded(true)
+  }, [])
 
   useEffect(() => {
     setFailed(false)
     setLoaded(false)
-  }, [date, kind])
+    reconcile()
+  }, [date, kind, reconcile])
 
   const year = date.slice(0, 4)
   const src = thumb && kind === 'true'
@@ -43,7 +60,10 @@ export function SceneImage({
     : `data/imagery/${date}_${kind}.webp`
   const label = alt ?? `${kind === 'true' ? 'True' : kind === 'false' ? 'False' : 'Index'} colour, ${date}`
 
-  if (failed || app.imageryReachable === false) {
+  /* "the browser cannot read data/ at all" and "this one file is not here" are
+     different failures and get different messages. Reporting a single missing
+     file as "imagery not reachable" would be a claim about the whole build. */
+  if (app.imageryReachable === false) {
     return (
       <div
         className={`flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-drift-400/40 bg-drift-400/5 p-6 text-center ${className}`}
@@ -56,6 +76,22 @@ export function SceneImage({
           http, or use the single-file build, which carries the numbers but not the images.
         </p>
         <p className="value-data text-2xs text-ink-300">{date}</p>
+      </div>
+    )
+  }
+
+  if (failed) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-ink-300/40 bg-ink-900 p-4 text-center ${className}`}
+        data-imagery-unavailable={date}
+      >
+        <span className="label-instrument text-ink-300">no image for this date</span>
+        <p className="max-w-xs text-2xs leading-relaxed text-ink-400">
+          <code className="value-data">{src}</code> was requested and did not load. The export
+          lists {date} as an imaging date, so either the file is missing from this build or it
+          could not be read. The numbers on this page do not depend on it.
+        </p>
       </div>
     )
   }
@@ -73,6 +109,7 @@ export function SceneImage({
         />
       ) : null}
       <img
+        ref={imgRef}
         src={src}
         alt={label}
         sizes={sizes}
