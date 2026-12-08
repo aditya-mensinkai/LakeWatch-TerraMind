@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field, asdict
-from datetime import date as _date
+from datetime import date as _date, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -88,6 +88,74 @@ class Alert:
         d = asdict(self)
         d["date"] = self.date.isoformat()
         return d
+
+
+def silence_alerts(engine: "Engine", usable_dates: list[_date], *,
+                   run_dates: list[_date] | None = None,
+                   end_date: _date | None = None,
+                   last_reject_reason: str = "") -> list["Alert"]:
+    """Time-driven R-30 — the frozen spec's actual semantics.
+
+    The rule's trigger is "> 45 d since the last usable observation", so it must
+    be evaluated on the CALENDAR, at each date the system wakes up, not when a
+    scene happens to arrive.  A scheduled run with no new scene is exactly the
+    case the rule exists for.
+
+    Emits once per crossing into `STALE` and once per crossing into `NO_DATA`,
+    and arms again if a usable observation returns.
+    """
+    usable = sorted(usable_dates)
+    if not usable:
+        if end_date is None:
+            return []
+        return [Alert("R-30", "NO_DATA", end_date,
+                      "no usable observation has ever been recorded",
+                      {"days_since_last_usable": None,
+                       "stale_days": engine.stale_days,
+                       "dead_days": engine.dead_days,
+                       "reason_last_rejected": last_reject_reason},
+                      status="NO_DATA")]
+    if run_dates is None:
+        start = usable[0]
+        end = end_date or usable[-1]
+        run_dates = [start + timedelta(days=i)
+                     for i in range((end - start).days + 1)]
+    run_dates = sorted(run_dates)
+
+    out: list[Alert] = []
+    state = "OK"
+    i = 0
+    last_usable = None
+    for rd in run_dates:
+        while i < len(usable) and usable[i] < rd:
+            last_usable = usable[i]
+            i += 1
+        if last_usable is None:
+            continue
+        age = (rd - last_usable).days
+        new = ("NO_DATA" if age > engine.dead_days
+               else "STALE" if age > engine.stale_days else "OK")
+        if new != state:
+            if new == "NO_DATA":
+                out.append(Alert(
+                    "R-30", "NO_DATA", rd,
+                    f"no usable observation for {age} days",
+                    {"days_since_last_usable": age,
+                     "last_usable_date": str(last_usable),
+                     "stale_days": engine.stale_days,
+                     "dead_days": engine.dead_days,
+                     "reason_last_rejected": last_reject_reason},
+                    status="NO_DATA"))
+            elif new == "STALE":
+                out.append(Alert(
+                    "R-30", "NO_DATA", rd,
+                    f"observation stale: {age} days since last usable",
+                    {"days_since_last_usable": age,
+                     "last_usable_date": str(last_usable),
+                     "stale_days": engine.stale_days},
+                    status="STALE"))
+        state = new
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -201,7 +269,14 @@ class Engine:
 
     # -- the run ---------------------------------------------------------
     def run(self, obs: Iterable[Observation], initial_state: str | None = None,
-            initial_date: _date | None = None) -> dict:
+            initial_date: _date | None = None,
+            run_dates: list[_date] | None = None) -> dict:
+        """Replay observations, then evaluate silence on the calendar.
+
+        `run_dates` are the dates the system actually wakes up.  When omitted the
+        schedule defaults to daily across the observation span, which is what a
+        live deployment does; passing a coarser schedule models a coarser cron.
+        """
         obs = sorted(obs, key=lambda x: x.date)
         state = initial_state or "UNCERTAIN"
         alerts: list[Alert] = []
@@ -300,23 +375,22 @@ class Engine:
                           "season_policy": self.season_policy(o.season)})
 
         # --- silence is not safety --------------------------------------
-        end = obs[-1].date if obs else None
-        if end is not None:
-            gap = (end - last_usable_date).days if last_usable_date else None
-            if gap is not None and gap > self.dead_days:
-                alerts.append(Alert("R-30", "NO_DATA", end,
-                                    f"no usable observation for {gap} days",
-                                    {"days_since_last_usable": gap,
-                                     "stale_days": self.stale_days,
-                                     "dead_days": self.dead_days,
-                                     "reason_last_rejected": last_reject_reason},
-                                    status="NO_DATA"))
-            elif gap is not None and gap > self.stale_days:
-                alerts.append(Alert("R-30", "NO_DATA", end,
-                                    f"observation stale: {gap} days since last usable",
-                                    {"days_since_last_usable": gap,
-                                     "stale_days": self.stale_days},
-                                    status="STALE"))
+        # CONFORMANCE FIX (Phase 11, dated deviation D-11-1): the frozen spec
+        # says STALE fires on "> 45 d since the last usable observation" and the
+        # rule's only input is `last_usable_date` -- a condition on elapsed TIME,
+        # not on the arrival of data.  The previous implementation evaluated this
+        # once, after the loop, against the final gap only, so a gap in the
+        # MIDDLE of a series raised nothing and a scheduled run with no new scene
+        # never ran the check at all.
+        #
+        # It is now evaluated at every scheduled run date against the last usable
+        # observation, and emits on each threshold crossing.
+        alerts.extend(silence_alerts(
+            self, [o.date for o in sorted(obs, key=lambda x: x.date)
+                   if self.usable(o)],
+            run_dates=run_dates,
+            end_date=(obs[-1].date if obs else None),
+            last_reject_reason=last_reject_reason))
         return {"state": state, "alerts": [a.to_dict() for a in alerts],
                 "trace": trace, "profile": self.profile_name}
 

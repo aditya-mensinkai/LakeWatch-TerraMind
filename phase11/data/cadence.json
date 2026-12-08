@@ -1,0 +1,37 @@
+{
+ "table": {
+  "heldout_both_tiers": {
+   "n": 34,
+   "median_gap": 5.0,
+   "p90_gap": 30.0,
+   "share_days_with_observation": 0.04497354497354497
+  },
+  "heldout_baseline_only": {
+   "n": 28,
+   "median_gap": 10.0,
+   "p90_gap": 56.00000000000014,
+   "share_days_with_observation": 0.037037037037037035
+  },
+  "fitting_both_tiers": {
+   "n": 186,
+   "median_gap": 5.0,
+   "p90_gap": 25.0,
+   "share_days_with_observation": 0.06628652886671418
+  },
+  "fitting_baseline_only": {
+   "n": 154,
+   "median_gap": 5.0,
+   "p90_gap": 25.0,
+   "share_days_with_observation": 0.0548823948681397
+  }
+ },
+ "qc_counts": {
+  "ACCEPT_BASELINE": 204,
+  "ACCEPT_ALERT": 44
+ },
+ "scl_ceiling_probe": {
+  "scl<=0.1": 112,
+  "scl<=0.2": 119,
+  "scl<=0.3": 122
+ }
+}

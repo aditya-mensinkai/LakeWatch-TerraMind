@@ -1,0 +1,17 @@
+{
+ "n_straddle": 15,
+ "n_same": 127,
+ "straddle_mean_abs_dfrac": 0.0728369704749679,
+ "same_mean_abs_dfrac": 0.09106162756613062,
+ "straddle_ci": [
+  0.0371923406076166,
+  0.11085194694052203
+ ],
+ "same_ci": [
+  0.07435623098460575,
+  0.10961524466052786
+ ],
+ "ratio": 0.7998645798645797,
+ "verdict": "no measurable step attributable to reprocessing",
+ "caveat": "Pairs straddling a baseline change are also pairs adjacent in time across an administrative boundary, and the baseline changes cluster in December/January, so the two groups are not seasonally matched."
+}
