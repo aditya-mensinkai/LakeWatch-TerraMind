@@ -1,0 +1,105 @@
+{
+ "checks": [
+  {
+   "check": "PHASE9_HARDENING_REPORT.md says hardened",
+   "ok": true,
+   "detail": "verdict: HARDENED",
+   "blocking": true
+  },
+  {
+   "check": "frozen manifest passes",
+   "ok": true,
+   "detail": "12 artifacts; changed [], missing []",
+   "blocking": true
+  },
+  {
+   "check": "phase8/rules_config.json present and hashed",
+   "ok": true,
+   "detail": "c7d4d41dae4f6544",
+   "blocking": true
+  },
+  {
+   "check": "phase5/data/FREEZE.json present and hashed",
+   "ok": true,
+   "detail": "505862e7ad8c6e4d",
+   "blocking": true
+  },
+  {
+   "check": "phase5/registry/lakewatch_v3.gpkg present and hashed",
+   "ok": true,
+   "detail": "d7d764ee5ff30978",
+   "blocking": true
+  },
+  {
+   "check": "phase9/payload_schema.json present and hashed",
+   "ok": true,
+   "detail": "f24fbce625e0858e",
+   "blocking": true
+  },
+  {
+   "check": "rules version recorded",
+   "ok": true,
+   "detail": "rules v1.0.0, sha256 c7d4d41dae4f6544",
+   "blocking": true
+  },
+  {
+   "check": "held-out starts Oct 2024, NOT 2025",
+   "ok": true,
+   "detail": "the brief said 'from 2025 onward'; the artifact says 2024-10-01 .. 2026-11-30",
+   "blocking": true
+  },
+  {
+   "check": "held-out scenes exist",
+   "ok": true,
+   "detail": "62 scenes, 2024-10-29 .. 2026-11-23",
+   "blocking": true
+  },
+  {
+   "check": "held-out window has NOT been scored before",
+   "ok": false,
+   "detail": "IT HAS BEEN SCORED: ['phase5/data/task6_holdout.csv', 'phase5/data/task6_holdout_absolute.csv', 'phase5/data/task6_verdict.json']. Phase 5 Task 6 ran a one-shot held-out drift check and Phase 6 computed the 10 m absolute layer for the same 34 scenes. This is disclosed, not hidden.",
+   "blocking": false
+  },
+  {
+   "check": "Phase 5 thresholds unchanged since freezing",
+   "ok": true,
+   "detail": "changed: none",
+   "blocking": true
+  },
+  {
+   "check": "Phase 8 rules unchanged since freezing",
+   "ok": true,
+   "detail": "recorded c7d4d41dae4f6544 vs current c7d4d41dae4f6544",
+   "blocking": true
+  },
+  {
+   "check": "nothing the frozen system consumed reaches into the held-out window",
+   "ok": true,
+   "detail": "no held-out date in the Phase 8 observation layer or in any Phase 9 payload",
+   "blocking": true
+  },
+  {
+   "check": "human labels exist",
+   "ok": false,
+   "detail": "[{'file': 'phase6\\\\kit\\\\LABELLING_SHEET_TEMPLATE.csv', 'usable': 0}]",
+   "blocking": false
+  }
+ ],
+ "blocking_failures": [],
+ "proceed": true,
+ "heldout_window": [
+  "2024-10-01",
+  "2026-11-30"
+ ],
+ "heldout_previously_scored": [
+  "phase5/data/task6_holdout.csv",
+  "phase5/data/task6_holdout_absolute.csv",
+  "phase5/data/task6_verdict.json"
+ ],
+ "human_labels": [
+  {
+   "file": "phase6\\kit\\LABELLING_SHEET_TEMPLATE.csv",
+   "usable": 0
+  }
+ ]
+}

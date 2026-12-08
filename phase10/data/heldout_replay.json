@@ -1,0 +1,242 @@
+{
+ "heldout_window": [
+  "2024-10-01",
+  "2026-11-30"
+ ],
+ "n_heldout_scenes": 34,
+ "n_alerts": 10,
+ "alerts": [
+  {
+   "rule_id": "R-11",
+   "severity": "WARNING",
+   "date": "2024-10-29",
+   "message": "state COVERED -> MIXED sustained over 2 observations spanning 40 d",
+   "evidence": {
+    "from_state": "COVERED",
+    "to_state": "MIXED",
+    "frac_after": 0.23825417201540436,
+    "frac_interval": null,
+    "n_observations": 2,
+    "days_spanned": 40,
+    "drift_at_transition": 0.42028272,
+    "drift_threshold": 0.4
+   },
+   "confidence": "high",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "WATCH",
+   "date": "2024-10-29",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.42028272,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "MIXED",
+    "satellite": "sentinel-2b",
+    "processing_baseline": 5.11
+   },
+   "confidence": "high",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "WATCH",
+   "date": "2024-11-08",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.4936132,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "MIXED",
+    "satellite": "sentinel-2b",
+    "processing_baseline": 5.11
+   },
+   "confidence": "high",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "WATCH",
+   "date": "2024-12-08",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.44501665,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "MIXED",
+    "satellite": "sentinel-2b",
+    "processing_baseline": 5.11
+   },
+   "confidence": "medium",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "NO_ALERT",
+   "date": "2025-01-22",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.4001916,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "MIXED",
+    "satellite": "sentinel-2c",
+    "processing_baseline": 5.11
+   },
+   "confidence": "low",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-10",
+   "severity": "CRITICAL",
+   "date": "2025-02-11",
+   "message": "state MIXED -> COVERED sustained over 3 observations spanning 15 d",
+   "evidence": {
+    "from_state": "MIXED",
+    "to_state": "COVERED",
+    "frac_after": 0.08793324775353016,
+    "frac_interval": null,
+    "n_observations": 3,
+    "days_spanned": 15,
+    "drift_at_transition": 0.47164237,
+    "drift_threshold": 0.4
+   },
+   "confidence": "low",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "NO_ALERT",
+   "date": "2025-02-11",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.47164237,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "COVERED",
+    "satellite": "sentinel-2c",
+    "processing_baseline": 5.11
+   },
+   "confidence": "low",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "NO_ALERT",
+   "date": "2025-02-16",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.47105515,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "COVERED",
+    "satellite": "sentinel-2b",
+    "processing_baseline": 5.11
+   },
+   "confidence": "low",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "WATCH",
+   "date": "2025-02-21",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.48529404,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "COVERED",
+    "satellite": "sentinel-2c",
+    "processing_baseline": 5.11
+   },
+   "confidence": "high",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  },
+  {
+   "rule_id": "R-12",
+   "severity": "WATCH",
+   "date": "2025-02-26",
+   "message": "embedding drift above the change threshold while the absolute state is unchanged: unexplained change",
+   "evidence": {
+    "drift_mean": 0.48425713,
+    "threshold": 0.4,
+    "threshold_band": [
+     0.302,
+     0.491
+    ],
+    "state": "COVERED",
+    "satellite": "sentinel-2b",
+    "processing_baseline": 5.11
+   },
+   "confidence": "medium",
+   "suppressed_by": [],
+   "status": null,
+   "reason": ""
+  }
+ ],
+ "state_counts": {
+  "MIXED": 9,
+  "COVERED": 25
+ },
+ "drift_scored": 18,
+ "drift_unscored_dates": [
+  "2026-01-07",
+  "2026-01-17",
+  "2026-01-22",
+  "2026-01-27",
+  "2026-02-01",
+  "2026-02-06",
+  "2026-02-11",
+  "2026-02-16",
+  "2026-06-01",
+  "2026-09-04",
+  "2026-10-04",
+  "2026-10-14",
+  "2026-10-29",
+  "2026-11-13",
+  "2026-11-18",
+  "2026-11-23"
+ ],
+ "final_state": "COVERED"
+}

@@ -1,0 +1,23 @@
+{
+ "gaps_over_stale_limit": [
+  {
+   "from": "2025-02-26",
+   "to": "2025-11-10",
+   "days": 257
+  },
+  {
+   "from": "2026-02-16",
+   "to": "2026-06-01",
+   "days": 105
+  },
+  {
+   "from": "2026-06-01",
+   "to": "2026-09-04",
+   "days": 95
+  }
+ ],
+ "n_gaps": 3,
+ "r30_alerts": [],
+ "audit_status": "NO_STALE_OR_NO_DATA_FOR_MID_SERIES_GAPS",
+ "note": "R-30 is evaluated once, at the end of the run, so a long gap in the middle of a series raises nothing."
+}

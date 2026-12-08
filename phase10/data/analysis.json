@@ -1,0 +1,93 @@
+{
+ "counts": {
+  "total": 10,
+  "transition": 2,
+  "deviation": 8,
+  "months": 26,
+  "transition_per_season": 0.6666666666666666,
+  "budget": 3
+ },
+ "burden": {
+  "state_obs": {
+   "COVERED": 25,
+   "MIXED": 9
+  },
+  "days_without_observation": 722
+ },
+ "ablations": {
+  "combined (frozen)": 10,
+  "drift only": 8,
+  "state only": 2,
+  "index_only_downward_crossings": 1
+ },
+ "sensitivity": {
+  "conservative": {
+   "alerts": 7,
+   "transitions": 2
+  },
+  "balanced": {
+   "alerts": 10,
+   "transitions": 2
+  },
+  "sensitive": {
+   "alerts": 11,
+   "transitions": 2
+  },
+  "bias -0.05": {
+   "alerts": 13,
+   "transitions": 2
+  },
+  "bias +0.05": {
+   "alerts": 13,
+   "transitions": 2
+  }
+ },
+ "transition_2019_2020": {
+  "first_below_threshold": "2020-01-09",
+  "first_drift_above_0.40": "2019-11-10"
+ },
+ "events": [
+  {
+   "date": "2015-05-01",
+   "event": "froth/fire",
+   "period": "outside both",
+   "nearby_scenes": 0,
+   "observable_by_S2": "unobservable"
+  },
+  {
+   "date": "2017-02-01",
+   "event": "fire",
+   "period": "outside both",
+   "nearby_scenes": 4,
+   "observable_by_S2": "unobservable"
+  },
+  {
+   "date": "2017-08-17",
+   "event": "froth",
+   "period": "outside both",
+   "nearby_scenes": 0,
+   "observable_by_S2": "unobservable"
+  },
+  {
+   "date": "2018-06-20",
+   "event": "hyacinth 60%",
+   "period": "baseline",
+   "nearby_scenes": 1,
+   "observable_by_S2": "marginal"
+  },
+  {
+   "date": "2018-09-26",
+   "event": "froth",
+   "period": "baseline",
+   "nearby_scenes": 4,
+   "observable_by_S2": "unobservable"
+  },
+  {
+   "date": "2023-10-17",
+   "event": "fish_kill",
+   "period": "baseline",
+   "nearby_scenes": 3,
+   "observable_by_S2": "unobservable"
+  }
+ ]
+}
