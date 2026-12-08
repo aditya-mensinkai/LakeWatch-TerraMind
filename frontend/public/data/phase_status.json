@@ -1,0 +1,68 @@
+{
+ "schema": "phase_status/1",
+ "source": "phase*/PHASE*_REPORT.md verdict sections",
+ "phases": [
+  {
+   "phase": 2,
+   "verdict": "registry v2.0.0 complete",
+   "state": "done"
+  },
+  {
+   "phase": 3,
+   "verdict": "FEASIBLE WITH CHANGES",
+   "state": "done",
+   "detail": "best Oct-Feb baseline year 2018-19 has 19 clear scenes against a threshold of about 20; the descope ladder applied"
+  },
+  {
+   "phase": 4,
+   "verdict": "READY FOR PHASE 5, WITH ONE REQUIRED CHANGE",
+   "state": "done",
+   "detail": "year and processing_baseline explain more embedding variance than surface type"
+  },
+  {
+   "phase": 5,
+   "verdict": "calibration honest, power small",
+   "state": "done",
+   "detail": "frozen before any held-out scene was scored"
+  },
+  {
+   "phase": 6,
+   "verdict": "NOT ENOUGH LABELS TO PROCEED TO PHASE 7",
+   "state": "stopped",
+   "detail": "Nothing has been labelled."
+  },
+  {
+   "phase": 7,
+   "verdict": "BLOCKED at preconditions: no labels",
+   "state": "stopped",
+   "detail": "amendment 1 refuted the reference-imagery ceiling via the Wayback archive"
+  },
+  {
+   "phase": 8,
+   "verdict": "COMPLETE and FROZEN. READY FOR PHASE 9, NOT VALIDATED.",
+   "state": "done"
+  },
+  {
+   "phase": 9,
+   "verdict": "READY FOR THE PHASE 10 BACKTEST; NOT READY FOR A RECIPIENT",
+   "state": "done"
+  },
+  {
+   "phase": 9,
+   "verdict": "hardening pass complete",
+   "state": "hardened"
+  },
+  {
+   "phase": 10,
+   "verdict": "NOT READY",
+   "state": "not_ready",
+   "detail": "two pre-registered criteria failed, both about silence"
+  },
+  {
+   "phase": 11,
+   "verdict": "READY AFTER NAMED HUMAN DECISIONS",
+   "state": "hardened",
+   "detail": "the silence defect is fixed and tested; all governance roles remain unfilled"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "schema": "provenance/1",
+ "note": "Every metric rendered by the UI resolves to one of these files and one field inside it. The UI shows a provenance chip rather than a bare number.",
+ "fields": [
+  {
+   "ui": "open_water_frac",
+   "file": "timeseries.json",
+   "field": "series[].open_water_frac",
+   "source_artifact": "phase8/data/observations.csv:core_open_water_frac"
+  },
+  {
+   "ui": "vegetation_like_frac",
+   "file": "timeseries.json",
+   "field": "series[].vegetation_like_frac",
+   "source_artifact": "phase8/data/observations.csv:core_veg_like_frac"
+  },
+  {
+   "ui": "interval",
+   "file": "timeseries.json",
+   "field": "series[].ci_lo, series[].ci_hi",
+   "source_artifact": "phase8/data/observations.csv:ci_lo, ci_hi"
+  },
+  {
+   "ui": "n_clear_px",
+   "file": "timeseries.json",
+   "field": "series[].n_clear_px",
+   "source_artifact": "phase8/data/observations.csv:n_clear_px"
+  },
+  {
+   "ui": "n_blocks",
+   "file": "timeseries.json",
+   "field": "series[].n_blocks",
+   "source_artifact": "phase8/data/observations.csv:n_blocks"
+  },
+  {
+   "ui": "artifacts",
+   "file": "timeseries.json",
+   "field": "series[].art_bright_risk, series[].art_turbid_risk",
+   "source_artifact": "phase8/data/observations.csv:art_bright_risk, art_turbid_risk"
+  },
+  {
+   "ui": "gap_before",
+   "file": "timeseries.json",
+   "field": "series[].date",
+   "source_artifact": "phase3/data/observation_table.csv (derived: date difference)"
+  },
+  {
+   "ui": "drift",
+   "file": "tokens.json",
+   "field": "drift_u16",
+   "source_artifact": "phase4/store/tokens_L5.npy, recomputed with the frozen scorer and verified against phase8/data/observations.csv:drift_mean"
+  },
+  {
+   "ui": "drift_threshold",
+   "file": "rules.json",
+   "field": "config.drift.deviation_threshold",
+   "source_artifact": "phase8/rules_config.json:drift.deviation_threshold"
+  },
+  {
+   "ui": "drift_band",
+   "file": "timeseries.json",
+   "field": "drift_threshold_uncertainty",
+   "source_artifact": "phase5/data/FREEZE.json:reference_levels.empty_band"
+  },
+  {
+   "ui": "reference_levels",
+   "file": "timeseries.json",
+   "field": "reference_levels",
+   "source_artifact": "phase5/data/FREEZE.json:reference_levels"
+  },
+  {
+   "ui": "state",
+   "file": "tokens.json",
+   "field": "lake_state_by_date",
+   "source_artifact": "phase10/data/heldout_scenes.csv:CORE_state"
+  },
+  {
+   "ui": "state_thresholds",
+   "file": "rules.json",
+   "field": "config.state_thresholds",
+   "source_artifact": "phase8/rules_config.json:state_thresholds"
+  },
+  {
+   "ui": "qc_status",
+   "file": "scenes.json",
+   "field": "scenes[].qc_status",
+   "source_artifact": "phase3/data/scene_inventory_qc.csv:qc_status"
+  },
+  {
+   "ui": "qc_reason",
+   "file": "scenes.json",
+   "field": "scenes[].qc_reason",
+   "source_artifact": "phase3/data/scene_inventory_qc.csv:qc_reason"
+  },
+  {
+   "ui": "cloud",
+   "file": "scenes.json",
+   "field": "scenes[].scl_fractions",
+   "source_artifact": "phase3/data/scene_inventory_qc.csv:scl_*"
+  },
+  {
+   "ui": "clear_fraction",
+   "file": "scenes.json",
+   "field": "scenes[].lake_clear_fraction",
+   "source_artifact": "phase3/data/scene_inventory_qc.csv:scl_obscured (1 - obscured)"
+  },
+  {
+   "ui": "availability",
+   "file": "scenes.json",
+   "field": "scenes[].date, scenes[].qc_status",
+   "source_artifact": "phase3/data/scene_inventory_qc.csv"
+  },
+  {
+   "ui": "imagery",
+   "file": "imagery/index.json",
+   "field": "dates",
+   "source_artifact": "phase3/chips/bellandur/ (12-band GeoTIFF, recipe v2.2.0)"
+  },
+  {
+   "ui": "mask",
+   "file": "imagery/index.json",
+   "field": "mask_encoding",
+   "source_artifact": "phase3/chips/ bands, rule from phase5/data/FREEZE.json:absolute_layer.water_like"
+  },
+  {
+   "ui": "embedding_pca",
+   "file": "embedding_viz.json",
+   "field": "explained_variance_ratio, mosaic_rgb_b64",
+   "source_artifact": "phase4/store/tokens_L5.npy"
+  },
+  {
+   "ui": "embedding_scatter",
+   "file": "embedding_viz.json",
+   "field": "scatter.points",
+   "source_artifact": "phase4/store/tokens_L5.npy"
+  },
+  {
+   "ui": "model",
+   "file": "embedding_viz.json",
+   "field": "model, model_n_params",
+   "source_artifact": "phase4/store/manifest.json:lineage"
+  },
+  {
+   "ui": "visibility",
+   "file": "timeseries.json",
+   "field": "visibility",
+   "source_artifact": "phase10/data/heldout_scenes.csv + phase3/data/observation_table.csv"
+  },
+  {
+   "ui": "cadence",
+   "file": "timeseries.json",
+   "field": "series[].date",
+   "source_artifact": "phase3/data/observation_table.csv"
+  },
+  {
+   "ui": "gap",
+   "file": "alerts/index.json",
+   "field": "heldout_replay",
+   "source_artifact": "phase10/data/heldout_gaps.json"
+  },
+  {
+   "ui": "windows",
+   "file": "timeseries.json",
+   "field": "windows",
+   "source_artifact": "phase5/data/scoring_contract.json:time_split"
+  },
+  {
+   "ui": "regimes",
+   "file": "timeseries.json",
+   "field": "regimes",
+   "source_artifact": "phase5/data/scoring_contract.json:regimes"
+  },
+  {
+   "ui": "changepoints",
+   "file": "timeseries.json",
+   "field": "changepoints",
+   "source_artifact": "phase5/data/changepoint_model.json"
+  },
+  {
+   "ui": "ess",
+   "file": "rules.json",
+   "field": "config.scoring_set.effective_sample_size",
+   "source_artifact": "phase5/data/ess.json"
+  },
+  {
+   "ui": "scoring_set",
+   "file": "rules.json",
+   "field": "config.scoring_set",
+   "source_artifact": "phase5/data/scoring_contract.json:D2_scoring_token_set"
+  },
+  {
+   "ui": "rules",
+   "file": "rules.json",
+   "field": "config.rules",
+   "source_artifact": "phase8/rules_config.json:rules"
+  },
+  {
+   "ui": "suppression",
+   "file": "rules.json",
+   "field": "config.suppression",
+   "source_artifact": "phase8/rules_config.json:suppression"
+  },
+  {
+   "ui": "persistence",
+   "file": "rules.json",
+   "field": "config.persistence",
+   "source_artifact": "phase8/rules_config.json:persistence"
+  },
+  {
+   "ui": "frozen_hashes",
+   "file": "frozen_manifest.json",
+   "field": "entries[].sha256",
+   "source_artifact": "phase9/frozen_manifest.json"
+  },
+  {
+   "ui": "tests",
+   "file": "tests_summary.json",
+   "field": "suites[]",
+   "source_artifact": "the seven test suites"
+  },
+  {
+   "ui": "determinism",
+   "file": "tests_summary.json",
+   "field": "determinism",
+   "source_artifact": "phase10/data/replay_determinism.json"
+  },
+  {
+   "ui": "limits",
+   "file": "limits.json",
+   "field": "verdicts[]",
+   "source_artifact": "phase10/PHASE10_REPORT.md, phase11/PHASE11_REPORT.md"
+  },
+  {
+   "ui": "what_we_know",
+   "file": "limits.json",
+   "field": "what_we_know",
+   "source_artifact": "phase5/PHASE5_REPORT.md, phase9/PHASE9_HARDENING_REPORT.md"
+  },
+  {
+   "ui": "what_we_do_not_know",
+   "file": "limits.json",
+   "field": "what_we_do_not_know",
+   "source_artifact": "phase6/PHASE6_REPORT.md, phase11/PHASE11_REPORT.md"
+  },
+  {
+   "ui": "licensing",
+   "file": "limits.json",
+   "field": "licensing",
+   "source_artifact": "phase6/LABELLING_GUIDE.md, README.md"
+  },
+  {
+   "ui": "phase_status",
+   "file": "phase_status.json",
+   "field": "phases[]",
+   "source_artifact": "phase*/PHASE*_REPORT.md verdict sections"
+  },
+  {
+   "ui": "perf",
+   "file": "perf.json",
+   "field": "stages[]",
+   "source_artifact": "phase4/data/batch_bench.json (no end-to-end timing exists)"
+  },
+  {
+   "ui": "alerts",
+   "file": "alerts/index.json",
+   "field": "samples[]",
+   "source_artifact": "phase9/data/samples.json"
+  },
+  {
+   "ui": "alert_history",
+   "file": "alerts/index.json",
+   "field": "history[]",
+   "source_artifact": "phase9/data/alert_history.jsonl"
+  },
+  {
+   "ui": "heldout_replay",
+   "file": "alerts/index.json",
+   "field": "heldout_replay",
+   "source_artifact": "phase10/data/heldout_replay.json"
+  },
+  {
+   "ui": "ablations",
+   "file": "alerts/index.json",
+   "field": "heldout_replay (analysis)",
+   "source_artifact": "phase10/data/analysis.json:ablations"
+  },
+  {
+   "ui": "reprocessing",
+   "file": "limits.json",
+   "field": "verdicts[L12]",
+   "source_artifact": "phase11/data/reprocessing.json"
+  },
+  {
+   "ui": "conformance",
+   "file": "timeseries.json",
+   "field": "conformance_replay",
+   "source_artifact": "phase11/data/conformance.json"
+  },
+  {
+   "ui": "labels",
+   "file": "labels.json",
+   "field": "n_sampled, double_label_n, n_human_labels_produced",
+   "source_artifact": "phase6/data/kit_summary.json"
+  },
+  {
+   "ui": "manifest",
+   "file": "manifest.json",
+   "field": "files[]",
+   "source_artifact": "frontend/scripts/export_demo_data.py"
+  }
+ ]
+}

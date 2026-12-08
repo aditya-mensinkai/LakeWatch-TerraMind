@@ -1,0 +1,177 @@
+/* ===========================================================================
+   LakeWatch design tokens
+   Direction: "earth-observation mission control meets field notebook".
+   Every colour, size, radius, shadow and motion value used anywhere in the app
+   is declared here as a CSS custom property and consumed through Tailwind
+   utilities (via @theme) or directly as var(--...).
+
+   Colour decisions worth stating:
+     - water is a deep teal with an electric cyan accent, not a generic blue
+     - vegetation-like cover is lime; drift is magenta, so the two signals that
+       the whole pipeline separates are never confused visually
+     - caution is amber
+     - the DRIFT scale is CIVIDIS, which is colour-blind safe. It is declared
+       as discrete stops so the legend and the heatmap cannot drift apart.
+   =========================================================================== */
+
+@theme {
+  /* --- base surfaces: near-black ink, slightly blue ---------------------- */
+  --color-ink-950: #04070a;
+  --color-ink-900: #070c11;
+  --color-ink-850: #0a1117;
+  --color-ink-800: #0e161e;
+  --color-ink-700: #16212b;
+  --color-ink-600: #1e2c38;
+  --color-ink-500: #2a3c4a;
+  --color-ink-400: #3d5261;
+  --color-ink-300: #5d7484;
+  --color-ink-200: #8ea3b1;
+  --color-ink-100: #c2d0d9;
+  --color-ink-050: #e8eef2;
+
+  /* --- water: deep teal -> electric cyan --------------------------------- */
+  --color-water-900: #06333d;
+  --color-water-700: #0a5b69;
+  --color-water-500: #0f8a9c;
+  --color-water-400: #17b4c9;
+  --color-water-300: #35d6ea;
+  --color-water-200: #7fe7f4;
+  --color-water-100: #c4f4fa;
+
+  /* --- vegetation-like cover: lime -------------------------------------- */
+  --color-veg-700: #3f6b18;
+  --color-veg-500: #6faa29;
+  --color-veg-400: #9be564;
+  --color-veg-300: #b9f08a;
+  --color-veg-100: #e2fbc8;
+
+  /* --- caution: amber ---------------------------------------------------- */
+  --color-caution-600: #a86a12;
+  --color-caution-500: #d98c1f;
+  --color-caution-400: #f0a93b;
+  --color-caution-300: #f7c877;
+  --color-caution-100: #fdeccd;
+
+  /* --- drift: magenta ---------------------------------------------------- */
+  --color-drift-700: #8c1049;
+  --color-drift-500: #d61f70;
+  --color-drift-400: #ff3d8b;
+  --color-drift-300: #ff7fb2;
+  --color-drift-100: #ffd3e5;
+
+  /* --- semantic states (match phase8 rules_config.json exactly) ---------- */
+  --color-state-open-water: var(--color-water-300);
+  --color-state-mixed: var(--color-veg-500);
+  --color-state-covered: var(--color-veg-700);
+  --color-state-uncertain: var(--color-ink-300);
+  --color-state-nodata: var(--color-ink-500);
+  --color-state-stale: var(--color-caution-400);
+
+  /* --- severity ladder (rules_config.json severity.order) ---------------- */
+  --color-sev-no-alert: var(--color-ink-300);
+  --color-sev-watch: var(--color-water-300);
+  --color-sev-warning: var(--color-caution-400);
+  --color-sev-critical: var(--color-drift-400);
+  --color-sev-no-data: var(--color-ink-500);
+  --color-sev-pending: var(--color-ink-400);
+
+  /* --- cividis: colour-blind-safe sequential drift scale ----------------- */
+  --color-cividis-0: #00224e;
+  --color-cividis-1: #123570;
+  --color-cividis-2: #3b4b78;
+  --color-cividis-3: #59637c;
+  --color-cividis-4: #757b7d;
+  --color-cividis-5: #929479;
+  --color-cividis-6: #b1ae70;
+  --color-cividis-7: #d3c961;
+  --color-cividis-8: #faea4f;
+
+  /* --- type -------------------------------------------------------------- */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+  --text-6xl: 5.5rem;
+  --text-7xl: 7.5rem;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.1em;
+  --tracking-widest: 0.18em;
+
+  /* --- radii ------------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* --- shadows: shallow, wide, low-alpha. Never heavy. ------------------- */
+  --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  --shadow-glow-water: 0 0 0 1px rgba(53, 214, 234, 0.28),
+    0 0 32px -8px rgba(53, 214, 234, 0.35);
+  --shadow-glow-drift: 0 0 0 1px rgba(255, 61, 139, 0.28),
+    0 0 32px -8px rgba(255, 61, 139, 0.35);
+
+  /* --- motion ------------------------------------------------------------ */
+  --duration-instant: 90ms;
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+  --duration-slower: 900ms;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- z ladder ---------------------------------------------------------- */
+  --z-map: 0;
+  --z-overlay: 10;
+  --z-sticky: 30;
+  --z-chrome: 50;
+  --z-judge: 80;
+  --z-help: 90;
+}
+
+/* Non-Tailwind tokens (not needed as utilities) live on :root directly. */
+:root {
+  /* the fixed 14x14 token grid and 224 px chip are pipeline constants */
+  --grid-token-px: 16;
+  --grid-chip-px: 224;
+  --grid-tokens-per-side: 14;
+
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --glass-bg: rgba(10, 17, 23, 0.72);
+  --glass-bg-strong: rgba(7, 12, 17, 0.88);
+  --glass-blur: 14px;
+
+  /* the fine engineering grid drawn behind panels */
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --grid-size: 32px;
+  --grid-size-fine: 8px;
+
+  --focus-ring: 0 0 0 2px var(--color-ink-950), 0 0 0 4px var(--color-water-300);
+}

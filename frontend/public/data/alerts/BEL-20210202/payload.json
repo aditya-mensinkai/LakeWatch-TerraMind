@@ -1,0 +1,122 @@
+{
+ "schema_version": "1.0.0",
+ "alert_id": "BEL-20210202",
+ "run_id": "20261208T091806-ec2085",
+ "kind": "LAKE",
+ "lake_id": "bellandur",
+ "status": "NO_ALERT",
+ "severity": "NO_ALERT",
+ "acquisition": {
+  "utc": "2021-02-02T00:00:00+00:00",
+  "local": "2021-02-02T05:30:00+05:30",
+  "timezone": "Asia/Kolkata",
+  "season": "baseline"
+ },
+ "scene": {
+  "scene_id": "S2A_43PGQ_20210202_0_L2A",
+  "satellite": "sentinel-2a",
+  "processing_baseline": 2.14,
+  "scl_obscured": 0.0079,
+  "cloud_percent": 0.79,
+  "artifacts": {
+   "glint_risk": false,
+   "bright_cirrus_risk": false,
+   "turbidity_risk": false
+  }
+ },
+ "rules_fired": [],
+ "metrics": {
+  "open_water_fraction": {
+   "value": 0.0005134788189987163,
+   "uncertainty": [
+    0.0,
+    0.0014322916666666666
+   ],
+   "unit": "fraction of core 10 m pixels",
+   "method": "block bootstrap over 160 m blocks"
+  },
+  "vegetation_like_fraction": {
+   "value": 0.5473684210526316,
+   "uncertainty": null,
+   "unit": "fraction of core 10 m pixels"
+  },
+  "baseline_comparison": {
+   "state": "COVERED",
+   "reference": "Phase 5 baseline regime medians",
+   "delta": -0.03348652118100129
+  },
+  "drift": {
+   "value": 0.23904163,
+   "uncertainty": null,
+   "unit": "cosine distance to trailing bank",
+   "method": "frozen Phase 5 scorer, layer 5"
+  }
+ },
+ "data_age_days": 0.0,
+ "confidence": "high",
+ "affected_areas": [
+  {
+   "area": "lake",
+   "open_water_fraction": 0.0005134788189987163,
+   "uncertainty": [
+    0.0,
+    0.0014322916666666666
+   ],
+   "n_clear_px": 7790,
+   "status": "OK",
+   "note": "JRC water core, 160 m token resolution"
+  },
+  {
+   "area": "main_basin",
+   "open_water_fraction": 0.0005134788189987163,
+   "uncertainty": [
+    0.0,
+    0.0014322916666666666
+   ],
+   "n_clear_px": 7790,
+   "status": "OK",
+   "note": "all 22 CORE tokens are in MAIN_BASIN"
+  },
+  {
+   "area": "ne_inflow",
+   "open_water_fraction": null,
+   "n_clear_px": 3097,
+   "status": "PROVISIONAL_GEOMETRY",
+   "note": "10 m pixel monitor on a token-union polygon; the zone geometry is provisional and the zone reads as vegetation in every baseline season-year"
+  },
+  {
+   "area": "s_outlet",
+   "open_water_fraction": null,
+   "n_clear_px": 3186,
+   "status": "PROVISIONAL_GEOMETRY",
+   "note": "10 m pixel monitor on a token-union polygon; the zone geometry is provisional and the zone reads as vegetation in every baseline season-year"
+  }
+ ],
+ "links": {
+  "geometry_geojson": "lake\\BEL-20210202\\geometry\\tokens_4326.geojson",
+  "geometry_utm": "lake\\BEL-20210202\\geometry\\tokens_utm.geojson",
+  "quicklook_true_colour": "lake\\BEL-20210202\\quicklook\\true_colour.png",
+  "quicklook_false_colour": "lake\\BEL-20210202\\quicklook\\false_colour.png"
+ },
+ "limitations": [
+  "Open-water and vegetation-like fractions are derived from spectral indices and are UNCALIBRATED: they have not been checked against a ground-truth water mask.",
+  "Vegetation-like cover means 'looks like vegetation from space'. The system does not distinguish floating vegetation from dry bed, emergent vegetation or an algal scum, and must not be read as identifying a particular plant.",
+  "The lake-level number is measured on a 0.78 km2 water core at 160 m token resolution (about 30 independent blocks). Small features below that are invisible.",
+  "Cause is not observed. Nothing in this payload identifies why a change happened.",
+  "Probe status: unavailable. All figures come from the spectral index layer alone."
+ ],
+ "recommended_actions": [],
+ "versions": {
+  "rules": "1.0.0",
+  "rules_sha256": "c7d4d41dae4f6544d8d2ce4138096466cf99a26e4efbba9949618a2132457d0c",
+  "baseline": "phase5 FREEZE 2026-12-07 (baseline 2017-10-01..2024-02-29)",
+  "recipe": "v2.2.0",
+  "model": "terramind_v1_base (layer 5)",
+  "registry": "3.0.0",
+  "schema": "1.0.0"
+ },
+ "generated_utc": "2026-12-08T09:18:06.732676+00:00",
+ "summary": "1. Nothing unusual on 2021-02-02. The lake is normally mostly covered around this time of year, so this is its expected state.\n2. About 0% of the central water area is open water (range 0% to 0%); the lake reads as mostly covered by vegetation-like material.\n3. How sure: high. This comes from satellite images, not a boat survey.\n4. Nothing is reported as changed. The cause of any change is not observed.\n5. No action suggested.",
+ "illustrative": true,
+ "illustrative_label": "ILLUSTRATIVE REPLAY, NOT VALIDATION"
+}

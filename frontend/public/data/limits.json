@@ -1,0 +1,144 @@
+{
+ "schema": "limits/1",
+ "source": [
+  "phase10/PHASE10_REPORT.md",
+  "phase11/PHASE11_REPORT.md",
+  "phase6/PHASE6_REPORT.md",
+  "phase5/PHASE5_REPORT.md",
+  "phase8/rules_config.json"
+ ],
+ "verdict_phase10": "NOT READY",
+ "verdict_phase11": "READY AFTER NAMED HUMAN DECISIONS",
+ "mode": {
+  "explanation": "EXPLANATION AND DEMONSTRATION ONLY",
+  "detail": "This application explains the pipeline. It is not connected to any live feed, sends nothing, and does not operate an early-warning service."
+ },
+ "verdicts": [
+  {
+   "id": "L1",
+   "claim": "Phase 10 backtest verdict",
+   "value": "NOT READY",
+   "status": "VERIFIED",
+   "detail": "two pre-registered silence criteria failed",
+   "source": "phase10/PHASE10_REPORT.md"
+  },
+  {
+   "id": "L2",
+   "claim": "a silence defect: 257 days with no alert while no usable scene existed",
+   "value": "found, root-caused as a conformance defect, fixed in the engine, 13/13 tests pass",
+   "status": "VERIFIED",
+   "detail": "the fix is tested but has NOT been validated forward in time",
+   "source": [
+    "phase10/data/heldout_gaps.json",
+    "phase11/data/conformance.json"
+   ]
+  },
+  {
+   "id": "L3",
+   "claim": "human-labelled ground truth",
+   "value": "none exists",
+   "status": "VERIFIED",
+   "detail": "accuracy, precision, recall and lead time are UNKNOWN",
+   "source": "phase6/PHASE6_REPORT.md"
+  },
+  {
+   "id": "L4",
+   "claim": "usable observation cadence",
+   "value": "about one clear look per 23 days",
+   "status": "VERIFIED",
+   "detail": "34 held-out observations over a 791-day declared window",
+   "source": "phase10/data/heldout_scenes.csv"
+  },
+  {
+   "id": "L5",
+   "claim": "days in the held-out span with no usable observation",
+   "value": "722 of 756 (95.5%)",
+   "status": "VERIFIED",
+   "detail": "the '93%' figure quoted in the brief is not supported by the files; see timeseries.json visibility",
+   "source": "phase10/data/analysis.json"
+  },
+  {
+   "id": "L6",
+   "claim": "the lake changed regime around 2019-2020",
+   "value": "open water gave way to vegetation-like cover",
+   "status": "VERIFIED",
+   "detail": "the UI says 'vegetation-like cover' and NEVER 'hyacinth', and states NO cause: no sewage, pollution or encroachment claim is made anywhere",
+   "source": "phase5/data/changepoint_model.json"
+  },
+  {
+   "id": "L7",
+   "claim": "sample alerts",
+   "value": "ILLUSTRATIVE REPLAY, NOT VALIDATION",
+   "status": "VERIFIED",
+   "source": "phase9/data/samples.json"
+  },
+  {
+   "id": "L8",
+   "claim": "false-alarm budget",
+   "value": "UNKNOWN -- no stakeholder has set one",
+   "status": "UNKNOWN",
+   "source": "phase8/rules_config.json"
+  },
+  {
+   "id": "L9",
+   "claim": "MEPI open-water fraction",
+   "value": "0.05, ASSUMED and UNCONFIRMED",
+   "status": "ASSUMED",
+   "detail": "needs one stakeholder to confirm or revise",
+   "source": "phase8/rules_config.json"
+  },
+  {
+   "id": "L10",
+   "claim": "recipients and response window",
+   "value": "UNKNOWN",
+   "status": "UNKNOWN",
+   "source": "phase8/rules_config.json"
+  },
+  {
+   "id": "L11",
+   "claim": "governance roles (approver, reviewer, recipient, annotators)",
+   "value": "all UNFILLED -- no person has been named",
+   "status": "UNKNOWN",
+   "source": "phase11/DECISION_LOG.md"
+  },
+  {
+   "id": "L12",
+   "claim": "reprocessing step in the index series",
+   "value": "no measurable step: ratio 0.80x, overlapping intervals",
+   "status": "VERIFIED",
+   "detail": "caveat recorded -- the two groups are not seasonally matched",
+   "source": "phase11/data/reprocessing.json"
+  }
+ ],
+ "what_we_know": [
+  "the pipeline is reproducible and deterministic: a replay of the held-out window is byte-identical across runs",
+  "the frozen artifacts are hash-pinned and a pre-commit gate enforces them",
+  "the regime change is visible in the index series, not only in the embeddings",
+  "the imagery is Sentinel-2, and every image ships with the Copernicus attribution"
+ ],
+ "what_we_do_not_know": [
+  "accuracy, precision, recall and lead time -- no ground truth exists",
+  "whether the fixed silence rule behaves correctly on data it has never seen",
+  "whether any of this transfers to another lake",
+  "whether a 23-day cadence is useful to anyone, because nobody has been asked"
+ ],
+ "licensing": {
+  "imagery": "Contains modified Copernicus Sentinel data 2017-2026",
+  "copernicus": "ESA/Copernicus Sentinel-2 L2A, free and open",
+  "terramind": {
+   "credit": "IBM-ESA TerraMind 1.0 Base (terramind_v1_base)",
+   "licence": "NOT STATED IN THIS REPOSITORY -- UNKNOWN",
+   "detail": "the repository's licence table covers Earth Search, Copernicus, OpenStreetMap and JRC, but does not mention TerraMind, and no TerraMind licence text appears anywhere in the repository",
+   "model_card": "ibm-esa-geospatial/TerraMind-1.0-base (Hugging Face)"
+  },
+  "reference_imagery": {
+   "detail": "proprietary reference imagery (Esri Master License, Google and Microsoft terms) was used internally for labelling design only. It is NOT shown anywhere in this application.",
+   "source": "phase6/LABELLING_GUIDE.md",
+   "status": "unresolved"
+  },
+  "other": {
+   "openstreetmap": "ODbL",
+   "jrc_gsw": "CC BY 4.0"
+  }
+ }
+}

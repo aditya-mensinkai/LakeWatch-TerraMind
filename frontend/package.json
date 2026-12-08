@@ -1,0 +1,44 @@
+{
+  "name": "lakewatch-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LakeWatch -- an offline demonstration of a satellite lake early-warning pipeline. EXPLANATION AND DEMONSTRATION ONLY; not an operational service.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:single": "tsc -b && vite build --mode single",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc -b --noEmit false --pretty",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:offline": "playwright test --grep @nonetwork",
+    "data:export": "cd .. && .venv/Scripts/python.exe frontend/scripts/export_demo_data.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/space-grotesk": "5.3.0",
+    "d3": "7.9.2",
+    "framer-motion": "14.14.0",
+    "maplibre-gl": "6.19.0",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/d3": "3.5.53",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

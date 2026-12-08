@@ -1,0 +1,79 @@
+{
+ "schema": "tests_summary/1",
+ "run_utc": "2026-12-08T12:38:08+00:00",
+ "note": "Counts from a real run of each suite on 2026-12-08. These are unit and conformance tests. They are NOT accuracy measurements: no ground truth exists, so no test here can measure precision or recall.",
+ "suites": [
+  {
+   "name": "Phase 2 registry",
+   "path": "phase2/tests/test_registry.py",
+   "passed": 16,
+   "failed": 0
+  },
+  {
+   "name": "Phase 3 offset rule",
+   "path": "phase3/tests/test_offset_rule.py",
+   "passed": 15,
+   "failed": 0
+  },
+  {
+   "name": "Phase 4 embedding store",
+   "path": "phase4/tests/test_store.py",
+   "passed": 20,
+   "failed": 0
+  },
+  {
+   "name": "Phase 8 alert rules",
+   "path": "phase8/scripts/p8_tests.py",
+   "passed": 20,
+   "failed": 0
+  },
+  {
+   "name": "Phase 9 output layer",
+   "path": "phase9/scripts/p9_tests.py",
+   "passed": 26,
+   "failed": 0
+  },
+  {
+   "name": "Phase 9 hardening",
+   "path": "phase9/scripts/p9_hardening_tests.py",
+   "passed": 34,
+   "failed": 0
+  },
+  {
+   "name": "Phase 11 conformance",
+   "path": "phase11/scripts/p11_conformance_tests.py",
+   "passed": 13,
+   "failed": 0,
+   "detail": {
+    "passed": [
+     "no gap -> no R-30",
+     "a gap of exactly 45 days does NOT raise STALE (the rule is '> 45')",
+     "a gap of 46 days raises STALE on the crossing date",
+     "a gap of exactly 90 days raises STALE but not NO_DATA",
+     "a gap of 91 days raises STALE then NO_DATA, in that order",
+     "a MID-SERIES gap now fires (this is the Phase 10 defect)",
+     "multiple gaps each fire",
+     "a returning observation re-arms the rule for a later gap",
+     "a scheduled run with NO new scene still evaluates silence",
+     "no usable observation at all raises NO_DATA, not silence",
+     "every R-30 alert carries its evidence block",
+     "baseline-fitting replay now flags its real gaps (conformance replay)",
+     "the held-out window was NOT re-run to judge this fix"
+    ],
+    "failed": [],
+    "n_pass": 13,
+    "n_fail": 0
+   }
+  }
+ ],
+ "totals": {
+  "passed": 144,
+  "failed": 0
+ },
+ "determinism": {
+  "identical": true,
+  "n_alerts": 21,
+  "source": "phase10/data/replay_determinism.json"
+ },
+ "pytest_installed": false
+}
