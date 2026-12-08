@@ -1,0 +1,29 @@
+{
+ "phase10_verdict": "NOT READY.",
+ "verdict_gate_passed": false,
+ "frozen_manifest_ok": true,
+ "proceed": false,
+ "blocked_decisions": [
+  "named recipient",
+  "named feedback reviewer",
+  "approved delivery channel",
+  "agreed response window"
+ ],
+ "checks": [
+  {
+   "check": "PHASE10_REPORT.md exists",
+   "ok": true,
+   "detail": "phase10\\PHASE10_REPORT.md"
+  },
+  {
+   "check": "verdict permits Phase 11 to start",
+   "ok": false,
+   "detail": "'NOT READY.' -> STOP: the gate requires READY or READY WITH CHANGES"
+  },
+  {
+   "check": "frozen manifest passes",
+   "ok": true,
+   "detail": "12 artifacts; changed [], missing []"
+  }
+ ]
+}
