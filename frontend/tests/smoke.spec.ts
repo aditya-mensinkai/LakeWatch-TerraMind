@@ -405,6 +405,26 @@ test.describe('@smoke reported defects', () => {
     expect(disjoint, 'the SCHEMATIC badge overlaps the mission parameters').toBe(true)
   })
 
+  test('the S2 mask sweep is seen, not spent off-screen before the reader arrives', async ({ page }) => {
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S2"]')
+    await sec.scrollIntoViewIfNeeded()
+
+    const mask = sec.locator('[data-qc-mask]')
+    await expect(mask).toBeAttached({ timeout: 15_000 })
+
+    // When the map first comes into view the clip is still closed and then
+    // opens. If the sweep had run during LazyMount's off-screen preload the
+    // clip would already be final here and never move for the reader.
+    const first = await mask.evaluate((el) => getComputedStyle(el).clipPath)
+    await expect.poll(
+      () => mask.evaluate((el) => getComputedStyle(el).clipPath),
+      { timeout: 6_000, message: 'the mask never opened' },
+    ).toMatch(/inset\(\s*0(?:px)?\s+0(?:px|%)\s+0(?:px)?\s+0(?:px)?\s*\)/)
+    const last = await mask.evaluate((el) => getComputedStyle(el).clipPath)
+    expect(first, 'the sweep had already finished before S2 was on screen').not.toBe(last)
+  })
+
   test('a rejected pass carries its measurement where the image would be', async ({ page }) => {
     await boot(page, 'story')
     const sec = page.locator('[data-section="S2"]')
@@ -482,5 +502,25 @@ test.describe('@smoke reported defects', () => {
     // cache hit can finish before React attaches onLoad and no event arrives.
     await expect.poll(async () => img.evaluate((el) => getComputedStyle(el).opacity), { timeout: 15_000 }).toBe('1')
     await expect(figure).not.toContainText(/loading/i)
+  })
+
+  test('S4 chip: hovering a token reports its row and column', async ({ page }) => {
+    const errors = watchErrors(page)
+    await boot(page, 'story')
+    const sec = page.locator('[data-section="S4"]')
+    await sec.scrollIntoViewIfNeeded()
+
+    // the token grid is the last phase of the snap sequence, so it only appears
+    // once the drawing is on screen and the animation has run
+    const cell = sec.locator('.border-water-300 .grid > span').first()
+    await expect(cell).toBeAttached({ timeout: 15_000 })
+    const box = await cell.boundingBox()
+    expect(box?.width ?? 0, 'token cell has no clickable area').toBeGreaterThan(0)
+
+    // the window is pointer-events-none so the token grid must re-enable events
+    // itself; before that fix the hover panel never left its "—" placeholder
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
+    await expect(sec.locator('.panel').nth(2)).toContainText(/r0 c0/, { timeout: 5_000 })
+    expect(errors, errors.join('\n')).toEqual([])
   })
 })

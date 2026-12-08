@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../../state/AppState'
 import { SceneImage } from '../../components/SceneImage'
 import { LakeOverlay, LakeOverlayLegend } from '../../components/LakeOverlay'
@@ -119,13 +119,35 @@ export function QcPanel() {
   const reduced = app.reduced
   const date = app.date ?? ''
   const [sweep, setSweep] = useState(reduced ? 1 : 0)
+  const mapRef = useRef<HTMLDivElement>(null)
+  const [mapVisible, setMapVisible] = useState(false)
+
+  /**
+   * The sweep used to start on mount. LazyMount mounts a visual 600 px before
+   * it scrolls in, so the 1.1 s sweep finished while the panel was still
+   * off-screen: by the time the reader reached S2 the mask was already fully
+   * revealed and the animation they were promised never visibly ran. It now
+   * waits until the map itself is on screen (and replays if the reader leaves
+   * and comes back), which is the only time the animation can be seen.
+   */
+  useEffect(() => {
+    if (reduced) { setSweep(1); return }
+    const el = mapRef.current
+    if (!el || !('IntersectionObserver' in window)) { setSweep(1); return }
+    const io = new IntersectionObserver((ents) => {
+      for (const e of ents) setMapVisible(e.isIntersecting)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [reduced])
 
   useEffect(() => {
     if (reduced) { setSweep(1); return }
+    if (!mapVisible) { setSweep(0); return }
     setSweep(0)
     const id = window.setTimeout(() => setSweep(1), 120)
     return () => window.clearTimeout(id)
-  }, [date, reduced])
+  }, [date, mapVisible, reduced])
 
   const scenes = app.bundle?.scenes.status === 'ok' ? app.bundle.scenes.data : null
   const current = useMemo(
@@ -146,12 +168,14 @@ export function QcPanel() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-lg ring-1 ring-inset ring-white/10">
+      <div ref={mapRef} className="relative overflow-hidden rounded-lg ring-1 ring-inset ring-white/10">
         <SceneImage date={date} kind="true" showAttribution={false} markAbsentCell className="aspect-square" />
         {/* the index mask sweeps across. Kept at 40% so the imagery stays legible
             underneath: the mask is an index classification of the WHOLE envelope,
             including land, not a lake mask. */}
         <div
+          data-qc-mask
+          data-sweep={sweep}
           className="absolute inset-0"
           style={{
             clipPath: `inset(0 ${100 - sweep * 100}% 0 0)`,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../../state/AppState'
 import { SceneImage } from '../../components/SceneImage'
 import { Badge } from '../../components/Badge'
@@ -14,29 +14,50 @@ import { CHIP_ORIGIN, ENVELOPE_PX, SCORING_CHIP, TOKENS_PER_SIDE, TOKEN_PX } fro
  *
  * A hovered token is 160 m on a side (16 px at 10 m), which is stated on the
  * tile itself rather than left to the viewer's arithmetic.
+ *
+ * The animation is gated on visibility, not on mount. `LazyMount` mounts the
+ * visual a screen early, so a mount-driven sequence ran its full 1.9 s while
+ * still off-screen: a reader who scrolled to S4 met the snapped end state and
+ * never saw the snap. Starting the phases when the drawing is actually on screen
+ * is the difference between an animation and a static picture.
  */
 export function ChipGrid() {
   const app = useApp()
   const reduced = app.reduced
   const date = app.date ?? ''
+  const hostRef = useRef<HTMLDivElement | null>(null)
+  const [visible, setVisible] = useState(false)
   const [phase, setPhase] = useState(reduced ? 3 : 0)
   const [hover, setHover] = useState<{ r: number; c: number } | null>(null)
 
+  /* true only while the drawing is on screen, so the sequence plays when watched */
+  useEffect(() => {
+    if (reduced) return
+    const el = hostRef.current
+    if (!el || !('IntersectionObserver' in window)) { setVisible(true); return }
+    const io = new IntersectionObserver((ents) => {
+      for (const e of ents) setVisible(e.isIntersecting)
+    }, { threshold: 0.35 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [reduced])
+
   useEffect(() => {
     if (reduced) { setPhase(3); return }
+    if (!visible) { setPhase(0); return }
     setPhase(0)
     const t1 = window.setTimeout(() => setPhase(1), 200)
     const t2 = window.setTimeout(() => setPhase(2), 1300)
     const t3 = window.setTimeout(() => setPhase(3), 1900)
     return () => { window.clearTimeout(t1); window.clearTimeout(t2); window.clearTimeout(t3) }
-  }, [reduced])
+  }, [reduced, visible])
 
   const origin = CHIP_ORIGIN[SCORING_CHIP]!
   const px = (v: number) => `${(v / ENVELOPE_PX) * 100}%`
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-lg ring-1 ring-inset ring-white/10">
+      <div ref={hostRef} className="relative overflow-hidden rounded-lg ring-1 ring-inset ring-white/10">
         <SceneImage date={date} kind="true" showAttribution={false} markAbsentCell className="aspect-square" />
 
         {/* the sliding window */}
@@ -76,7 +97,7 @@ export function ChipGrid() {
 
           {/* hover canvas over the tokens */}
           {phase >= 3 ? (
-            <div className="absolute inset-0 grid"
+            <div className="pointer-events-auto absolute inset-0 grid"
               style={{ gridTemplateColumns: `repeat(${TOKENS_PER_SIDE}, 1fr)` }}
               onMouseLeave={() => setHover(null)}
             >
